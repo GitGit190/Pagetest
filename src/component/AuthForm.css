@@ -1,0 +1,124 @@
+@reference "../index.css";
+
+.auth-form {
+  @apply w-full max-w-[330px] gap-5;
+}
+
+.auth-form header h1 {
+  @apply leading-[1.2] text-[#090909];
+}
+
+.auth-form header p,
+.auth-footer,
+.auth-terms {
+  @apply text-[#6d6874];
+}
+
+.auth-form header p {
+  @apply mt-1 text-[13px];
+}
+
+.auth-form[data-mode="reset"] header,
+.auth-footer {
+  @apply text-center;
+}
+
+.auth-form[data-mode="reset"] h1 {
+  @apply text-page-title text-text-primary;
+}
+
+.auth-form[data-mode="reset"] header p {
+  @apply mt-2 [font-size:inherit];
+}
+
+.auth-form[data-mode="signup"] .auth-footer {
+  @apply text-left text-[13px];
+}
+
+.auth-field {
+  @apply grid gap-2;
+}
+
+.auth-form input:not([type="checkbox"]) {
+  @apply border-[#d8d7dc] bg-[#f2f3f8];
+}
+
+.auth-form input:not([type="checkbox"]):focus {
+  @apply border-brand;
+}
+
+.auth-form input[aria-invalid="true"]:not([type="checkbox"]) {
+  @apply border-[#b42318];
+}
+
+.auth-field small {
+  @apply text-[#b42318];
+}
+
+.auth-password {
+  @apply relative;
+}
+
+.auth-password input:not([type="checkbox"]) {
+  @apply pr-12;
+}
+
+.auth-password button {
+  @apply absolute inset-y-0 right-0 left-auto grid w-11 place-items-center rounded-lg text-[#6d6874];
+}
+
+.auth-forgot {
+  @apply justify-self-end;
+}
+
+.auth-terms {
+  @apply text-[13px] leading-tight;
+}
+
+.auth-terms span {
+  @apply text-brand;
+}
+
+.auth-form .auth-submit,
+.auth-social {
+  @apply flex h-auto min-h-[46px] w-full items-center justify-center gap-2.5 px-3 py-2;
+}
+
+.auth-form .auth-submit {
+  @apply rounded-lg bg-[#6935c5] text-[16px] font-normal;
+}
+
+.auth-social {
+  @apply rounded-[999px] border border-[#d8d7dc] text-[13px];
+}
+
+.auth-social:hover {
+  @apply bg-[#f2f3f8];
+}
+
+.auth-social svg,
+.auth-facebook {
+  @apply size-[18px] flex-none;
+}
+
+.auth-facebook {
+  @apply rounded-[50%] bg-[#1877f2] text-center text-white [font:bold_16px/20px_Arial,sans-serif];
+}
+
+.auth-footer {
+  @apply mt-1;
+}
+
+.auth-footer a {
+  @apply ml-1;
+}
+
+.auth-form[data-mode="reset"] .auth-footer a {
+  @apply ml-0;
+}
+
+@media (max-width: 767px) {
+  .auth-form input:not([type="checkbox"]) {
+    @apply text-[16px];
+  }
+}

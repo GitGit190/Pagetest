@@ -1,0 +1,113 @@
+@reference "../../../../index.css";
+
+.order-detail {
+  @apply mt-[50px] gap-[29px] pb-[60px];
+}
+.order-panel {
+  @apply grid max-w-[1132px] gap-[30px] p-5 shadow-sm sm:p-[30px];
+}
+.order-section-title {
+  @apply text-section-title leading-tight font-medium;
+}
+.order-panel .order-invoice {
+  @apply h-[46px] w-[169px] rounded-lg text-large font-normal;
+}
+.order-meta {
+  @apply mt-6 grid gap-[22px];
+}
+.order-meta > div {
+  @apply grid grid-cols-[85px_minmax(0,1fr)] gap-2.5;
+}
+.order-columns {
+  @apply grid items-start gap-y-[30px] min-[1100px]:grid-cols-[minmax(0,355px)_minmax(0,512px)] min-[1100px]:gap-x-[50px];
+}
+.order-columns > section {
+  @apply grid min-w-0 gap-7;
+}
+.order-box {
+  @apply relative grid min-h-[178px] content-start gap-3 p-5 shadow-sm sm:p-[30px];
+}
+.order-box h4 {
+  @apply pr-6 text-subtitle leading-tight font-medium;
+}
+.order-help {
+  @apply absolute top-[30px] right-[30px] size-[18px] text-text-muted;
+}
+.order-product {
+  @apply grid-cols-[auto_minmax(0,1fr)] gap-[15px];
+}
+.order-product > div {
+  @apply grid gap-2.5;
+}
+.order-product-icon {
+  @apply grid size-[60px] place-items-center rounded-full bg-[#b6dfdf] text-[#347678];
+}
+.order-note {
+  @apply text-small;
+}
+.order-payment > p,
+.order-summary dl {
+  @apply text-text-muted;
+}
+.order-card-brand {
+  @apply relative h-6 w-10;
+}
+.order-card-brand::before,
+.order-card-brand::after {
+  @apply absolute top-0 size-6 rounded-full content-[''];
+}
+.order-card-brand::before {
+  @apply left-0 bg-[#eb001b];
+}
+.order-card-brand::after {
+  @apply right-0 bg-[#ff9f00] opacity-90;
+}
+.order-box-details {
+  @apply grid gap-2.5;
+}
+.order-box-details > div {
+  @apply grid grid-cols-[minmax(85px,1fr)_minmax(0,1.8fr)] gap-2;
+}
+.order-box-details dd {
+  @apply break-words;
+}
+.order-summary {
+  @apply gap-5 sm:grid-cols-[minmax(0,1fr)_154px];
+}
+.order-summary dl {
+  @apply min-w-0;
+}
+.order-summary .order-total {
+  @apply text-subtitle text-text-primary;
+}
+.order-review {
+  @apply grid content-start justify-items-center gap-3 text-center leading-tight text-text-muted;
+}
+.order-review button {
+  @apply text-brand hover:underline;
+}
+.order-stars {
+  @apply mt-3 flex flex-wrap justify-center gap-0.5 text-brand;
+}
+.order-stars label {
+  @apply relative cursor-pointer;
+}
+.order-stars label[data-filled="true"] svg {
+  @apply fill-current;
+}
+.order-stars label:has(:focus-visible) {
+  @apply outline-2 outline-offset-2 outline-brand;
+}
+
+@media print {
+  .dashboard-layout-shell:has(.order-detail) {
+    @apply block;
+  }
+  .dashboard-layout-shell:has(.order-detail) :is(.sidebar, .top-bar),
+  .order-detail :is(.step-indicator, .order-invoice, .order-review) {
+    @apply hidden;
+  }
+  .order-detail {
+    @apply mt-0;
+  }
+}

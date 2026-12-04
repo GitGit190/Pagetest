@@ -1,0 +1,45 @@
+@reference "../index.css";
+
+.step-indicator {
+  @apply flex flex-wrap justify-center gap-x-8 gap-y-4 muted-caption;
+}
+
+.step-indicator li {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.step-indicator li span {
+  @apply grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-brand;
+}
+
+.step-indicator li[data-reached="true"] {
+  @apply font-bold text-brand;
+}
+
+.step-indicator li[data-reached="true"] span {
+  @apply bg-brand text-white;
+}
+
+.step-indicator[data-connected] {
+  @apply grid grid-cols-2 gap-4 text-large leading-none font-bold sm:text-card-title min-[1150px]:flex min-[1150px]:flex-nowrap min-[1150px]:gap-[30px];
+}
+.step-indicator[data-connected] li {
+  @apply gap-[15px];
+}
+.step-indicator[data-connected] li span {
+  @apply size-[30px] text-subtitle font-normal text-white;
+}
+.step-indicator[data-connected] li[data-reached="false"] {
+  @apply text-[#cdb2ff];
+}
+.step-indicator[data-connected] li[data-reached="false"] span {
+  @apply bg-[#cdb2ff];
+}
+@media (min-width: 1150px) {
+  .step-indicator[data-connected] li:not(:last-child) {
+    @apply grow;
+  }
+  .step-indicator[data-connected] li:not(:last-child)::after {
+    @apply ml-[15px] h-px flex-1 bg-divider content-[''];
+  }
+}

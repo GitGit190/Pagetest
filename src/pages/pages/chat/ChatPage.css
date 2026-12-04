@@ -1,0 +1,133 @@
+@reference "../../../index.css";
+.chat-page {
+  @apply gap-[30px];
+}
+.chat-page > header {
+  @apply min-h-8 items-center;
+}
+.chat-identity {
+  @apply flex items-center gap-[10px];
+}
+.chat-identity strong {
+  @apply block text-large leading-tight font-medium;
+}
+.chat-identity small {
+  @apply block text-micro leading-tight text-text-muted;
+}
+.chat-identity .avatar {
+  @apply size-7;
+}
+.chat-profile-actions {
+  @apply gap-[30px];
+}
+.chat-profile-actions .page-button {
+  @apply h-5 min-h-5 w-[60px] border-0 p-0 font-normal;
+}
+.chat-profile-actions .page-button[data-variant="outline"] {
+  @apply text-text-primary;
+}
+.chat-columns {
+  @apply grid min-w-0 items-start gap-[30px];
+  grid-template-columns: minmax(185px, 250px) minmax(0, 1fr);
+}
+.chat-contacts {
+  @apply grid min-w-0 gap-[9px];
+}
+.chat-contacts .page-input {
+  @apply h-[50px] border-transparent bg-white px-5 text-large;
+}
+.chat-contacts ul {
+  @apply max-h-[767px] overflow-y-auto rounded-card bg-white;
+}
+.chat-contacts button {
+  @apply grid min-h-20 w-full min-w-0 grid-cols-[30px_minmax(0,1fr)_auto] items-start gap-x-[10px] gap-y-1 px-[22px] py-[15px] text-left leading-tight text-text-muted hover:bg-surface-page;
+}
+.chat-contacts button[aria-pressed="true"] {
+  @apply text-text-primary;
+}
+.chat-contacts .avatar,
+.chat-message .avatar {
+  @apply size-[30px];
+}
+.chat-contacts strong {
+  @apply block truncate font-normal;
+}
+.chat-contacts small {
+  @apply block text-micro;
+}
+.chat-contact-preview {
+  @apply col-span-full;
+}
+.chat-thread {
+  @apply mt-[59px] flex h-[767px] min-w-0 flex-col gap-7 border-0 p-5 sm:p-[30px];
+}
+.chat-date {
+  @apply flex items-center gap-[10px] px-5 text-center text-micro text-text-muted;
+}
+.chat-date::before,
+.chat-date::after {
+  @apply h-px flex-1 bg-text-muted content-[''];
+}
+.chat-messages {
+  @apply flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto;
+}
+.chat-message {
+  @apply flex shrink-0 items-start gap-5;
+}
+.chat-message .avatar {
+  @apply mt-[14px];
+}
+.chat-message[data-sent="true"] {
+  @apply flex-row-reverse text-right;
+}
+.chat-message > div {
+  max-width: min(78%, 370px);
+  min-width: 0;
+}
+.chat-message p {
+  @apply rounded-card border border-brand px-[9px] py-[11px] text-left text-micro leading-tight break-words text-text-muted;
+}
+.chat-message[data-sent="true"] p {
+  @apply border-transparent bg-surface-page;
+}
+.chat-message > div > small {
+  @apply mt-1.5 block text-micro text-text-muted;
+}
+.chat-voice {
+  @apply grid h-12 max-w-full min-w-0 grid-cols-[25px_minmax(0,1fr)] grid-rows-[1fr_auto] items-center gap-x-2.5 rounded-full border border-brand px-4 py-2 text-left text-brand;
+  width: 233px;
+  background: linear-gradient(to right, var(--color-brand-soft) 65%, white 65%);
+}
+.chat-voice svg {
+  @apply row-span-2 size-[25px] rounded-full bg-brand p-1.5 text-white;
+}
+.chat-waveform {
+  @apply flex items-end justify-between gap-px self-end;
+}
+.chat-waveform i {
+  @apply w-[3px] rounded-full bg-brand;
+}
+.chat-waveform i:nth-child(n+16) {
+  @apply bg-text-muted;
+}
+.chat-voice small {
+  @apply text-micro leading-none;
+}
+.chat-composer {
+  @apply relative min-w-0;
+}
+.chat-composer .page-input {
+  @apply h-9 min-h-9 bg-white pr-12 pl-6 text-micro shadow-sm;
+}
+.chat-composer .page-button {
+  @apply absolute inset-y-0 right-1 my-auto size-7 min-h-0 p-0;
+}
+.chat-composer .page-button:disabled {
+  @apply invisible;
+}
+@media (max-width: 760px) {
+  .chat-columns { grid-template-columns: 1fr; }
+  .chat-contacts ul { max-height: 230px; }
+  .chat-thread { @apply mt-0 h-[540px]; }
+  .chat-profile-actions { @apply gap-2; }
+}

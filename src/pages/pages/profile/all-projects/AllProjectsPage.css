@@ -1,0 +1,99 @@
+@reference "../../../../index.css";
+.all-projects-panel {
+  @apply grid min-h-[1069px] content-start gap-[30px] p-[30px];
+}
+.all-projects-owner {
+  @apply layout-row;
+}
+.all-projects-owner strong,
+.all-projects-owner p {
+  @apply block text-small;
+}
+.all-projects-owner p {
+  @apply text-text-muted text-micro;
+}
+
+.all-projects-projects {
+  @apply grid gap-7 md:grid-cols-2 xl:grid-cols-3 ;
+}
+.all-projects-project,
+.all-projects-new-project {
+  @apply min-h-48 rounded-card border border-divider;
+}
+.all-projects-project {
+  @apply grid min-w-0 gap-4 p-4;
+}
+.all-projects-project-heading {
+  @apply flex items-start gap-3 font-bold justify-between;
+}
+.all-projects-icon {
+  @apply grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand;
+}
+.all-projects-project[data-color="rose"] .all-projects-icon {
+  @apply bg-rose-100 text-rose-600;
+}
+.all-projects-project[data-color="sky"] .all-projects-icon {
+  @apply bg-sky-100 text-sky-700;
+}
+.all-projects-project[data-color="amber"] .all-projects-icon {
+  @apply bg-amber-100 text-amber-700;
+}
+.all-projects-avatars {
+  @apply mt-1 flex -space-x-1.5;
+}
+.all-projects-avatars span {
+  @apply size-[20px] border border-white text-micro;
+}
+.all-projects-project dl {
+  @apply flex justify-between gap-3 border-t border-divider pt-3;
+}
+.all-projects-project dl > div {
+  @apply flex flex-col-reverse;
+}
+.all-projects-project dt {
+  @apply muted-caption text-micro;
+}
+.all-projects-project dd {
+  @apply muted-caption text-small text-text-primary;
+}
+.all-projects-new-project {
+  @apply flex items-center justify-center gap-2 text-text-muted hover:bg-surface-page hover:text-brand;
+}
+
+/* Figma All projects, nodes 207:1152 and 207:1156–1164. */
+.all-projects-panel {
+  @apply page-width;
+}
+.all-projects-project,
+.all-projects-new-project {
+  @apply w-full max-w-[300px];
+}
+
+@media (min-width: 1440px) {
+  .all-projects-panel {
+    @apply max-h-[1069px] overflow-y-auto;
+  }
+  .all-projects-projects {
+    @apply mx-auto w-full max-w-[1042px] justify-between gap-y-[71px];
+    grid-template-columns: repeat(3, minmax(0, 300px));
+  }
+
+  .all-projects-project,
+  .all-projects-new-project {
+    @apply h-[200px];
+  }
+
+  .all-projects-project {
+    @apply gap-5 overflow-y-auto p-5;
+  }
+  .all-projects-project p {
+    @apply leading-tight text-small;
+  }
+  .all-projects-project dl {
+    @apply pt-2;
+  }
+}
+
+.page-actions .page-button{
+  @apply lg:w-[100px] lg:h-[32px];
+}

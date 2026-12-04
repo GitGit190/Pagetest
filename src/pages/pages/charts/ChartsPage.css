@@ -1,0 +1,55 @@
+@reference "../../../index.css";
+.charts-page {
+  @apply gap-[25px];
+}
+.charts-page > header h2 {
+  @apply text-page-title leading-tight font-bold;
+}
+.charts-page > header .page-caption {
+  @apply mt-[10px] text-small;
+}
+.charts-grid {
+  @apply grid gap-[30px] lg:grid-cols-2;
+}
+.charts-grid > .page-chart-card {
+  @apply min-w-0 p-5 shadow-sm sm:p-[26px];
+}
+.charts-grid > .page-chart-card .section-heading {
+  @apply text-[13px] font-medium;
+}
+.charts-grid > .page-chart-card:nth-child(2) {
+  @apply sm:p-[30px];
+}
+.charts-grid > .page-chart-card:nth-child(2) .section-heading {
+  @apply text-section-title;
+}
+.charts-pie-help {
+  @apply text-text-muted size-[18px];
+}
+.charts-legend {
+  @apply flex items-center gap-1.5 pr-4 text-[9px] text-brand;
+}
+.charts-legend::before {
+  @apply size-[5px] rounded-full bg-brand content-[''];
+}
+.charts-bar-heading {
+  @apply w-full border-b border-divider pb-3;
+}
+.charts-bar-heading p {
+  @apply text-subtitle leading-tight text-text-muted;
+}
+.charts-bar-heading h3 {
+  @apply text-card-title leading-tight;
+}
+.charts-grid > .page-chart-card:nth-child(3) {
+  @apply sm:px-[30px] sm:pt-16 sm:pb-10;
+}
+.charts-period {
+  @apply relative text-brand;
+}
+.charts-period select {
+  @apply cursor-pointer appearance-none rounded-md bg-surface-page py-1.5 pr-6 pl-2 text-[9px];
+}
+.charts-period svg {
+  @apply pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2;
+}

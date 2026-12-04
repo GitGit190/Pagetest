@@ -1,0 +1,16 @@
+@reference "../index.css";
+.page-chart-card {
+  @apply grid h-[320px] min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-3 p-6;
+}
+.page-chart-card[data-size="compact"] {
+  @apply h-[279px];
+}
+.page-chart-card[data-size="expanded"] {
+  @apply h-[382px];
+}
+.page-chart-card[data-size="tall"] {
+  @apply h-[405px];
+}
+.page-chart-heading {
+  @apply layout-row flex-wrap justify-between;
+}

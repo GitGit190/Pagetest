@@ -1,0 +1,61 @@
+@reference "../../../../index.css";
+.report-metrics {
+  @apply grid min-h-[192px] items-center gap-y-5 px-5 sm:grid-cols-2 xl:grid-cols-4;
+}
+.report-metrics div {
+  @apply min-w-0 text-center;
+}
+.report-metrics div + div {
+  @apply xl:border-l xl:border-divider;
+}
+.report-metrics p {
+  @apply text-text-muted text-large;
+}
+.report-breakdown {
+  @apply grid gap-[30px] md:grid-cols-2;
+}
+.report-metrics + .page-chart-card {
+  @apply page-width px-5 py-6 sm:p-[30px];
+}
+.report-metrics + .page-chart-card .page-chart-heading {
+  @apply border-b border-divider pb-6;
+}
+.report-chart-heading {
+  @apply layout-row w-full justify-between;
+}
+.report-chart-heading p {
+  @apply text-subtitle leading-tight text-text-muted;
+}
+.report-chart-heading h3 {
+  @apply leading-tight;
+}
+.report-period {
+  @apply relative text-text-muted;
+}
+.report-period select {
+  @apply cursor-pointer appearance-none rounded-sm bg-transparent py-1 pr-6 pl-2 text-small;
+}
+.report-period svg {
+  @apply pointer-events-none absolute top-1/2 right-0 -translate-y-1/2;
+}
+
+/* Figma Report, node 207:1735 and child frames Reports, Sales, Loan income, Payment. */
+.report-metrics,
+.report-breakdown {
+  @apply page-width;
+}
+.report-breakdown > .page-chart-card {
+  @apply h-[330px] max-w-[566px] px-5 py-6 sm:p-[30px];
+}
+.report-breakdown .page-chart-heading {
+  @apply border-b border-divider pb-3;
+}
+
+@media (min-width: 1440px) {
+  .report-metrics {
+    @apply max-h-[192px] overflow-y-auto;
+  }
+  .report-metrics + .page-chart-card {
+    @apply max-h-[382px];
+  }
+}

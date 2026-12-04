@@ -1,0 +1,95 @@
+@reference "../../../../index.css";
+.setting-columns {
+  @apply grid items-start gap-[30px];
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+.setting-details {
+  @apply h-[980px] content-start px-7 py-5 overflow-hidden;
+}
+.setting-side {
+  @apply grid gap-7;
+}
+.setting-photo-card {
+  @apply p-0;
+}
+.setting-photo-heading {
+  @apply border-b border-divider px-[30px] py-4 text-body font-medium;
+}
+.setting-photo-body {
+  @apply grid gap-[30px] px-[30px] pt-[15px] pb-[30px];
+}
+.setting-photo {
+  @apply layout-row gap-[10px] text-small leading-tight;
+}
+.setting-photo .avatar,
+.setting-photo-preview,
+.setting-photo-placeholder {
+  @apply size-7 shrink-0 rounded-full;
+}
+.setting-photo-preview {
+  @apply object-cover;
+}
+.setting-photo-placeholder {
+  @apply grid place-items-center bg-surface-page text-text-muted;
+}
+.setting-photo-actions {
+  @apply flex gap-1 text-micro text-text-muted;
+}
+.setting-photo-actions button:last-child,
+.setting-photo-upload svg,
+.setting-google-card a {
+  @apply text-brand;
+}
+.setting-photo-actions button:enabled:hover,
+.setting-google-card a:hover {
+  @apply underline;
+}
+.setting-photo-upload {
+  @apply relative grid min-h-[212px] cursor-pointer place-content-center justify-items-center gap-7 rounded-lg p-3 text-center text-small leading-tight;
+}
+.setting-photo-upload input {
+  @apply absolute inset-0 h-full w-full cursor-pointer opacity-0;
+}
+.setting-photo-upload:focus-within {
+  @apply outline-2 outline-brand;
+}
+.setting-google-card {
+  @apply grid gap-3 px-6 py-5;
+}
+.setting-google-heading {
+  @apply layout-row justify-between;
+}
+.setting-google-heading svg {
+  @apply h-5 w-[60px] shrink-0;
+}
+.setting-google-card p {
+  @apply max-w-[230px] leading-tight text-text-muted;
+}
+.setting-connected {
+  @apply grid min-h-[22px] min-w-[100px] place-items-center rounded bg-brand-soft px-3 text-small text-brand;
+}
+@media (max-width: 750px) {
+  .setting-columns {
+    grid-template-columns: 1fr;
+  }
+  .setting-details {
+    min-height: auto;
+  }
+}
+
+/* Figma Setting, nodes 207:1973, 207:1988 and 207:2000. */
+.setting-details {
+  @apply max-w-[750px];
+}
+.setting-side {
+  @apply max-w-[382px];
+}
+
+@media (min-width: 1440px) {
+  .setting-columns {
+    grid-template-columns: minmax(0, 750px) minmax(0, 382px);
+  }
+  .setting-details {
+    @apply max-h-[980px] overflow-y-auto;
+  }
+}

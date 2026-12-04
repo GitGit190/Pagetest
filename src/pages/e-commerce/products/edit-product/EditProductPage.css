@@ -1,0 +1,15 @@
+@reference "../../../../index.css";
+
+.edit-product-form {
+  @apply page-width gap-[30px] p-4 shadow-sm sm:p-[30px];
+}
+.edit-product-section,
+.edit-product-actions {
+  @apply centered-form;
+}
+.edit-product-section {
+  @apply gap-[28px] p-5 shadow-sm sm:p-[30px];
+}
+.edit-product-actions .page-button {
+  @apply w-auto font-normal;
+}

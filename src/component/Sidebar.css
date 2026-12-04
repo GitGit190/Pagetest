@@ -1,0 +1,149 @@
+@reference "../index.css";
+
+.sidebar {
+  @apply flex min-w-0 flex-col bg-surface-default px-5 pb-5;
+}
+@media (min-width: 1440px) {
+  .sidebar {
+    /* Figma Home, node 207:746: 218 × 1200. */
+    @apply h-full max-h-[1200px] max-w-[218px] overflow-y-auto;
+  }
+}
+.sidebar-brand {
+  @apply mx-auto mb-12 mt-12 block w-fit rounded-lg text-brand;
+}
+.sidebar-brand [data-logo-accent] {
+  @apply text-brand-light;
+}
+.sidebar-navigation {
+  @apply flex flex-col gap-7;
+}
+.sidebar-group-title {
+  @apply relative flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-text-primary;
+}
+.sidebar-group-title::-webkit-details-marker,
+.sidebar-subgroup summary::-webkit-details-marker {
+  display: none;
+}
+.sidebar-group[data-active="true"] > .sidebar-group-title {
+  @apply bg-brand-soft text-brand;
+}
+.sidebar-group[data-active="true"] > .sidebar-group-title::before {
+  @apply absolute -left-5 inset-y-0 w-1.5 rounded-r-lg bg-brand content-[''];
+}
+.sidebar-item-icon {
+  @apply grid size-[18px] shrink-0 place-items-center;
+}
+.sidebar-chevron,
+.sidebar-sub-chevron {
+  @apply ml-auto shrink-0;
+}
+.sidebar-group[open] > .sidebar-group-title .sidebar-chevron,
+.sidebar-subgroup[open] > summary .sidebar-sub-chevron {
+  @apply rotate-180;
+}
+.sidebar-children {
+  @apply flex flex-col gap-3 pl-8 pt-4;
+}
+.sidebar-children a:hover,
+.sidebar-children a[aria-current="page"],
+.sidebar-children a[data-active="true"] {
+  @apply text-brand;
+}
+.sidebar-subgroup summary {
+  @apply flex cursor-pointer list-none items-center gap-2;
+}
+.sidebar-subgroup[open] > summary {
+  @apply text-brand;
+}
+.sidebar-sub-links {
+  @apply flex flex-col gap-2.5 pl-3 pt-2.5;
+}
+.sidebar-profile {
+  @apply mt-auto flex min-w-0 items-center gap-2 rounded-lg bg-brand p-2 text-white relative;
+}
+.sidebar-sign-out {
+  @apply shrink-0 rounded p-1 hover:bg-white/15 focus-visible:outline-2;
+}
+.sidebar-mobile-sign-out {
+  @apply hidden;
+}
+.sidebar-profile-text {
+  @apply flex min-w-0 grow flex-col whitespace-nowrap text-small;
+}
+.sidebar-profile-text span {
+  @apply truncate text-micro text-brand-soft;
+}
+.sidebar-profile-text strong {
+  @apply truncate;
+}
+.sidebar-mobile-toggle {
+  @apply hidden;
+}
+.sidebar-commerce-children,
+.sidebar-commerce-children .sidebar-sub-links {
+  @apply gap-0 pt-0;
+}
+.sidebar-commerce-children {
+  @apply pt-2.5;
+}
+.sidebar-commerce-children :is(a, summary, span[aria-disabled]) {
+  @apply flex min-h-10 items-center;
+}
+
+@media (min-width: 901px) {
+  .dashboard-layout-shell[data-commerce] .sidebar {
+    @apply max-h-none pr-3;
+  }
+  .dashboard-layout-shell[data-commerce] .sidebar-brand {
+    @apply mt-[50px] mb-[52px] -translate-x-1;
+  }
+  .dashboard-layout-shell[data-commerce] .sidebar-navigation {
+    @apply gap-[30px];
+  }
+  .dashboard-layout-shell[data-commerce] .sidebar-profile {
+    @apply mr-2 min-h-[55px];
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    @apply relative z-20 flex-row items-center justify-between gap-4 p-4;
+  }
+  .sidebar-brand {
+    @apply m-0 shrink-0;
+  }
+  .sidebar-brand svg {
+    @apply h-8 w-auto;
+  }
+  .sidebar-profile {
+    @apply hidden;
+  }
+  .sidebar-mobile-sign-out {
+    @apply block py-2 text-left text-small text-brand;
+  }
+  .sidebar-mobile-toggle {
+    @apply flex min-h-10 items-center gap-3 rounded-lg border border-divider bg-surface-default px-3 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+  .sidebar-mobile-toggle[aria-expanded="true"] {
+    @apply border-transparent bg-brand-soft text-brand;
+  }
+  .sidebar-mobile-toggle[aria-expanded="true"] svg {
+    @apply rotate-180;
+  }
+  .sidebar-navigation {
+    @apply absolute right-4 top-full hidden gap-2 overflow-y-auto overscroll-y-contain rounded-card border border-divider bg-surface-default px-5 py-4 shadow-lg;
+    inline-size: min(22rem, calc(100% - 2rem));
+    max-block-size: min(32rem, calc(100dvh - 5rem));
+  }
+  .sidebar-mobile-toggle[aria-expanded="true"] + .sidebar-navigation {
+    @apply flex;
+  }
+  .sidebar-children,
+  .sidebar-sub-links {
+    @apply gap-0 pt-1;
+  }
+  .sidebar-children :is(a, summary) {
+    @apply flex min-h-10 items-center;
+  }
+}

@@ -1,0 +1,24 @@
+@reference "../index.css";
+
+.data-table-panel {
+  @apply grid content-start gap-6 page-width;
+}
+
+.data-table-search {
+  @apply max-w-[280px];
+}
+
+.data-table-controls,
+.data-table-sort {
+  @apply inline-flex items-center gap-2 whitespace-nowrap;
+}
+
+.data-table-controls select {
+  @apply w-auto;
+}
+
+@media (min-width: 1440px) {
+  .data-table-panel {
+    @apply max-h-[910px] overflow-y-auto;
+  }
+}

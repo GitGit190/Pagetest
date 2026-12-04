@@ -1,0 +1,211 @@
+@reference "../../index.css";
+
+.dashboard-grid {
+  @apply mt-[35px] grid min-w-0 gap-[30px];
+  grid-template-columns: minmax(0, 1fr) 270px;
+}
+.dashboard-column {
+  @apply grid min-w-0 content-start gap-[30px];
+}
+.dashboard-activity-card {
+  @apply grid min-h-[572px] content-start gap-[30px] p-[30px];
+}
+.dashboard-activity {
+  @apply grid items-start gap-6;
+  grid-template-columns: 152px minmax(0, 1fr);
+}
+.dashboard-activity-summary {
+  @apply grid items-start gap-3;
+}
+.dashboard-user-total {
+  @apply text-dashboard-active-users leading-none text-brand;
+}
+.dashboard-page-views {
+  @apply flex items-center gap-2;
+}
+.dashboard-page-views svg {
+  @apply shrink-0 text-brand;
+}
+.dashboard-sparkline {
+  @apply h-[48px] w-[126px] max-w-full;
+}
+.dashboard-activity-chart {
+  @apply h-[237px] overflow-hidden rounded-card;
+  background: linear-gradient(110deg, #cba3fe, #8c42ed);
+}
+.dashboard-metrics {
+  @apply grid grid-cols-4 gap-3;
+}
+.dashboard-metric {
+  @apply grid min-w-0 gap-2 rounded-card border border-divider p-3;
+}
+.dashboard-metric strong {
+  @apply text-dashboard-metric leading-tight;
+}
+.dashboard-metric-label {
+  @apply flex items-center gap-5 text-large;
+}
+.dashboard-icon {
+  @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg;
+  color: var(--tone);
+  background: var(--tint);
+}
+.dashboard-metric-bar {
+  @apply h-1 rounded-full;
+  background: linear-gradient(90deg, var(--tone) 50%, var(--tint) 50%);
+}
+:is(.dashboard-metric, .dashboard-item)[data-tone="purple"] {
+  --tone: #6e39cb;
+  --tint: #deccfe;
+}
+:is(.dashboard-metric, .dashboard-item)[data-tone="green"] {
+  --tone: #533fe4;
+  --tint: #d3f9c7;
+}
+:is(.dashboard-metric, .dashboard-item)[data-tone="red"] {
+  --tone: #f93131;
+  --tint: #ffdce0;
+}
+:is(.dashboard-metric, .dashboard-item)[data-tone="blue"] {
+  --tone: #19afdb;
+  --tint: #d7f6fc;
+}
+.dashboard-sales-card {
+  @apply grid h-[410px] grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-4 p-[30px];
+}
+.dashboard-sales-header {
+  @apply layout-row justify-between;
+}
+.dashboard-legend {
+  @apply inline-flex items-center gap-2 text-text-muted;
+}
+.dashboard-legend::before {
+  @apply h-2 w-2 rounded-full bg-brand content-[''];
+}
+.dashboard-payout {
+  @apply flex min-h-[344px] flex-col items-center gap-6 p-[30px] text-center;
+}
+.dashboard-payout h2 {
+  @apply whitespace-nowrap;
+}
+.dashboard-payout strong {
+  @apply text-dashboard-active-users leading-tight text-brand;
+}
+.dashboard-payout p {
+  @apply max-w-[175px] text-subtitle text-text-muted;
+}
+.dashboard-payout button {
+  @apply rounded-card border border-divider px-4 py-3 text-brand hover:bg-brand-soft text-large;
+}
+.dashboard-dialog {
+  @apply m-auto w-[calc(100%-32px)] max-w-[420px] space-y-4 rounded-card border border-divider bg-white p-6 text-left;
+}
+.dashboard-dialog::backdrop {
+  background: rgb(30 20 45 / 35%);
+}
+.dashboard-dialog p {
+  @apply max-w-none;
+}
+.dashboard-items {
+  @apply grid min-h-[321px] content-start gap-4 p-[30px];
+}
+.dashboard-item summary {
+  @apply layout-row cursor-pointer list-none;
+}
+.dashboard-item summary::-webkit-details-marker {
+  display: none;
+}
+.dashboard-item .dashboard-icon {
+  @apply h-12 w-12;
+}
+.dashboard-item-text {
+  @apply flex min-w-0 grow flex-col text-subtitle;
+}
+.dashboard-item-text span,
+.dashboard-item p {
+  @apply text-text-muted text-large;
+}
+.dashboard-item-arrow {
+  @apply shrink-0;
+}
+.dashboard-item[open] .dashboard-item-arrow {
+  @apply rotate-90;
+}
+.dashboard-item p {
+  @apply ml-15 mt-1;
+}
+.dashboard-impressions {
+  @apply grid h-[287px] grid-rows-[auto_minmax(0,1fr)] gap-3 p-[30px];
+}
+
+@media (max-width: 1440px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-grid > :last-child {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .dashboard-activity,
+  .dashboard-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashboard-activity {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-activity-card,
+  .dashboard-sales-card,
+  .dashboard-payout,
+  .dashboard-items,
+  .dashboard-impressions {
+    @apply p-4;
+  }
+}
+
+/* Figma Home/Dashboard, nodes 207:683, 207:685, 207:740–744, 207:747–778. */
+.dashboard-activity-card,
+.dashboard-sales-card {
+  @apply max-w-[862px];
+}
+.dashboard-activity-chart {
+  @apply max-h-[237px] max-w-[625px];
+}
+.dashboard-metrics {
+  @apply max-w-[801px];
+}
+.dashboard-metric {
+  @apply max-w-[189px];
+}
+.dashboard-payout,
+.dashboard-items,
+.dashboard-impressions {
+  @apply max-w-[270px];
+}
+
+@media (min-width: 1440px) {
+  .dashboard-activity-card {
+    @apply max-h-[572px] overflow-y-auto;
+  }
+  .dashboard-metric {
+    @apply max-h-[162px];
+  }
+  .dashboard-sales-card {
+    @apply max-h-[410px];
+  }
+  .dashboard-payout {
+    @apply max-h-[344px] overflow-hidden;
+  }
+  .dashboard-items {
+    @apply max-h-[321px] overflow-y-auto;
+  }
+  .dashboard-impressions {
+    @apply max-h-[287px];
+  }
+}
+
+@media (max-width: 1120px) {
+  .dashboard-grid > :last-child {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 270px));
+  }
+}

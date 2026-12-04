@@ -1,0 +1,53 @@
+@reference "../../../index.css";
+
+.kanban-panel {
+  @apply grid content-start gap-[30px] page-width;
+}
+
+.kanban-new-task {
+  @apply max-w-[300px];
+}
+
+.kanban-board {
+  @apply grid max-w-[1102px] items-start gap-[30px] lg:grid-cols-[1fr_1fr_minmax(0,0.84fr)];
+}
+
+.kanban-column {
+  @apply grid min-w-0 content-start gap-4 rounded-card bg-surface-page p-4;
+}
+
+.kanban-task {
+  @apply grid max-w-[297px] content-start gap-2 p-3;
+}
+
+.kanban-column:last-child .kanban-task {
+  @apply max-w-[268px];
+}
+
+.kanban-owner {
+  @apply layout-row;
+}
+
+@media (min-width: 1440px) {
+  .kanban-panel {
+    @apply max-h-[1282px] overflow-y-auto;
+  }
+  .kanban-board {
+    @apply max-h-[1005px];
+  }
+  .kanban-column {
+    @apply overflow-y-auto;
+  }
+  .kanban-column:nth-child(1) {
+    @apply max-h-[832px];
+  }
+  .kanban-column:nth-child(2) {
+    @apply max-h-[599px];
+  }
+  .kanban-column:nth-child(3) {
+    @apply max-h-[945px];
+  }
+  .kanban-task {
+    @apply max-h-[143px] overflow-y-auto;
+  }
+}

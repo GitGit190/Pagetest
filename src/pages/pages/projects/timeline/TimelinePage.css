@@ -1,0 +1,60 @@
+@reference "../../../../index.css";
+.timeline-columns {
+  @apply grid max-w-[1100px] gap-[30px] lg:grid-cols-2 xl:gap-[100px];
+}
+.timeline-card {
+  @apply min-w-0 p-5 shadow-sm sm:p-[30px] xl:min-h-[1074px];
+  --event-background: var(--color-surface-default);
+}
+.timeline-card[data-theme="dark"] {
+  @apply border-text-primary bg-text-primary text-white;
+  --event-background: var(--color-text-primary);
+}
+.timeline-card h2 {
+  @apply text-card-title leading-tight font-bold;
+}
+.timeline-card ol {
+  @apply mt-[22px] grid;
+}
+
+.timeline-card li {
+  @apply relative grid min-h-[144px] grid-cols-[20px_minmax(0,1fr)] items-start gap-[19px] pb-5;
+  --event-color: var(--color-brand);
+}
+.timeline-card li::before {
+  @apply absolute top-6 bottom-2 left-[9px] w-px bg-[#d8d7da] content-[''];
+}
+.timeline-card li[data-tone="cyan"] { --event-color: #26c9ee; }
+.timeline-card li[data-tone="blue"] { --event-color: #503de1; }
+.timeline-card li[data-tone="lilac"] { --event-color: var(--color-brand-soft); }
+.timeline-card li[data-tone="red"] { --event-color: #fa2929; }
+.timeline-card li[data-tone="soft"] { --event-color: #ab77ff; }
+.timeline-icon {
+  @apply relative grid size-5 place-items-center;
+  color: var(--event-color);
+  background: var(--event-background);
+}
+.timeline-phone-icon path {
+  fill: currentColor;
+}
+.timeline-paypal-icon {
+  @apply h-5 w-auto;
+}
+.timeline-card small {
+  @apply mt-1 block text-micro leading-none text-text-muted;
+}
+.timeline-card p {
+  @apply mt-[11px] max-w-[300px] text-small leading-[15px] text-text-muted;
+}
+
+.timeline-title{
+  @apply text-large;
+}
+
+.timeline-tags {
+  @apply mt-2.5 flex flex-wrap gap-2.5;
+}
+.timeline-tags span {
+  @apply flex justify-center items-center w-[60px] h-[20px] rounded-sm px-1 text-small leading-none text-white;
+  background: var(--event-color);
+}

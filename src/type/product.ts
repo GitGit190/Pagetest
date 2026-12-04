@@ -1,0 +1,50 @@
+import { z } from "zod";
+
+export type Product = {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  price: number;
+  stock: number;
+  sku: string;
+  availabilityStatus: string;
+  thumbnail: string;
+  rating?: number;
+  tags?: string[];
+  brand?: string;
+  images?: string[];
+};
+
+export const productSchema = z.object({
+  title: z.string().trim().min(1, "Enter a product name."),
+  category: z.string().trim().min(1, "Enter a category."),
+  description: z.string().trim(),
+  thumbnail: z
+    .string()
+    .trim()
+    .refine(
+      (value) =>
+        !value ||
+        /^https?:\/\/[^\s]+$/i.test(value) ||
+        /^data:image\/(jpeg|png);base64,[a-z0-9+/=]+$/i.test(value),
+      "Enter a valid HTTP or HTTPS image URL.",
+    ),
+  sku: z.string().trim().min(1, "Enter a SKU."),
+  stock: z.number({ error: "Enter a whole quantity." }).int().min(0),
+  availabilityStatus: z.enum(["In Stock", "Low Stock", "Out of Stock"]),
+  price: z.number({ error: "Enter a valid price." }).min(0),
+});
+
+export type ProductValues = z.infer<typeof productSchema>;
+
+export const emptyProduct: ProductValues = {
+  title: "",
+  category: "",
+  description: "",
+  thumbnail: "",
+  sku: "",
+  stock: 0,
+  availabilityStatus: "In Stock",
+  price: 0,
+};

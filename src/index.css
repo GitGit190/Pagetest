@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-default: #fff;
+  --color-surface-page: #f4f5f9;
+  --color-text-primary: #3a3541;
+  --color-text-muted: #89868d;
+  --color-brand: #6e39cb;
+  --color-brand-light: #b388fe;
+  --color-brand-soft: #deccfe;
+  --color-divider: #ebeaf0;
+  --radius-card: 8px;
+  --spacing-shell-gutter: 30px;
+}
+
+@theme static {
+  --font-ui: "Lato", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  --text-micro: 10px;
+  --text-small: 12.6px;
+  --text-body: 14.2px;
+  --text-large: 16px;
+  --text-subtitle: 18px;
+  --text-section-title: 20.3px;
+  --text-card-title: 22.8px;
+  --text-page-title: 25.6px;
+  --text-display: 28.8px;
+
+  --text-dashboard-metric: 48px;
+  --text-dashboard-earnings: 62px;
+  --text-dashboard-active-users: 64px;
+}
+
+@utility layout-row {
+  @apply flex items-center gap-3;
+}
+
+@utility page-width {
+  @apply max-w-[1162px];
+}
+
+@utility centered-form {
+  @apply mx-auto w-full max-w-[750px];
+}
+
+@utility muted-caption {
+  @apply text-small text-text-muted;
+}
+
+@layer base {
+  body {
+    @apply m-0 min-w-0 bg-surface-page font-ui text-body text-text-primary;
+  }
+  button:enabled {
+    @apply cursor-pointer;
+  }
+  h1 {
+    @apply text-display font-bold;
+  }
+  h2{
+    @apply text-page-title font-bold;
+  }
+  h3 {
+    @apply text-card-title font-bold;
+  }
+  h4{
+    @apply text-section-title;
+  }
+  h5{
+    @apply text-subtitle font-bold;
+  }
+  h6{
+    @apply text-large;
+  }
+}
+
+@layer components {
+  .layout-stack {
+    @apply flex min-w-0 flex-col;
+  }
+  .layout-stack-to-row {
+    @apply flex min-w-0 flex-col;
+    @variant md {
+      @apply flex-row;
+    }
+  }
+  .page-heading {
+    @apply text-page-title font-bold text-brand;
+  }
+  .section-heading {
+    @apply text-section-title font-medium;
+  }
+  .surface-card {
+    @apply min-w-0 rounded-card border border-divider bg-surface-default;
+  }
+  .chart-host {
+    @apply h-full min-h-0 w-full min-w-0;
+  }
+}
+
+@layer components {
+  .page-stack {
+    @apply mt-[30px] grid min-w-0 content-start gap-[24px];
+  }
+  .page-panel {
+    @apply min-w-0 rounded-card border border-divider bg-white p-6;
+  }
+  .page-heading-row {
+    @apply flex flex-wrap items-start justify-between gap-4;
+  }
+  .page-caption {
+    @apply mt-1 text-text-muted;
+  }
+  .page-button {
+    @apply inline-flex lg:w-[100px] lg:h-[32px] min-h-8 items-center justify-center gap-2 rounded-sm bg-brand px-4 py-2 text-center text-small font-bold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .page-button[data-variant="outline"] {
+    @apply border border-brand bg-white text-brand;
+  }
+  .page-button[data-variant="outline-dark"] {
+    @apply border border-divider bg-white text-text-primary;
+  }
+  .page-button[data-variant="dark"] {
+    @apply bg-text-primary;
+  }
+  .page-fields {
+    @apply grid gap-x-7 gap-y-6 sm:grid-cols-2;
+  }
+  .page-form {
+    @apply grid gap-6;
+  }
+  .page-form
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .page-form select,
+  .page-form textarea,
+  .page-input {
+    @apply min-h-[46px] w-full min-w-0 rounded-lg border border-divider bg-surface-page px-4 py-2 outline-none focus:border-brand-light;
+  }
+  .page-form textarea {
+    @apply min-h-24 resize-y;
+  }
+  .page-feedback {
+    @apply rounded-card bg-brand-soft px-4 py-3 text-brand;
+  }
+  .page-link {
+    @apply text-brand hover:underline;
+  }
+  .page-table-wrap {
+    @apply overflow-x-auto;
+  }
+  .page-table {
+    @apply w-full text-left;
+  }
+  .page-table th,
+  .page-table td {
+    @apply border-b border-divider px-3 py-4;
+  }
+  .page-table th {
+    @apply whitespace-nowrap font-bold;
+  }
+  .page-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .page-actions {
+    @apply flex flex-wrap items-center justify-end gap-3;
+  }
+  .route-loading {
+    @apply p-6 text-text-muted;
+  }
+}

@@ -1,0 +1,55 @@
+@reference "../../../index.css";
+
+.calendar-layout {
+  @apply items-start gap-[30px] lg:grid-cols-[minmax(0,851px)_minmax(0,281px)];
+}
+
+.calendar-month {
+  @apply max-w-[851px];
+}
+
+.calendar-grid {
+  @apply mt-5 grid grid-cols-7 overflow-hidden rounded-card border border-divider;
+}
+
+.calendar-grid strong {
+  @apply border-b border-divider p-2 text-center text-small;
+}
+
+.calendar-grid button {
+  @apply grid min-h-14 min-w-0 content-start gap-2 border border-divider p-1 text-left text-small md:min-h-28 md:p-2;
+}
+
+.calendar-grid button:disabled {
+  @apply text-text-muted;
+}
+
+.calendar-grid button[aria-pressed="true"] {
+  @apply bg-brand-soft text-brand;
+}
+
+.calendar-grid button span {
+  @apply truncate rounded-sm bg-brand-soft px-1 text-brand;
+}
+
+.calendar-events {
+  @apply grid max-w-[281px] content-start gap-3;
+}
+
+.calendar-event {
+  @apply max-w-[251px] p-3;
+}
+
+.calendar-event p {
+  @apply muted-caption;
+}
+
+@media (min-width: 1440px) {
+  .calendar-events,
+  .calendar-month {
+    @apply max-h-[986px] overflow-y-auto;
+  }
+  .calendar-event {
+    @apply max-h-[105px] overflow-y-auto;
+  }
+}

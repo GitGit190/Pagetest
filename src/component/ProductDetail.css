@@ -1,0 +1,53 @@
+@reference "../index.css";
+
+.product-detail-dialog {
+  position: fixed;
+  inset: 0 0 0 var(--dashboard-sidebar-width, 0px);
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  @apply items-center justify-items-center bg-black/30 p-4;
+}
+
+.product-detail-dialog[open] {
+  display: grid;
+}
+
+.product-detail-dialog::backdrop {
+  background: transparent;
+}
+
+.product-detail-card {
+  @apply grid max-h-full w-full max-w-[660px] gap-5 overflow-y-auto shadow-lg;
+}
+
+.product-detail-card h2 {
+  @apply min-w-0 flex-1 wrap-anywhere;
+}
+
+.product-detail-content,
+.product-detail-info {
+  @apply grid min-w-0 content-start gap-4;
+}
+
+.product-detail-content[data-with-image="true"] {
+  @apply sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)];
+}
+
+.product-detail-content img {
+  @apply mx-auto max-h-44 w-full rounded-lg bg-surface-page object-contain;
+}
+
+.product-detail-fields {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(min(120px,100%),1fr))] gap-3 wrap-anywhere;
+}
+
+.product-detail-fields dt {
+  @apply text-small text-text-muted;
+}
+
+.product-detail-fields dd {
+  @apply font-bold;
+}

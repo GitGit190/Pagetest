@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm kê thiết kế Figma Untitled</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #232538; background: #f5f6fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1340px; margin: auto; padding: 36px 22px 64px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .65em; }
+  h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
+  h2 { font-size: 1.45rem; margin-top: 2rem; }
+  h3 { font-size: 1.08rem; margin-top: 1.35rem; }
+  section, header { background: white; border: 1px solid #dfe2eb; padding: 20px; border-radius: 10px; margin-top: 16px; }
+  section > h2:first-child { margin-top: 0; }
+  p { max-width: 90ch; margin: .6em 0; }
+  a { color: #50339d; text-underline-offset: .17em; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: .56rem .65rem; border-bottom: 1px solid #e4e6ef; vertical-align: top; text-align: left; }
+  thead th { position: sticky; top: 0; background: #f0eef8; z-index: 1; white-space: nowrap; }
+  .scroll { overflow: auto; max-height: 32rem; border: 1px solid #e4e6ef; border-radius: 6px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 12px 0; align-items: flex-end; }
+  label { display: grid; gap: 4px; font-size: .9rem; }
+  select, input, button { font: inherit; color: inherit; padding: .4rem .6rem; border: 1px solid #a9adbf; background: white; border-radius: 4px; }
+  input { min-width: min(280px, 75vw); }
+  code, .numbers { font-variant-numeric: tabular-nums; }
+  pre { font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 39rem; margin: .25rem 0; }
+  details summary { cursor: pointer; color: #50339d; }
+  td code { overflow-wrap: anywhere; }
+  .muted { color: #505269; }
+  .swatch { display: inline-block; width: .85em; height: .85em; border: 1px solid #adafbd; border-radius: 3px; margin-right: 5px; }
+  :focus-visible { outline: 2px solid #50339d; outline-offset: 2px; }
+</style>
+<main>
+<p style="margin:1rem">Bản khôi phục từ nhật ký chat. Danh sách frame được giữ, dữ liệu layer chi tiết cần nhập lại từ plugin Design Audit Export.</p>
+<header>
+  <h1>Kiểm kê thiết kế Figma Untitled</h1>
+  <p><strong>Page 1 có 37 màn hình trong 5 nhóm.</strong> Báo cáo ghi lại tọa độ và kích thước của 2.489 layer từ metadata Figma, cùng thuộc tính đọc sâu của 120 layer trong phần đầu màn hình Kanban và style của thẻ Top Countries.</p>
+  <p>Chi tiết về font, màu, Auto Layout và biến thể của các layer còn lại đang chờ dữ liệu. Figma đã báo hết lượt đọc chi tiết trên gói Starter. Số liệu trong bảng token ghi kèm bằng chứng và màn hình có thể áp dụng.</p>
+  <p><a href="https://www.figma.com/design/a1iDABntTwsXRi4wbAjRaH/Untitled?node-id=207-1072">Thiết kế Figma</a> · <a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/">Giới hạn truy cập Figma</a></p>
+  <nav aria-label="Nội dung"><a href="#tokens">Design token</a><a href="#countries">Top Countries</a><a href="#states">Trạng thái</a><a href="#screens">Màn hình</a><a href="#layers">Layer</a><a href="#kanban">Chi tiết Kanban</a><a href="#import-detail">Dữ liệu xuất đầy đủ</a></nav>
+</header>
+<section id="tokens">
+  <h2>Design token đề xuất</h2>
+  <p>Tên dưới đây là đề xuất. Các giá trị bằng nhau có thể dùng chung giá trị gốc và giữ tên theo vai trò ở cấp component. Các liên kết “đã đo” dẫn đến thông số trùng khớp trong file. Cột cuối nêu các nơi có thể áp dụng thêm theo vai trò.</p>
+  <div class="scroll"><table><thead><tr><th>Token đề xuất</th><th>Giá trị</th><th>Bằng chứng</th><th>Có thể áp dụng</th></tr></thead><tbody id="token-rows"></tbody></table></div>
+  <p>Truy vấn danh sách local styles và variable collections trả về rỗng. Top Countries có các style tham chiếu <code>Type/Dark</code>, <code>Surface/White</code>, <code>Title/H4</code>, <code>Title/H6</code> và <code>Drop Shadow</code>.</p>
+</section>
+<section id="countries">
+  <h2>Top Countries</h2>
+  <p>Thẻ <a href="https://www.figma.com/design/a1iDABntTwsXRi4wbAjRaH/Untitled?node-id=207-1072">207:1072</a> nằm ở x = 1123 và y = 673 trong Home/Analytics. Kích thước 287 × 354 px, Auto Layout dọc, bo góc 8 px, nền #FFFFFF. Shadow màu đen 15%, offset 0 × 0, blur 4 px và spread 0.</p>
+  <div class="scroll"><table><thead><tr><th>Phần tử</th><th>Kích thước (px)</th><th>Vị trí và khoảng cách (px)</th></tr></thead><tbody>
+  <tr><td>Khối nội dung</td><td>227 × 280</td><td>Inset trên, trái và phải 30. Khoảng trống đến đáy thẻ 44, tính từ hình học.</td></tr>
+  <tr><td>Tiêu đề</td><td>125 × 24</td><td>x = 0, y = 0 trong khối nội dung. Cách hàng đầu 30.</td></tr>
+  <tr><td>Pakistan · 54%</td><td>226 × 34</td><td>y = 54. Nhãn 60 × 19. Tỷ lệ ở x = 194.</td></tr>
+  <tr><td>Germany · 32%</td><td>226 × 34</td><td>y = 118. Nhãn 65 × 19. Tỷ lệ ở x = 194.</td></tr>
+  <tr><td>United State · 27%</td><td>227 × 34</td><td>y = 182. Nhãn 88 × 19. Tỷ lệ ở x = 195.</td></tr>
+  <tr><td>Spain · 25%</td><td>227 × 34</td><td>y = 246. Nhãn 39 × 19. Tỷ lệ ở x = 195.</td></tr>
+  <tr><td>Cờ, nhãn và tỷ lệ</td><td>Cờ 34 × 34, tỷ lệ 32 × 19</td><td>Nhãn ở x = 49, cách cờ 15. Nhãn và tỷ lệ ở y = 7,5 trong hàng. Các hàng cách nhau 30.</td></tr>
+  </tbody></table></div>
+  <p>Style chữ được trả về cho thẻ gồm Lato Medium 500 ở 20,25 px (<code>Title/H4</code>) và 16 px (<code>Title/H6</code>), tracking 0, line height hiển thị là 100 trong kết quả style Figma. Màu chữ <code>Type/Dark</code> là #3A3541.</p>
+</section>
+<section id="states">
+  <h2>Trạng thái thấy trong thiết kế</h2>
+  <div class="scroll"><table><thead><tr><th>Màn hình</th><th>Trạng thái hoặc biến thể trình bày</th><th>Chi tiết đã xác minh</th></tr></thead><tbody id="state-rows"></tbody></table></div>
+  <p>Trạng thái trong bảng lấy từ tên layer, nội dung, canvas hoặc thuộc tính hiển thị. Màu chi tiết cho trạng thái đơn hàng, notification và từng bước wizard cùng các chuyển tiếp prototype của toàn file vẫn cần kiểm tra.</p>
+</section>
+<section id="screens">
+  <h2>Danh mục màn hình</h2>
+  <p>Mỗi màn hình có link riêng theo node ID, kể cả các frame trùng tên. Cột cuối liệt kê layer cấp đầu để tra kích thước component theo màn hình.</p>
+  <div class="scroll"><table><thead><tr><th>Nhóm</th><th>Màn hình</th><th>Kích thước (px)</th><th>Layer cấp đầu và kích thước</th></tr></thead><tbody id="screen-rows"></tbody></table></div>
+</section>
+<section id="layers">
+  <h2>Kích thước và vị trí layer</h2>
+  <p>Tọa độ x/y tính theo layer cha trong Figma. Khoảng đến mép cha ghi theo thứ tự trên/phải/dưới/trái. Gap ngang hoặc dọc tính đến layer anh em gần nhất theo từng hướng, với điều kiện hai layer có phần chiếu trùng trên trục còn lại. Đây là số liệu hình học. Giá trị Auto Layout nằm ở phần thuộc tính đọc sâu. Cây metadata liệt kê các instance ở cấp được trả về. Danh mục mở rộng của 37 màn hình đếm 7.769 node, kể cả layer con trong instance và chính các frame màn hình.</p>
+  <div class="controls"><label>Màn hình<select id="screen-filter"><option value="">Tất cả màn hình</option><option value="loose">Layer ngoài màn hình</option></select></label><label>Tên layer, loại hoặc ID<input type="search" id="query" placeholder="Top Countries, instance, 207:1072"></label><button id="previous" type="button">Trang trước</button><button id="next" type="button">Trang sau</button></div>
+  <p id="layer-count" role="status"></p>
+  <div class="scroll" id="layer-scroll"><table><thead><tr><th>Màn hình</th><th>Layer và loại</th><th>Layer cha</th><th>x × y (px)</th><th>Rộng × cao (px)</th><th>Khoảng cách hình học (px)</th></tr></thead><tbody id="layer-rows"></tbody></table></div>
+</section>
+<section id="kanban">
+  <h2>Thông số chi tiết Kanban</h2>
+  <p>120/511 node đã lấy được thuộc tính. Bảng giữ nguyên kích thước gốc, thiết lập Auto Layout, font, fill, stroke, bo góc, hiệu ứng và thông tin trạng thái có trong phần dữ liệu này. Một số màu được định dạng thành hex để tra nhanh, kèm các giá trị gốc trong mục chi tiết.</p>
+  <div class="scroll"><table><thead><tr><th>Layer</th><th>Rộng × cao (px)</th><th>Auto Layout</th><th>Font</th><th>Fill / Stroke</th><th>Bo góc</th><th>Thuộc tính Figma</th></tr></thead><tbody id="kanban-rows"></tbody></table></div>
+</section>
+<section id="import-detail">
+  <h2>Dữ liệu xuất đầy đủ</h2>
+  <p>Chọn JSON từ plugin Design Audit Export để tra thuộc tính gốc và đối chiếu các giá trị lặp theo từng màn hình. Báo cáo xử lý tệp trong trình duyệt.</p>
+  <details>
+    <summary>Cách xuất JSON từ Figma Desktop</summary>
+    <ol>
+      <li>Mở thiết kế Untitled bằng tài khoản có quyền chạy plugin trong file.</li>
+      <li>Mở Plugins → Development → Import plugin from manifest…, rồi chọn <a href="figma-audit-export/manifest.json">figma-audit-export/manifest.json</a> trong thư mục báo cáo.</li>
+      <li>Chạy Design Audit Export, chọn Đọc thiết kế rồi chọn Tải JSON. Mở JSON ở bảng bên dưới hoặc gửi tệp để cập nhật báo cáo.</li>
+    </ol>
+    <p>Plugin đọc thuộc tính layer qua API Figma và tải JSON về máy. <a href="https://help.figma.com/hc/en-us/articles/360042786733-Create-a-classic-plugin-for-development">Hướng dẫn của Figma</a></p>
+  </details>
+  <div class="controls"><label>Tệp JSON Figma<input id="audit-upload" type="file" accept=".json,application/json"></label></div>
+  <p id="audit-upload-status" role="status"></p>
+  <div id="audit-imported" hidden>
+    <div class="controls"><label>Màn hình<select id="import-screen"></select></label><label>Tên layer, ID hoặc token<input id="import-query" type="search"></label></div>
+    <h3>Thuộc tính gốc</h3>
+    <p id="import-layer-count"></p><button id="import-layer-prev" type="button">Trang trước</button> <button id="import-layer-next" type="button">Trang sau</button>
+    <div class="scroll"><table><thead><tr><th>Layer</th><th>Màn hình</th><th>Rộng × cao</th><th>Trạng thái Figma</th><th>Thuộc tính</th></tr></thead><tbody id="import-layer-table"></tbody></table></div>
+    <h3>Giá trị có thể đưa vào design token</h3>
+    <p>Các đề xuất được nhóm theo loại thuộc tính và giá trị trùng nhau. Màn hình bên dưới là nơi quan sát được thuộc tính đó. Có thể kiểm tra số lần xuất hiện và layer nguồn trước khi đặt tên theo vai trò.</p>
+    <p id="import-token-count"></p><button id="import-token-prev" type="button">Trang trước</button> <button id="import-token-next" type="button">Trang sau</button>
+    <div class="scroll"><table><thead><tr><th>Nhóm thuộc tính</th><th>Giá trị</th><th>Số layer</th><th>Màn hình, node nguồn</th></tr></thead><tbody id="import-token-table"></tbody></table></div>
+    <h3>Style, variable và định nghĩa component</h3>
+    <div id="import-library"></div>
+  </div>
+</section>
+</main>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const data = JSON.parse(document.getElementById('audit-data').textContent);
+    const { screens, rows, kanban, suggestions } = data;
+    const byId = new Map(rows.map(row => [row[0], row]));
+    const screenById = new Map(screens.map(row => [row[0], row]));
+    const $ = id => document.getElementById(id);
+    const text = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    const link = (id, label = id) => `<a href="https://www.figma.com/design/a1iDABntTwsXRi4wbAjRaH/Untitled?node-id=${encodeURIComponent(id.replace(/^I/, '').split(';')[0].replaceAll(':', '-'))}">${text(label)}</a>`;
+    const nameOf = id => {
+      const row = screenById.get(id);
+      return row ? `${row[2]} · ${id}` : id;
+    };
+    const size = (w, h) => `${w} × ${h}`;
+    const tableRow = cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`;
+    const screenLinks = ids => [...new Set(ids)].map(id => link(id, nameOf(id))).join(', ');
+    const matches = (index) => {
+      const ids = suggestions[index];
+      const parents = ids.map(id => byId.get(id)[8]);
+      const count = new Set(parents).size;
+      return `<details><summary>${ids.length} layer trên ${count} màn hình đã đo</summary>${screenLinks(parents)}</details>`;
+    };
+    const exact = (...ids) => screenLinks(ids);
+    const tokenRows = [
+      ['layout.desktop.reference-width', '1440 px', '37/37 frame màn hình', 'Các frame desktop trong cả 5 nhóm. Đây là chiều rộng mẫu của thiết kế.'],
+      ['layout.sidebar.width', '218 px', matches(0), 'Home, Pages, Applications và E-commerce App. Chiều cao theo màn hình.'],
+      ['layout.top-bar.height', '46 px', matches(1), 'Các màn hình có Top Bar. Rộng 484–703 px trong Figma.'],
+      ['layout.shell.gutter', '30 px', `Hình học của ${exact('207:682', '207:954', '207:2500')}: sidebar 218, mép nội dung x = 248.`, 'Các màn hình dùng cùng bố cục shell.'],
+      ['size.control.default-height', '46 px', `${matches(5)}${link('207:3540', 'Reset password')}`, 'Ô tìm kiếm, trường nhập và nút lớn trong Applications, E-commerce App và Login+Signup.'],
+      ['component.input.reference-width / labeled-height', '330 px / 75 px', `${matches(5)}${matches(6)}`, 'New users, Login, Sign in, Signup và Forgot password theo cấu trúc trường nhập.'],
+      ['component.button.small.width / height', '100 px / 32 px', matches(2), 'Wizard và form sản phẩm. Các nút nhỏ 60 × 20 px cần tên theo vai trò riêng.'],
+      ['component.icon-button.size / icon.size', '40 px / 18 px', `${link('207:2516', 'Icon button')}, ${link('207:2518', 'Icon/filter')}, ${link('207:2532', 'Icon/share')}`, 'Kanban. Có thể tái dùng ở thanh công cụ của Data tables, Calendar và Product list.'],
+      ['component.form-card.width', '750 px', matches(3), 'Wizard, Product và form có chiều rộng tương đương ở New project, Security.'],
+      ['component.data-table.width', '1162 px', matches(4), 'Data tables, Product list và Order list. Cả ba có frame nội dung 1162 × 910 px.'],
+      ['space.10 / space.15 / space.20 / space.30', '10 / 15 / 20 / 30 px', `Auto Layout Kanban và hình học ${link('207:1072', 'Top Countries')}.`, '10 cho tiêu đề + mô tả ở Kanban, 15 cho icon + nhãn, 20 cho nhóm avatar + nút, 30 cho hàng và inset của thẻ Analytics. Có thể áp dụng ở các thẻ, danh sách tương tự trong Dashboard, Report và Profile overview.'],
+      ['component.country-card.width / height', '287 / 354 px', link('207:1072', 'Top Countries'), 'Analytics. Cột Device Category cũng rộng 287 px và cao 340 px.'],
+      ['component.country-row.height / flag.size / label-gap', '34 / 34 / 15 px', `${matches(7)}${link('207:1075', 'Hàng Pakistan')}`, 'Top Countries. Device Category có hàng 34 px với icon 18 px.'],
+      ['radius.surface / radius.search-pill', '8 / 30 px', `${link('207:1072', 'Top Countries')}, ${link('207:2510', 'Panel Kanban')}, ${link('207:2503', 'Kanban Search')}`, '8 cho card và panel ở Home, Chart, Report, Kanban. 30 cho biến thể ô tìm kiếm bo tròn.'],
+      ['border.control.width / color', '1 px / #DBDCDE', link('207:2503', 'Kanban Search'), 'Biến thể có viền của ô tìm kiếm và trường nhập.'],
+      ['color.surface.default', '#FFFFFF', `${link('207:1072', 'Top Countries')}, ${link('207:2510', 'Panel Kanban')}`, 'Card, sidebar, ô tìm kiếm trong Home, Pages, Applications, E-commerce App.'],
+      ['color.surface.subtle', '#F4F5F9', link('207:2500', 'Kanban'), 'Nền màn hình, nhóm icon hoặc ô tìm kiếm trong shell desktop.'],
+      ['color.text.primary / color.text.muted', '#3A3541 / #89868D', `${link('207:1072', 'Top Countries')}, ${link('207:2504', 'Placeholder Kanban')}`, 'Tiêu đề, nội dung, nhãn phụ và placeholder. Áp dụng theo vai trò cho các nhóm màn hình.'],
+      ['color.brand.accent / color.brand.highlight', '#6E39CB / #B388FE', `${link('207:2502', 'Tiêu đề Kanban')} và vector logo trong sidebar`, 'Tiêu đề hoặc icon nhấn. Có thể dùng chung ở shell Home, Pages, Applications và E-commerce App.'],
+      ['color.nav.option.emphasis', '#DECCFE', `${link('207:2509', 'Sidebar Kanban')}, fill nhìn thấy trên mục được nhấn.`, 'Mục điều hướng đang được nhấn trong các sidebar dùng chung.'],
+      ['font.heading.medium / font.label.medium', 'Lato 500 · 20,25 / 16 px', `${link('207:1072', 'Title/H4 và Title/H6')}, ${link('207:2512', 'Kanban Overview 20,25 px')}`, 'Tiêu đề thẻ và nhãn. Home, Report, Analytics và danh sách có cấu trúc tương tự.'],
+      ['font.page-title', 'Lato Bold 700 · 25,63 px · Auto · tracking 0', link('207:2502', 'Kanban'), 'Tiêu đề trang có cùng vai trò trong shell.'],
+      ['font.body / font.caption / font.micro', 'Lato Regular 400 · 14,22 / 12,64 / 10 px · Auto · tracking 0', link('207:2509', 'Sidebar và caption Kanban'), 'Nội dung, caption và metadata trong thẻ hoặc danh sách.'],
+      ['font.search.placeholder', 'DM Sans Regular 400 · 14,22 px · Auto · tracking 0', link('207:2504', 'Placeholder Kanban'), 'Biến thể ô tìm kiếm tái sử dụng trong shell.'],
+      ['effect.surface.shadow', '0 0 4 px · spread 0 · đen 15%', `${link('207:1072', 'Top Countries')}, ${link('207:2510', 'Panel Kanban')}`, 'Card trắng ở Analytics và Kanban, cùng các panel có hiệu ứng tương đương.'],
+      ['color.status.* / color.notification.*', 'Màu theo trạng thái cần xác minh', `${exact('207:3219', '207:3338', '207:2225')}`, 'Order list, chi tiết đơn hàng và Notification. Đặt alias theo ý nghĩa trạng thái sau khi đọc được fill và stroke.']
+    ];
+    $('token-rows').innerHTML = tokenRows.map(([token, value, evidence, use]) => tableRow([`<code>${text(token)}</code>`, text(value), evidence, text(use)])).join('');
+    const stateRows = [
+      [exact('207:954'), 'Day được chọn, Week và Month là các lựa chọn còn lại', 'Canvas thể hiện Day trên pill sáng. Pill Day 57 × 25 px. Nhãn Day 25 × 17, Week 37 × 18 và Month 43 × 18 px.'],
+      [exact('207:954'), 'Top Countries có một cách trình bày đã quan sát', 'Danh sách tĩnh gồm 4 dòng số liệu. Chưa xác minh biến thể tương tác của thẻ.'],
+      [exact('207:2500'), 'Mục sidebar được nhấn và mục thường', 'Mục nhấn 185 × 40 px, bo góc 8, fill hiển thị #DECCFE. Các mục thường 206 × 40 px trong mẫu và có fill bị tắt.'],
+      [exact('207:2500'), 'Ẩn icon show password trong ô tìm kiếm', 'Layer 207:2506 có visible=false, 18 × 14 px. Icon/search 13 × 14 px trong cùng ô đang hiển thị.'],
+      [exact('207:2500'), 'Nhóm công việc To Do và In Progress', 'Có tên nhóm trong metadata. Đây là nhãn nghiệp vụ trên board.'],
+      [exact('207:2566', '207:2617', '207:2660'), 'Wizard About, Account, Address', 'Ba frame 1440 × 1024 px, Card 750 px rộng, stepper 706 × 30 px. Mỗi frame có nội dung bước riêng.'],
+      [exact('207:2947', '207:3007', '207:3042', '207:3078'), 'Product Info, Media, Social, Pricing', 'Bốn frame form 1440 × 1024 px có stepper 1011 × 30 px. Ở bản 207:2982 nhiều mục xuất hiện cùng trang.'],
+      [exact('207:3219', '207:3338'), 'Paid, Canceled, Refunded, Delivered', 'Nhãn trạng thái đơn hàng. Tra kích thước từng nhãn trong danh mục layer.'],
+      [exact('207:2225'), 'Success, Warning, Danger, Secondary', 'Bốn biến thể Notification có frame 110 × 89 px và layer cùng tên 84 × 38 px.'],
+      [exact('207:3420', '207:3444', '207:3469', '207:3488', '207:3507', '207:3532'), 'Signup, Sign in, Login, Forgot password', 'Các màn hình xác thực theo flow. Các frame Signup trùng tên được phân biệt bằng ID.']
+    ];
+    $('state-rows').innerHTML = stateRows.map(([screen, state, evidence]) => tableRow([screen, text(state), text(evidence)])).join('');
+    $('screen-rows').innerHTML = screens.map(screen => tableRow([
+      text(screen[8]), link(screen[0], nameOf(screen[0])), text(size(screen[6], screen[7])),
+      rows.filter(row => row[1] === screen[0]).map(row => `${link(row[0], row[2])} ${text(size(row[6], row[7]))}`).join(' · ')
+    ])).join('');
+    $('screen-filter').insertAdjacentHTML('beforeend', screens.map(row => `<option value="${text(row[0])}">${text(row[8])} / ${text(nameOf(row[0]))}</option>`).join(''));
+
+    let current = 0;
+    const perPage = 100;
+    const byParent = new Map();
+    for (const item of rows) {
+      if (!byParent.has(item[1])) byParent.set(item[1], []);
+      byParent.get(item[1]).push(item);
+    }
+    const distance = value => String(Math.round(value * 1000) / 1000);
+    const nearest = candidates => candidates.reduce((best, value) => value >= 0 ? Math.min(best, value) : best, Infinity);
+    const geometry = row => {
+      const parent = byId.get(row[1]);
+      const [x, y, w, h] = row.slice(4, 8);
+      const insets = parent ? [y, parent[6] - x - w, parent[7] - y - h, x].map(distance).join(' / ') : '—';
+      const horizontal = [], vertical = [];
+      for (const peer of byParent.get(row[1])) {
+        if (row === peer) continue;
+        const [px, py, pw, ph] = peer.slice(4, 8);
+        if (Math.min(y + h, py + ph) > Math.max(y, py)) horizontal.push(px - x - w, x - px - pw);
+        if (Math.min(x + w, px + pw) > Math.max(x, px)) vertical.push(py - y - h, y - py - ph);
+      }
+      const gap = value => Number.isFinite(value) ? distance(value) : '—';
+      return `Mép cha ${text(insets)}<br>Gap ngang ${gap(nearest(horizontal))} · dọc ${gap(nearest(vertical))}`;
+    };
+    const normalize = value => String(value).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    const showLayers = () => {
+      const filter = $('screen-filter').value;
+      const query = normalize($('query').value.trim());
+      const filtered = rows.filter(row => (!filter || (row[8] ?? 'loose') === filter) && (!query || normalize(`${row[2]} ${row[0]} ${row[3]}`).includes(query)));
+      const pages = Math.ceil(filtered.length / perPage);
+      current = Math.max(0, Math.min(current, pages - 1));
+      const items = filtered.slice(current * perPage, (current + 1) * perPage);
+      $('layer-count').textContent = pages ? `${filtered.length.toLocaleString('vi-VN')} layer · trang ${current + 1}/${pages}` : 'Không có layer phù hợp.';
+      $('previous').disabled = current === 0;
+      $('next').disabled = current + 1 >= pages;
+      $('layer-scroll').scrollTop = 0;
+      $('layer-rows').innerHTML = items.map(row => tableRow([
+        row[8] ? link(row[8], nameOf(row[8])) : 'Page 1', `${link(row[0], row[2])}<br><code>${text(row[0])}</code> · ${text(row[3])}`,
+        byId.has(row[1]) ? link(row[1], byId.get(row[1])[2]) : text(row[1] ?? '—'), text(size(row[4], row[5])), text(size(row[6], row[7])), geometry(row)
+      ])).join('');
+    };
+    $('previous').addEventListener('click', () => { current--; showLayers(); });
+    $('next').addEventListener('click', () => { current++; showLayers(); });
+    $('screen-filter').addEventListener('change', () => { current = 0; showLayers(); });
+    $('query').addEventListener('input', () => { current = 0; showLayers(); });
+    showLayers();
+
+    const hex = color => '#' + ['r', 'g', 'b'].map(key => Math.round(color[key] * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const colors = paints => Array.isArray(paints) ? paints.map(paint => {
+      const value = paint.color ? hex(paint.color) : paint.type;
+      const swatch = paint.color ? `<span class="swatch" style="background:${value}"></span>` : '';
+      return `${swatch}${text(value)}${paint.opacity !== undefined && paint.opacity !== 1 ? ` · ${text(paint.opacity * 100)}%` : ''}${paint.visible === false ? ' · Ẩn' : ''}`;
+    }).join('<br>') || '—' : (paints === -1 ? 'Nhiều giá trị' : '—');
+    const property = (name, index) => index === -1 ? 'MIXED' : kanban.dict[name]?.[index] ?? null;
+    $('kanban-rows').innerHTML = kanban.rows.map(row => {
+      const lookup = Object.fromEntries(['layout', 'appearance', 'fills', 'strokes', 'effects', 'text', 'state', 'variables', 'grid'].map((name, i) => [name, property(name, row[9 + i])]));
+      const { layout, appearance, fills, strokes, text: typography } = lookup;
+      const auto = layout?.layoutMode && layout.layoutMode !== 'NONE';
+      const type = typography ? `${typography.fontName?.family ?? typography.fontName} · ${typography.fontName?.style ?? ''} ${typography.fontWeight} · ${typeof typography.fontSize === 'number' ? +typography.fontSize.toFixed(3) : typography.fontSize} px` : '—';
+      return tableRow([
+        `${link(row[0], row[2])}<br><code>${text(row[0])}</code> · ${text(row[3])}${row[4] === false ? ' · Ẩn' : ''}`, text(size(row[7], row[8])),
+        auto ? text(`${layout.layoutMode} · gap ${layout.itemSpacing} · padding ${layout.paddingTop}/${layout.paddingRight}/${layout.paddingBottom}/${layout.paddingLeft}`) : '—', text(type), `${colors(fills)}<br>${colors(strokes)}`, text(appearance?.cornerRadius ?? '—'),
+        `<details><summary>Xem thông số</summary><pre>${text(JSON.stringify({ parentId: row[1], visible: row[4], x: row[5], y: row[6], width: row[7], height: row[8], ...lookup }, null, 2))}</pre></details>`
+      ]);
+    }).join('');
+  });
+</script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const $ = id => document.getElementById(id);
+    const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    const fold = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    const link = (id, label) => !id ? escape(label ?? '—') : `<a href="https://www.figma.com/design/a1iDABntTwsXRi4wbAjRaH/Untitled?node-id=${encodeURIComponent(id.replace(/^I/, '').split(';')[0].replaceAll(':', '-'))}">${escape(label ?? id)}</a>`;
+    const tr = values => `<tr>${values.map(value => `<td>${value}</td>`).join('')}</tr>`;
+    const json = value => escape(JSON.stringify(value, null, 2));
+    const count = value => value.toLocaleString('vi-VN');
+    const px = value => Number.isFinite(value) ? Number(value.toFixed(3)) : null;
+    const color = c => c ? '#' + ['r', 'g', 'b'].map(k => Math.round(c[k] * 255).toString(16).padStart(2, '0')).join('').toUpperCase() : null;
+    const tokenNames = { fill: 'Fill', stroke: 'Stroke', textColor: 'Màu chữ', effect: 'Hiệu ứng', text: 'Font', radius: 'Bo góc (px)', width: 'Rộng component (px)', height: 'Cao component (px)', gap: 'Gap (px)', padding: 'Padding (px)', border: 'Độ dày viền (px)' };
+    let data, nodesById, definitions, tokens, layers, pages = { layer: 0, token: 0 };
+    const pageSize = 60;
+
+    function candidates(nodes) {
+      const groups = new Map();
+      function add(kind, value, node) {
+        if (value === null || value === undefined) return;
+        const key = JSON.stringify([kind, value]);
+        const token = groups.get(key) ?? { kind, value, nodes: new Set(), screens: new Map() };
+        token.nodes.add(node.id);
+        if (node.screenId && !token.screens.has(node.screenId)) token.screens.set(node.screenId, node.id);
+        groups.set(key, token);
+      }
+      const visibility = new Map();
+      function visible(node) {
+        if (visibility.has(node.id)) return visibility.get(node.id);
+        const parent = nodesById.get(node.parentId);
+        const result = node.geometry?.visible !== false && (!parent || visible(parent));
+        visibility.set(node.id, result);
+        return result;
+      }
+      function paints(kind, list, node) {
+        if (!Array.isArray(list)) return;
+        for (const paint of list) {
+          if (paint.visible === false) continue;
+          if (paint.type === 'SOLID') add(kind, { hex: color(paint.color), opacity: px(paint.opacity ?? 1) }, node);
+          if (paint.gradientStops) add(kind, { type: paint.type, stops: paint.gradientStops.map(stop => ({ position: px(stop.position), hex: color(stop.color), opacity: px(stop.color.a) })), transform: paint.gradientTransform, opacity: px(paint.opacity ?? 1) }, node);
+        }
+      }
+      for (const node of nodes) {
+        if (!visible(node)) continue;
+        const { geometry, layout, appearance } = node;
+        if (['INSTANCE', 'COMPONENT', 'COMPONENT_SET'].includes(node.type)) {
+          add('width', px(geometry.width), node);
+          add('height', px(geometry.height), node);
+        }
+        if (['HORIZONTAL', 'VERTICAL', 'GRID'].includes(layout.layoutMode)) {
+          for (const gap of [layout.itemSpacing, layout.counterAxisSpacing]) add('gap', px(gap), node);
+          for (const side of ['Top', 'Right', 'Bottom', 'Left']) add('padding', px(layout['padding' + side]), node);
+        }
+        for (const property of ['cornerRadius', 'topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) {
+          const radius = px(appearance[property]);
+          if (radius) add('radius', radius, node);
+        }
+        paints(node.type === 'TEXT' ? 'textColor' : 'fill', appearance.fills, node);
+        paints('stroke', appearance.strokes, node);
+        if (appearance.strokes?.length) for (const property of ['strokeWeight', 'strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight']) add('border', px(appearance[property]), node);
+        if (Array.isArray(appearance.effects)) for (const effect of appearance.effects) {
+          if (effect.visible !== false) add('effect', { type: effect.type, radius: px(effect.radius), spread: px(effect.spread), offset: effect.offset, hex: color(effect.color), opacity: px(effect.color?.a) }, node);
+        }
+        if (node.text) {
+          for (const run of node.text.runs?.length ? node.text.runs : [node.text]) {
+            if (run.fontName?.family) add('text', { family: run.fontName.family, style: run.fontName.style, weight: run.fontWeight, size: px(run.fontSize), lineHeight: run.lineHeight, tracking: run.letterSpacing }, node);
+            paints('textColor', run.fills, node);
+          }
+        }
+      }
+      return [...groups.values()].filter(token => token.nodes.size > 1 || ['textColor', 'fill', 'stroke', 'effect', 'text'].includes(token.kind)).sort((a, b) => a.kind.localeCompare(b.kind) || b.nodes.size - a.nodes.size);
+    }
+
+    function render() {
+      const screen = $('import-screen').value;
+      const query = fold($('import-query').value.trim());
+      const visibleLayers = layers.filter(node => (!screen || node.screenId === screen) && fold(`${node.name} ${node.id} ${node.type} ${node.text?.characters ?? ''}`).includes(query));
+      const visibleTokens = tokens.filter(token => (!screen || token.screens.has(screen)) && fold(`${tokenNames[token.kind]} ${JSON.stringify(token.value)}`).includes(query));
+      function paginate(key, results, message) {
+        const max = Math.max(1, Math.ceil(results.length / pageSize));
+        pages[key] = Math.min(Math.max(0, pages[key]), max - 1);
+        $('import-' + key + '-count').textContent = `${count(results.length)} ${message} · Trang ${pages[key] + 1}/${max}`;
+        $('import-' + key + '-prev').disabled = pages[key] === 0;
+        $('import-' + key + '-next').disabled = pages[key] + 1 >= max;
+        return results.slice(pages[key] * pageSize, (pages[key] + 1) * pageSize);
+      }
+      $('import-layer-table').innerHTML = paginate('layer', visibleLayers, 'layer').map(node => {
+        const { geometry, state } = node;
+        const definition = definitions.get(state.mainComponentId);
+        const variant = state.variantProperties ?? definition?.variantProperties;
+        const status = [geometry.visible === false ? 'Ẩn' : 'Hiển thị', variant ? Object.entries(variant).map(([k, v]) => `${k}=${v}`).join(', ') : '', state.reactions?.length ? `${state.reactions.length} tương tác` : ''].filter(Boolean).join(' · ');
+        return tr([link(node.id, node.name) + `<br><code>${escape(node.id)}</code> · ${escape(node.type)}`, link(node.screenId, nodesById.get(node.screenId)?.name), escape(`${geometry.width ?? '—'} × ${geometry.height ?? '—'}`), escape(status), `<details><summary>Xem dữ liệu</summary><pre>${json({ ...node, mainComponent: definition })}</pre></details>`]);
+      }).join('');
+      $('import-token-table').innerHTML = paginate('token', visibleTokens, 'giá trị').map(token => tr([
+        escape(tokenNames[token.kind]), `<pre>${json(token.value)}</pre>`, escape(token.nodes.size),
+        `<details><summary>${token.screens.size} màn hình</summary>${[...token.screens].map(([screenId, example]) => `${link(screenId, nodesById.get(screenId).name)} · ${link(example, 'Node nguồn')}`).join('<br>')}</details>`
+      ])).join('');
+    }
+
+    $('audit-upload').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      $('audit-imported').hidden = true;
+      try {
+        data = JSON.parse(await file.text());
+        const arrays = ['nodes', 'styles', 'variables', 'collections', 'definitions', 'issues'];
+        if (data.schema !== 'figma-design-audit/v1' || data.source?.fileKey !== 'a1iDABntTwsXRi4wbAjRaH' || !arrays.every(key => Array.isArray(data[key]))) {
+          throw new Error('Tệp cần được xuất từ thiết kế Untitled bằng plugin Design Audit Export.');
+        }
+        nodesById = new Map(data.nodes.map(node => [node.id, node]));
+        if (!nodesById.has('207:1072') || nodesById.size !== data.nodes.length) throw new Error('Danh sách node thiếu Top Countries hoặc có ID trùng.');
+        layers = data.nodes;
+        definitions = new Map(data.definitions.map(item => [item.id, item]));
+        tokens = candidates(layers);
+        const screens = layers.filter(node => node.id === node.screenId);
+        $('import-screen').innerHTML = '<option value="">Tất cả màn hình</option>' + screens.map(screen => `<option value="${escape(screen.id)}">${escape(screen.name)} · ${escape(screen.id)}</option>`).join('');
+        $('import-query').value = '';
+        pages = { layer: 0, token: 0 };
+        const unresolved = Object.values(data.unresolved ?? {}).reduce((sum, ids) => sum + ids.length, 0);
+        $('audit-upload-status').textContent = `Đã đọc ${count(layers.length)} node · ${count(screens.length)} màn hình · ${count(data.issues.length)} lỗi thuộc tính · ${count(unresolved)} style/variable chưa tìm thấy.`;
+        $('import-library').innerHTML = [['Styles', data.styles], ['Variables', data.variables], ['Collections', data.collections], ['Component definitions', data.definitions], ['Lỗi và tham chiếu chưa tìm thấy', { issues: data.issues, unresolved: data.unresolved }]].map(([label, value]) => `<details><summary>${escape(label)}${Array.isArray(value) ? ` · ${count(value.length)}` : ''}</summary><pre>${json(value)}</pre></details>`).join('');
+        render();
+        $('audit-imported').hidden = false;
+      } catch (error) {
+        $('audit-upload-status').textContent = 'Không đọc được tệp. ' + error.message;
+      }
+    });
+    for (const key of ['layer', 'token']) {
+      for (const [button, delta] of [['prev', -1], ['next', 1]]) {
+        $('import-' + key + '-' + button).addEventListener('click', () => { pages[key] += delta; render(); });
+      }
+    }
+    function reset() { pages = { layer: 0, token: 0 }; render(); }
+    $('import-screen').addEventListener('change', reset);
+    $('import-query').addEventListener('input', reset);
+  });
+</script>
+
+<script type="application/json" id="audit-data">{"screens":[["207:682",null,"Home/Dashboard","frame",null,null,1440,1200,"Home"],["207:954",null,"Home/Analytics","frame",null,null,1440,1200,"Home"],["207:1142",null,"All projects","frame",null,null,1440,1200,"Pages"],["207:1173",null,"New users","frame",null,null,1440,1200,"Pages"],["207:1212",null,"Invoice","frame",null,null,1440,1200,"Pages"],["207:1270",null,"Security","frame",null,null,1440,1200,"Pages"],["207:1319",null,"Team","frame",null,null,1440,1200,"Pages"],["207:1374",null,"Billing","frame",null,null,1440,1200,"Pages"],["207:1443",null,"New project","frame",null,null,1440,1200,"Pages"],["207:1475",null,"Profile overview","frame",null,null,1440,1200,"Pages"],["207:1730",null,"Report","frame",null,null,1440,1200,"Pages"],["207:1955",null,"Setting","frame",null,null,1440,1200,"Pages"],["207:2006",null,"Time line","frame",null,null,1440,1200,"Pages"],["207:2032",null,"Pricing page","frame",null,null,1440,1200,"Pages"],["207:2049",null,"Chart","frame",null,null,1440,1200,"Pages"],["207:2225",null,"Notification","frame",null,null,1440,1200,"Pages"],["207:2262",null,"Chat","frame",null,null,1440,1200,"Pages"],["207:2500",null,"Application/kanban","frame",null,null,1440,1418,"Applications"],["207:2566",null,"Application/wizard","frame",null,null,1440,1024,"Applications"],["207:2617",null,"Application/wizard","frame",null,null,1440,1024,"Applications"],["207:2660",null,"Application/wizard","frame",null,null,1440,1024,"Applications"],["207:2697",null,"Application/Data tables","frame",null,null,1440,1046,"Applications"],["207:2792",null,"Application/calendar","frame",null,null,1440,1122,"Applications"],["207:2947",null,"E-commerce/product","frame",null,null,1440,1024,"E-commerce App"],["207:2982",null,"E-commerce/product","frame",null,null,1440,1348,"E-commerce App"],["207:3007",null,"E-commerce/product","frame",null,null,1440,1024,"E-commerce App"],["207:3042",null,"E-commerce/product","frame",null,null,1440,1024,"E-commerce App"],["207:3078",null,"E-commerce/product","frame",null,null,1440,1024,"E-commerce App"],["207:3112",null,"E-commerce/productlist","frame",null,null,1440,1046,"E-commerce App"],["207:3219",null,"E-commerce/orderlist","frame",null,null,1440,1046,"E-commerce App"],["207:3338",null,"E-commerce/orderlist","frame",null,null,1440,1024,"E-commerce App"],["207:3420",null,"Signup","frame",null,null,1440,1100,"Login+Signup"],["207:3444",null,"Sign in","frame",null,null,1440,1100,"Login+Signup"],["207:3469",null,"Signup","frame",null,null,1440,1100,"Login+Signup"],["207:3488",null,"Signup","frame",null,null,1440,1100,"Login+Signup"],["207:3507",null,"Login","frame",null,null,1440,1100,"Login+Signup"],["207:3532",null,"Forgot password","frame",null,null,1440,1100,"Login+Signup"]],"rows":[["207:682",null,"Home/Dashboard","frame",null,null,1440,1200,"207:682"],["207:954",null,"Home/Analytics","frame",null,null,1440,1200,"207:954"],["207:1142",null,"All projects","frame",null,null,1440,1200,"207:1142"],["207:1173",null,"New users","frame",null,null,1440,1200,"207:1173"],["207:1212",null,"Invoice","frame",null,null,1440,1200,"207:1212"],["207:1270",null,"Security","frame",null,null,1440,1200,"207:1270"],["207:1319",null,"Team","frame",null,null,1440,1200,"207:1319"],["207:1374",null,"Billing","frame",null,null,1440,1200,"207:1374"],["207:1443",null,"New project","frame",null,null,1440,1200,"207:1443"],["207:1475",null,"Profile overview","frame",null,null,1440,1200,"207:1475"],["207:1730",null,"Report","frame",null,null,1440,1200,"207:1730"],["207:1955",null,"Setting","frame",null,null,1440,1200,"207:1955"],["207:2006",null,"Time line","frame",null,null,1440,1200,"207:2006"],["207:2032",null,"Pricing page","frame",null,null,1440,1200,"207:2032"],["207:2049",null,"Chart","frame",null,null,1440,1200,"207:2049"],["207:2225",null,"Notification","frame",null,null,1440,1200,"207:2225"],["207:2262",null,"Chat","frame",null,null,1440,1200,"207:2262"],["207:2500",null,"Application/kanban","frame",null,null,1440,1418,"207:2500"],["207:2566",null,"Application/wizard","frame",null,null,1440,1024,"207:2566"],["207:2617",null,"Application/wizard","frame",null,null,1440,1024,"207:2617"],["207:2660",null,"Application/wizard","frame",null,null,1440,1024,"207:2660"],["207:2697",null,"Application/Data tables","frame",null,null,1440,1046,"207:2697"],["207:2792",null,"Application/calendar","frame",null,null,1440,1122,"207:2792"],["207:2947",null,"E-commerce/product","frame",null,null,1440,1024,"207:2947"],["207:2982",null,"E-commerce/product","frame",null,null,1440,1348,"207:2982"],["207:3007",null,"E-commerce/product","frame",null,null,1440,1024,"207:3007"],["207:3042",null,"E-commerce/product","frame",null,null,1440,1024,"207:3042"],["207:3078",null,"E-commerce/product","frame",null,null,1440,1024,"207:3078"],["207:3112",null,"E-commerce/productlist","frame",null,null,1440,1046,"207:3112"],["207:3219",null,"E-commerce/orderlist","frame",null,null,1440,1046,"207:3219"],["207:3338",null,"E-commerce/orderlist","frame",null,null,1440,1024,"207:3338"],["207:3420",null,"Signup","frame",null,null,1440,1100,"207:3420"],["207:3444",null,"Sign in","frame",null,null,1440,1100,"207:3444"],["207:3469",null,"Signup","frame",null,null,1440,1100,"207:3469"],["207:3488",null,"Signup","frame",null,null,1440,1100,"207:3488"],["207:3507",null,"Login","frame",null,null,1440,1100,"207:3507"],["207:3532",null,"Forgot password","frame",null,null,1440,1100,"207:3532"]],"kanban":{"total":0,"rows":[],"dict":{}},"suggestions":[]}</script>
+</html>

@@ -1,0 +1,30 @@
+@reference "../index.css";
+
+.dashboard-layout-shell {
+  --dashboard-sidebar-width: 218px;
+  @apply grid min-h-[max(100dvh,1200px)] grid-cols-[var(--dashboard-sidebar-width)_minmax(0,1fr)];
+}
+.dashboard-layout-content {
+  @apply min-w-0 p-shell-gutter;
+}
+.dashboard-layout-shell[data-commerce] {
+  @apply min-h-dvh;
+}
+.dashboard-layout-shell[data-commerce] .top-bar-search input {
+  @apply flex-1;
+}
+@media (min-width: 1440px) {
+  .dashboard-layout-content {
+    /* Vùng nội dung trong Figma rộng 1162 px (207:957). */
+    @apply px-[max(0px,calc((100%_-_1162px)_/_2))];
+  }
+}
+@media (max-width: 900px) {
+  .dashboard-layout-shell {
+    --dashboard-sidebar-width: 0px;
+    @apply min-h-dvh grid-cols-[1fr];
+  }
+  .dashboard-layout-content {
+    @apply p-5;
+  }
+}

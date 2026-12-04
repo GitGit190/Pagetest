@@ -1,0 +1,79 @@
+@reference "../../../../index.css";
+.security-columns {
+  @apply mx-auto grid w-full items-start gap-[30px] px-0 pt-10 md:pt-[80px];
+  grid-template-columns: minmax(0, 2.35fr) minmax(240px, 1fr);
+}
+.security-password {
+  @apply min-h-[702px] content-start p-7;
+}
+.security-password > label,
+.security-rules {
+  @apply w-full max-w-[330px] ;
+}
+.security-rules {
+  @apply rounded-card bg-surface-page p-4 flex flex-col gap-[19px];
+}
+.security-rules > strong {
+  @apply text-large;
+}
+.security-rules > .page-caption {
+  @apply text-small;
+}
+.security-rules ul {
+  @apply mt-3 list-inside list-disc space-y-2 text-micro text-text-muted;
+}
+.security-devices {
+  @apply grid min-h-[702px] content-start justify-items-start gap-5 p-5;
+}
+.security-devices ul {
+  @apply w-full border-t border-divider;
+}
+.security-devices li {
+  @apply layout-row justify-between border-b border-divider py-3;
+}
+.security-devices li strong,
+.security-devices li small {
+  @apply block;
+}
+.security-devices li small {
+  @apply text-text-muted text-micro;
+}
+.security-devices li button {
+  @apply grid size-6 shrink-0 place-items-center;
+}
+.security-devices button {
+  @apply w-full rounded-card bg-brand-soft p-2 text-center text-small;
+}
+.security-devices summary {
+  @apply cursor-pointer;
+}
+@media (max-width: 740px) {
+  .security-columns {
+    grid-template-columns: 1fr;
+  }
+  .security-password,
+  .security-devices {
+    min-height: auto;
+  }
+}
+
+/* Figma Security, nodes 207:1281 and 207:1304. */
+.security-columns {
+  @apply max-w-[1098px];
+}
+.security-password {
+  @apply max-w-[750px];
+}
+.security-devices {
+  @apply max-w-[318px];
+}
+
+@media (min-width: 1440px) {
+  .security-columns {
+    grid-template-columns: minmax(0, 750px) minmax(0, 318px);
+  }
+  .security-password,
+  .security-devices {
+    @apply max-h-[702px] overflow-y-auto;
+  }
+}

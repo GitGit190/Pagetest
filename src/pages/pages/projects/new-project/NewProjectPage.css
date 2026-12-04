@@ -1,0 +1,61 @@
+@reference "../../../../index.css";
+.new-project-wrapper {
+  @apply centered-form mt-[90px];
+}
+.new-project-wrapper form {
+  @apply gap-[27px] p-5 shadow-sm sm:p-[30px];
+}
+.new-project-wrapper .page-caption {
+  @apply mt-1.5 text-small;
+}
+.new-project-wrapper .page-fields {
+  @apply gap-x-[30px] gap-y-10;
+}
+.new-project-wrapper .page-fields > :nth-child(4) {
+  @apply sm:col-start-1;
+}
+.new-project-wrapper select {
+  @apply text-brand;
+}
+.new-project-date {
+  @apply relative;
+}
+.new-project-date span {
+  @apply pointer-events-none absolute inset-y-0 left-4 flex items-center text-text-muted;
+}
+.new-project-date input:invalid {
+  @apply text-transparent focus:text-text-primary;
+}
+.new-project-date input:valid + span,
+.new-project-date input:focus + span {
+  @apply hidden;
+}
+.new-project-file {
+  @apply mt-2 rounded-card border border-divider bg-surface-page px-5 pt-4 pb-6 sm:px-[29px] sm:pb-[29px];
+}
+.new-project-file .page-form-upload-container {
+  @apply gap-7;
+}
+.new-project-file .page-form-upload-container > strong {
+  @apply font-medium;
+}
+.new-project-file .page-form-upload {
+  @apply min-h-[125px] gap-0 text-small leading-tight text-text-primary;
+}
+.new-project-file .page-form-upload-icon {
+  @apply mb-4 text-brand;
+}
+.new-project-wrapper .page-actions {
+  @apply gap-[15px];
+}
+.new-project-wrapper .page-actions .page-button {
+  @apply w-[100px] px-2 py-0 font-normal;
+}
+.new-project-wrapper .page-actions [data-variant="outline"] {
+  @apply border-brand;
+}
+@media (max-width: 680px) {
+  .new-project-wrapper {
+    @apply mt-[30px];
+  }
+}

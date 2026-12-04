@@ -1,0 +1,73 @@
+@reference "../index.css";
+
+.auth-layout {
+  @apply grid min-h-dvh place-items-center bg-[#f2f3f8] p-[clamp(16px,4vw,64px)];
+}
+
+.auth-card {
+  @apply grid min-h-[clamp(620px,58vw,826px)] w-full max-w-[1280px] grid-cols-2 rounded-[32px] border border-[#e3e3e8] bg-white p-5 shadow-[0_1px_3px_#2923350d];
+}
+
+.auth-content {
+  @apply grid min-w-0 place-items-center px-5 py-8;
+}
+
+.auth-card[data-reset="true"] {
+  @apply min-h-[516px] max-w-[732px] grid-cols-1;
+}
+
+.auth-aside {
+  @apply relative isolate overflow-hidden rounded-2xl bg-[#6935c5] text-white;
+}
+
+.auth-aside p {
+  @apply relative z-1 m-[20%_0_0_9.7%] text-[clamp(25px,2.8vw,40px)] leading-[1.2] font-bold;
+}
+
+.auth-aside img {
+  @apply absolute right-0 bottom-0 h-auto w-full;
+}
+
+.auth-aside::before,
+.auth-aside::after {
+  @apply absolute left-[9.7%] bg-[#ffffff66] content-[''];
+}
+
+.auth-aside::before {
+  @apply top-[38%] h-[22%] w-0.5;
+}
+
+.auth-aside::after {
+  @apply bottom-[7%] h-0.5 w-[70px];
+}
+
+@media (max-width: 767px) {
+  .auth-card {
+    @apply min-h-auto max-w-[520px] grid-cols-1 rounded-3xl p-3;
+  }
+
+  .auth-card[data-reset="true"] {
+    @apply min-h-[380px];
+  }
+
+  .auth-content {
+    @apply px-3 py-8;
+  }
+
+  .auth-aside {
+    @apply min-h-[192px];
+  }
+
+  .auth-aside p {
+    @apply m-[24px_0_24px_6%] w-[57%] text-[clamp(18px,4.4vw,28px)];
+  }
+
+  .auth-aside img {
+    @apply right-[-8%] w-[min(68%,240px)];
+  }
+
+  .auth-aside::before,
+  .auth-aside::after {
+    @apply content-none;
+  }
+}

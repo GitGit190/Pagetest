@@ -1,0 +1,16 @@
+@reference "../index.css";
+.avatar {
+  @apply inline-grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-small font-bold text-brand;
+}
+.avatar[data-hue="1"] {
+  @apply bg-amber-100 text-amber-800;
+}
+.avatar[data-hue="2"] {
+  @apply bg-emerald-100 text-emerald-800;
+}
+.avatar[data-hue="3"] {
+  @apply bg-sky-100 text-sky-800;
+}
+.avatar img {
+  @apply size-full rounded-full object-cover;
+}

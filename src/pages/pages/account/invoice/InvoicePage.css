@@ -1,0 +1,85 @@
+@reference "../../../../index.css";
+.invoice-page {
+  @apply gap-[38px];
+}
+.invoice-page > h2 {
+  @apply text-page-title leading-tight font-bold;
+}
+.invoice-wrapper {
+  @apply centered-form grid gap-7;
+}
+.invoice-panel {
+  @apply min-w-0 rounded-card border border-divider bg-white shadow-sm;
+}
+.invoice-panel summary {
+  @apply layout-row min-h-[69px] cursor-pointer list-none justify-between px-5 text-card-title leading-tight font-bold sm:px-[30px];
+}
+.invoice-panel summary::-webkit-details-marker {
+  display: none;
+}
+.invoice-panel summary svg {
+  @apply text-text-muted;
+}
+.invoice-panel[open] summary svg {
+  @apply rotate-180;
+}
+.invoice-content {
+  @apply border-t border-divider p-5 sm:px-[30px] sm:pt-10 sm:pb-8;
+}
+.invoice-content.page-form {
+  @apply gap-10 sm:gap-[42px] sm:pt-[42px];
+}
+.invoice-content h3 {
+  @apply text-card-title leading-tight font-bold;
+}
+.invoice-content .page-fields {
+  @apply gap-x-[30px];
+}
+.invoice-methods {
+  @apply grid gap-3 sm:grid-cols-[minmax(0,241px)_minmax(0,241px)_100px] sm:justify-between;
+}
+.invoice-method {
+  @apply flex min-h-20 min-w-0 cursor-pointer items-center gap-2 rounded-card border border-divider px-4 py-3;
+}
+.invoice-method:has(input:checked) {
+  @apply border-brand;
+}
+.invoice-method:has(input:focus-visible) {
+  @apply outline-2 outline-brand outline-offset-2;
+}
+.invoice-method-check {
+  @apply grid size-[26px] shrink-0 place-items-center rounded-sm border-[3px] border-divider text-transparent;
+}
+.invoice-method:has(input:checked) .invoice-method-check {
+  @apply border-brand bg-brand text-white;
+}
+.invoice-method-text {
+  @apply grow text-large leading-tight;
+}
+.invoice-method-text small {
+  @apply block text-micro text-text-muted;
+}
+.invoice-method-logo {
+  @apply shrink-0;
+}
+.invoice-method-add {
+  @apply grid justify-items-center gap-1.5 text-center text-micro text-brand;
+}
+.invoice-method-add:has(input:checked) {
+  @apply bg-brand-soft;
+}
+.invoice-method-add svg {
+  @apply size-5;
+}
+.invoice-half {
+  @apply max-w-[330px];
+}
+.invoice-address {
+  @apply flex items-center gap-[15px] text-text-muted;
+}
+.invoice-address input {
+  @apply size-4 accent-brand;
+}
+.invoice-content > .page-button {
+  @apply w-full font-normal;
+}

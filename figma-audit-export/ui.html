@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Design Audit Export</title>
+<style>
+  body { margin: 16px; font: 14px/1.5 system-ui, sans-serif; color: #242436; }
+  button, a { font: inherit; margin-right: 12px; }
+  button { padding: 6px 12px; }
+</style>
+<p>Xuất kích thước, Auto Layout, font, màu và trạng thái layer từ file đang mở.</p>
+<button id="export" type="button">Đọc thiết kế</button>
+<a id="download" download="figma-design-audit-data.json" hidden>Tải JSON</a>
+<p id="status" role="status"></p>
+<script>
+  const button = document.getElementById('export');
+  const download = document.getElementById('download');
+  const status = document.getElementById('status');
+  let url;
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    download.hidden = true;
+    status.textContent = 'Đang đọc thuộc tính layer…';
+    parent.postMessage({ pluginMessage: { type: 'export' } }, '*');
+  });
+  window.addEventListener('message', event => {
+    if (event.source !== parent) return;
+    const message = event.data?.pluginMessage;
+    if (!message || !['error', 'result'].includes(message.type)) return;
+    button.disabled = false;
+    if (message.type === 'error') { status.textContent = message.message; return; }
+    if (url) URL.revokeObjectURL(url);
+    const data = message.data;
+    url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    download.href = url;
+    download.hidden = false;
+    status.textContent = `Đã đọc ${data.nodes.length.toLocaleString('vi-VN')} layer · ${data.issues.length} lỗi đọc thuộc tính.`;
+  });
+</script>

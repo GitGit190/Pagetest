@@ -1,0 +1,38 @@
+@reference "../../../../index.css";
+.new-user-wrapper {
+  @apply mx-auto mt-12 w-full max-w-[1022px] gap-12;
+}
+.new-user-stepper {
+  @apply grid grid-cols-4 gap-2 px-1 py-8 text-large relative;
+}
+.new-user-stepper::before {
+  @apply pointer-events-none absolute top-[43px] left-[13%] h-px w-[74%] bg-divider content-[''];
+}
+.new-user-stepper li {
+  @apply flex flex-col justify-between items-center text-center text-text-muted h-15 whitespace-nowrap;
+}
+.new-user-stepper li span {
+  @apply block size-[22px] rounded-full bg-brand-soft z-1;
+}
+.new-user-stepper li[aria-current="step"] span {
+  @apply bg-brand size-[32px] -mt-1;
+}
+.new-user-stepper li[aria-current="step"] {
+  @apply font-bold text-text-primary;
+}
+.new-user-form {
+  @apply gap-10 p-6 md:p-12 h-[591px];
+}
+.new-user-form .new-user-page-fields {
+  column-gap: clamp(24px, 9vw, 150px);
+}
+
+/* Figma New users, nodes 207:1184 and 207:1199. */
+@media (min-width: 1440px) {
+  .new-user-stepper {
+    @apply h-[150px] px-3 py-8;
+  }
+  .new-user-form {
+    @apply max-h-[591px] overflow-y-auto;
+  }
+}

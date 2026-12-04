@@ -1,0 +1,60 @@
+@reference "../index.css";
+
+.commerce-list {
+  @apply page-width p-0 shadow-sm;
+}
+.commerce-list .page-table {
+  @apply min-w-[880px] table-fixed;
+}
+.commerce-list .page-table :is(th, td) {
+  @apply h-[70px] px-2 py-2;
+}
+.commerce-list .page-table :is(th, td):first-child {
+  @apply pl-[30px];
+}
+.commerce-list .page-table :is(th, td):last-child {
+  @apply pr-[30px];
+}
+.commerce-list .page-table th {
+  @apply text-subtitle font-medium;
+}
+.commerce-list .page-table td {
+  @apply text-text-muted;
+}
+.commerce-list th:nth-child(1) { width: 26%; }
+.commerce-list th:nth-child(2) { width: 19%; }
+.commerce-list th:nth-child(3) { width: 13%; }
+.commerce-list th:nth-child(4) { width: 16%; }
+.commerce-list th:nth-child(5) { width: 14.4%; }
+
+.commerce-list-identity {
+  @apply flex min-w-0 items-center gap-3;
+}
+.commerce-list-identity .avatar {
+  @apply size-10;
+}
+.commerce-list-identity:hover {
+  @apply text-brand;
+}
+.commerce-list-identity strong {
+  @apply block text-text-primary font-medium;
+}
+.commerce-list-identity small {
+  @apply block text-small;
+}
+.commerce-stock {
+  @apply inline-block rounded-lg bg-[#e2fbf1] px-2 text-small leading-[19px] text-green-700;
+}
+.commerce-stock[data-in-stock="false"] {
+  @apply bg-[#f7cbd3] text-red-700;
+}
+.commerce-order-status {
+  @apply flex items-center gap-2.5;
+}
+.commerce-order-status::before {
+  @apply size-3 shrink-0 rounded-full content-[''];
+  background: var(--order-status-color);
+}
+.commerce-order-status[data-status="Paid"] { --order-status-color: #503de1; }
+.commerce-order-status[data-status="Canceled"] { --order-status-color: #fa2929; }
+.commerce-order-status[data-status="Refunded"] { --order-status-color: #26c9ee; }

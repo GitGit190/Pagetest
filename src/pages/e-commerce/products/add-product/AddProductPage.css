@@ -1,0 +1,38 @@
+@reference "../../../../index.css";
+
+.add-product-shell {
+  @apply mt-[50px] gap-[50px];
+}
+.add-product-shell > .step-indicator {
+  @apply mx-auto w-full max-w-[1016px];
+}
+.add-product-card .page-actions {
+  @apply items-center;
+}
+.add-product-card {
+  @apply centered-form gap-[29px] p-5 shadow-sm sm:p-[30px] max-w-[750px];
+}
+.add-product-card .page-button {
+  @apply w-[100px] px-2 py-0 whitespace-nowrap font-normal;
+}
+.add-product-upload {
+  @apply mx-auto w-full max-w-[560px];
+}
+.add-product-upload .page-form-upload-container {
+  @apply gap-0;
+}
+.add-product-upload .page-form-upload-container > strong {
+  @apply sr-only;
+}
+.add-product-upload .page-form-upload {
+  @apply min-h-[200px] gap-2 bg-white text-large text-text-primary;
+}
+.add-product-upload .page-form-upload-icon {
+  @apply mb-2 size-16 text-brand;
+}
+.add-product-upload .page-form-upload small {
+  @apply text-body;
+}
+.add-product-upload img {
+  @apply mx-auto mt-3 max-h-[140px] max-w-full rounded-card object-contain;
+}

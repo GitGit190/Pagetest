@@ -1,0 +1,43 @@
+@reference "../../../index.css";
+.pricing-page {
+  @apply gap-[26px];
+}
+.pricing-page > header h2 {
+  @apply text-page-title leading-tight font-bold;
+}
+.pricing-page .page-caption {
+  @apply mt-2 text-small;
+}
+.pricing-plans {
+  @apply mx-auto grid w-full max-w-[1112px] gap-7 md:grid-cols-2 xl:grid-cols-3;
+}
+.pricing-plan {
+  @apply grid min-h-[447px] max-w-[350px] content-start gap-7 p-[30px] shadow-sm;
+}
+.pricing-plan h3 {
+  @apply text-display leading-tight font-bold break-words;
+}
+.pricing-plan header .page-caption {
+  @apply mt-1;
+}
+.pricing-plan > .page-button {
+  @apply h-8 w-full rounded-lg px-2 py-0 text-large font-normal;
+}
+.pricing-plan > .page-button:disabled {
+  @apply rounded-sm border-divider text-small text-text-muted opacity-100;
+}
+.pricing-plan ul {
+  @apply grid gap-0.5;
+}
+.pricing-plan li {
+  @apply flex min-h-[38px] items-start gap-4 pt-0.5 text-micro;
+}
+.pricing-feature-icon {
+  @apply mt-px grid size-4 shrink-0 place-items-center rounded-[2px] border border-[#26c9ee];
+}
+.pricing-feature-icon[data-included="true"] {
+  @apply bg-[#26c9ee] text-white;
+}
+.pricing-plan li > span:last-child {
+  @apply pt-0.5;
+}

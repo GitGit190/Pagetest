@@ -1,0 +1,137 @@
+@reference "../../../../index.css";
+.billing-page {
+  @apply max-w-[1162px] gap-[26px];
+}
+.billing-title {
+  @apply text-page-title leading-tight font-bold;
+}
+.billing-heading .page-caption {
+  @apply mt-[14px];
+}
+.billing-cards {
+  @apply grid gap-[30px] min-[1120px]:grid-cols-2;
+}
+.billing-cards > section {
+  @apply grid min-h-[200px] p-5 shadow-sm;
+}
+.billing-plan {
+  @apply grid-rows-[auto_auto_1fr] gap-2;
+}
+.billing-plan .page-heading-row,
+.billing-history-heading {
+  @apply items-center;
+}
+.billing-price {
+  @apply flex items-baseline gap-2 whitespace-nowrap text-text-muted;
+}
+.billing-price strong {
+  @apply text-display leading-tight text-text-primary;
+}
+.billing-avatars {
+  @apply flex -space-x-1.5;
+}
+.billing-avatars .avatar {
+  @apply size-[30px] border border-white text-micro;
+}
+.billing-plan .page-actions {
+  @apply self-end;
+}
+.billing-upgrade {
+  @apply layout-row gap-2 px-3 py-1 text-brand hover:underline;
+}
+.billing-payment-card {
+  @apply content-between gap-4;
+}
+.billing-payment {
+  @apply layout-row min-h-[84px] flex-wrap gap-4 rounded-lg border border-divider px-5 py-3 shadow-sm;
+}
+
+.billing-payment-details {
+  @apply grow;
+}
+.billing-payment-details strong {
+  @apply block text-large font-medium;
+}
+.billing-payment small {
+  @apply block text-small text-text-muted;
+}
+.billing-payment .page-button,
+.billing-history .page-button {
+  @apply min-w-[100px] whitespace-nowrap font-normal;
+}
+.billing-history {
+  @apply p-0 shadow-sm;
+}
+.billing-history-heading {
+  @apply min-h-[93px] border-b border-divider pt-5 pr-[30px] pb-3 pl-5;
+}
+.billing-history .page-table-wrap {
+  @apply relative;
+}
+.billing-history .page-table {
+  @apply min-w-[1020px] whitespace-nowrap;
+}
+.billing-history .page-table th,
+.billing-history .page-table td {
+  @apply px-0 pr-3;
+}
+.billing-history .page-table :is(th, td):first-child {
+  @apply pl-[30px];
+}
+.billing-history .page-table :is(th, td):last-child {
+  @apply pr-[30px];
+}
+.billing-history .page-table th {
+  @apply h-[82px] text-subtitle font-medium;
+}
+.billing-history .page-table td {
+  @apply h-[92px] text-text-muted;
+}
+.billing-history .page-table td:nth-child(-n + 2) {
+  @apply text-text-primary;
+}
+.billing-history th:first-child {
+  @apply w-[22.2%];
+}
+.billing-history th:nth-child(2) {
+  @apply w-[10.5%];
+}
+.billing-history th:nth-child(3) {
+  @apply w-[14.8%];
+}
+.billing-history th:nth-child(4) {
+  @apply w-[12.45%];
+}
+.billing-history th:nth-child(5) {
+  @apply w-[9.9%];
+}
+.billing-history th:nth-child(6) {
+  @apply w-[14.65%];
+}
+.billing-invoice {
+  @apply flex items-center gap-2 whitespace-nowrap;
+}
+.billing-invoice input {
+  @apply size-4 shrink-0 cursor-pointer accent-text-muted;
+}
+.billing-invoice svg {
+  @apply size-6 shrink-0;
+}
+.billing-invoice a:hover {
+  @apply text-brand underline;
+}
+.billing-row-actions {
+  @apply flex items-center justify-end gap-7;
+}
+.billing-row-menu {
+  @apply relative text-text-primary;
+}
+.billing-row-menu summary {
+  @apply grid size-6 cursor-pointer list-none place-items-center rounded-sm hover:bg-surface-page;
+}
+.billing-row-menu summary::-webkit-details-marker {
+  display: none;
+}
+.billing-row-menu a {
+  @apply absolute right-0 bottom-full z-10 rounded-sm border border-divider bg-white px-3 py-2 shadow-sm hover:text-brand;
+}

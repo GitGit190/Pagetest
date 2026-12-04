@@ -1,0 +1,157 @@
+@reference "../../index.css";
+
+.analytics-grid {
+  @apply mt-[30px] grid min-w-0 gap-[30px];
+  grid-template-columns: minmax(0, 1fr) 287px;
+}
+.analytics-metrics {
+  @apply col-span-full grid min-h-[167px] grid-cols-4 items-center p-6;
+}
+.analytics-metric {
+  @apply grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-2 gap-y-2 px-5;
+}
+.analytics-metric + .analytics-metric {
+  @apply border-l border-divider;
+}
+.analytics-metric h2 {
+  @apply text-large;
+}
+.analytics-metric strong {
+  @apply col-span-2 text-display leading-tight text-brand;
+}
+.analytics-metric p {
+  @apply col-span-2 text-text-muted;
+}
+.analytics-change {
+  @apply inline-flex items-center gap-0.5 justify-self-start whitespace-nowrap rounded px-1.5 py-0.5 text-small;
+}
+.analytics-change[data-tone="purple"] {
+  @apply bg-violet-50 text-brand;
+}
+.analytics-change[data-tone="green"] {
+  @apply bg-emerald-50 text-emerald-700;
+}
+.analytics-change[data-tone="red"] {
+  @apply bg-rose-50 text-rose-600;
+}
+
+.analytics-chart-card {
+  @apply grid h-[340px] grid-rows-[auto_minmax(0,1fr)] gap-3 p-[30px];
+}
+.analytics-watchlists {
+  @apply h-[354px];
+}
+.analytics-card-heading {
+  @apply flex min-h-9 flex-wrap items-center justify-between gap-2;
+}
+.analytics-select {
+  @apply relative flex items-center text-brand;
+}
+.analytics-select select {
+  @apply cursor-pointer appearance-none rounded-lg bg-surface-page py-2 pl-3 pr-8;
+}
+.analytics-select svg {
+  @apply pointer-events-none absolute right-2;
+}
+.analytics-periods {
+  @apply flex items-center gap-1 rounded-lg bg-surface-page px-2 py-1 text-text-muted;
+}
+.analytics-periods button {
+  @apply rounded-lg px-3 py-1;
+}
+.analytics-periods button[aria-pressed="true"] {
+  @apply bg-white text-brand;
+}
+
+.analytics-list-card {
+  @apply min-h-[340px] p-[30px];
+}
+.analytics-countries {
+  @apply min-h-[354px];
+}
+.analytics-list-card dl {
+  @apply mt-[30px] grid gap-[30px] text-large;
+}
+.analytics-list-card dl > div {
+  @apply flex min-h-[34px] items-center justify-between gap-2;
+}
+.analytics-list-card dt {
+  @apply flex items-center gap-[15px];
+}
+.analytics-device-icon,
+.analytics-flag {
+  @apply grid h-[34px] w-[34px] shrink-0 place-items-center overflow-hidden rounded-lg;
+}
+.analytics-device-icon {
+  @apply bg-surface-page text-brand;
+}
+.analytics-flag svg {
+  @apply h-full w-auto max-w-none;
+}
+
+@media (max-width: 1120px) {
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+  .analytics-metrics {
+    @apply grid-cols-2 gap-y-4;
+  }
+  .analytics-metric:nth-child(3) {
+    @apply border-none;
+  }
+  .analytics-list-card,
+  .analytics-chart-card {
+    @apply p-5;
+  }
+}
+
+@media (max-width: 680px) {
+  .analytics-grid {
+    @apply grid-cols-1 gap-4;
+  }
+  .analytics-metrics {
+    @apply gap-4 p-4;
+  }
+  .analytics-metric {
+    @apply grid-cols-1 gap-1 px-0;
+  }
+  .analytics-metric + .analytics-metric {
+    @apply border-none;
+  }
+  .analytics-metric strong,
+  .analytics-metric p {
+    @apply col-span-1;
+  }
+  .analytics-list-card,
+  .analytics-chart-card {
+    @apply p-4;
+  }
+  .analytics-periods button {
+    @apply px-2;
+  }
+}
+
+/* Figma Home/Analytics, nodes 207:957, 207:994, 207:1045, 207:1072, 207:1095. */
+.analytics-metrics {
+  @apply page-width;
+}
+.analytics-chart-card {
+  @apply max-w-[845px];
+}
+.analytics-list-card {
+  @apply max-w-[287px];
+}
+
+@media (min-width: 1440px) {
+  .analytics-metrics {
+    @apply max-h-[167px];
+  }
+  .analytics-chart-card,
+  .analytics-list-card {
+    @apply max-h-[340px];
+  }
+  .analytics-watchlists,
+  .analytics-countries {
+    @apply max-h-[354px];
+  }
+}

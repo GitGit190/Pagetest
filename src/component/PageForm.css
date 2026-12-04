@@ -1,0 +1,32 @@
+@reference "../index.css";
+.page-form-field {
+  @apply grid min-w-0 content-start gap-2;
+}
+.page-form-field small {
+  @apply text-small text-red-700;
+}
+.page-form-upload-container {
+  @apply grid gap-3;
+}
+.page-form-upload {
+  @apply relative grid min-h-32 cursor-pointer place-content-center justify-items-center gap-1 rounded-lg border border-dashed border-brand-light bg-surface-page p-4 text-center text-brand;
+}
+.page-form-upload small {
+  @apply text-text-muted;
+}
+.page-form-upload[data-svg-border] {
+  @apply border-transparent;
+}
+.upload-dashed-border {
+  @apply pointer-events-none absolute inset-0 size-full text-brand;
+}
+.upload-dashed-border rect {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+}
+.page-form-upload input {
+  @apply absolute inset-0 h-full w-full cursor-pointer opacity-0;
+}
+.page-form-upload:focus-within {
+  @apply outline-2 outline-brand;
+}

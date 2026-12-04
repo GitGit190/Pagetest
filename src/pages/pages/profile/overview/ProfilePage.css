@@ -1,0 +1,205 @@
+@reference "../../../../index.css";
+.profile-layout {
+  @apply items-start gap-[30px];
+  grid-template-columns: minmax(0, 1fr) 262px;
+}
+.profile-main {
+  @apply grid min-w-0 gap-[30px];
+}
+.profile-metrics {
+  @apply grid grid-cols-3 gap-4;
+}
+.profile-metric {
+  @apply grid min-h-[108px] min-w-0 grid-cols-[minmax(28px,1fr)_auto] items-center gap-2 px-3 py-3;
+}
+.profile-metric strong {
+  @apply text-display;
+}
+.profile-metric small {
+  @apply whitespace-nowrap text-body text-brand;
+}
+.profile-metric small[data-decrease="true"] {
+  @apply text-red-600;
+}
+.profile-metric p {
+  @apply text-body text-text-muted;
+}
+.profile-spark {
+  @apply h-16 min-w-0;
+}
+.profile-followers,
+.profile-pair,
+.profile-audience {
+  @apply grid min-w-0 gap-6;
+}
+.profile-followers {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.profile-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.profile-audience {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.profile-actions-header {
+  @apply layout-row justify-between;
+}
+.profile-help-icon {
+  @apply shrink-0 text-text-muted w-[18px] h-[18px];
+}
+.profile-actions-header .profile-help-icon {
+  @apply text-brand;
+}
+.profile-actions dl {
+  @apply mt-4 grid gap-8;
+}
+.profile-actions dl div {
+  @apply flex justify-between gap-2;
+}
+.profile-actions dd {
+  @apply text-brand;
+}
+.profile-filters,
+.profile-quick-links {
+  @apply layout-row;
+}
+.profile-quick-links a {
+  @apply grid size-5 place-items-center text-brand;
+}
+.profile-filters button {
+  @apply muted-caption text-body text-brand-soft;
+}
+.profile-filters button[aria-pressed="true"] {
+  @apply font-bold text-brand;
+}
+.profile {
+  @apply grid min-h-[1069px] content-start gap-6;
+}
+.profile h2 {
+  @apply text-section-title font-medium;
+}
+.profile-identity {
+  @apply grid justify-items-center gap-3 py-5;
+}
+.profile-identity > span {
+  @apply size-25 text-card-title;
+}
+.profile-progress {
+  @apply mt-3 flex items-center gap-2 text-small text-brand;
+}
+.profile-progress progress {
+  @apply h-4 min-w-0 flex-1 appearance-none overflow-hidden rounded-full border-0;
+  background-color: color-mix(in srgb, var(--color-brand) 8%, white);
+}
+.profile-progress progress::-webkit-progress-bar {
+  background-color: transparent;
+}
+.profile-progress progress::-webkit-progress-value {
+  @apply rounded-full bg-brand;
+}
+.profile-progress progress::-moz-progress-bar {
+  @apply rounded-full bg-brand;
+}
+.profile-tags-heading {
+  @apply flex items-center justify-between gap-2;
+}
+.profile-tags-title {
+  @apply font-bold text-large;
+}
+.profile-tags-settings {
+  @apply grid size-[30px] shrink-0 place-items-center rounded-sm bg-brand-soft text-brand;
+}
+.profile-tags summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-2;
+  padding-inline-end: 6px;
+}
+.profile-tags summary::-webkit-details-marker {
+  display: none;
+}
+.profile-tags-chevron {
+  @apply shrink-0 text-text-muted;
+}
+.profile-tags:not([open]) .profile-tags-chevron {
+  @apply -rotate-90;
+}
+.profile-tags p {
+  @apply mt-1 muted-caption text-micro;
+}
+@media (max-width: 1120px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .profile {
+    min-height: 0;
+  }
+}
+@media (max-width: 680px) {
+  .profile-metrics,
+  .profile-followers,
+  .profile-pair,
+  .profile-audience {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Figma Profile overview, nodes 207:1485–1687. */
+.profile-main {
+  @apply max-w-[870px];
+}
+.profile-metric,
+.profile-actions {
+  @apply max-w-[280px];
+}
+.profile {
+  @apply max-w-[262px];
+}
+.profile-followers > .page-chart-card {
+  @apply max-w-[564px];
+}
+.profile-pair > .page-chart-card {
+  @apply max-w-[422px];
+}
+.profile-audience > .page-chart-card:first-child {
+  @apply max-w-[351px];
+}
+.profile-audience > .page-chart-card:last-child {
+  @apply max-w-[493px];
+}
+
+@media (min-width: 1440px) {
+  .profile-metrics {
+    @apply gap-[15px];
+  }
+  .profile-metric {
+    @apply max-h-[108px];
+  }
+  .profile-followers,
+  .profile-pair,
+  .profile-audience {
+    @apply gap-[26px];
+  }
+  .profile-followers {
+    grid-template-columns: minmax(0, 564px) minmax(0, 280px);
+  }
+  .profile-pair {
+    grid-template-columns: repeat(2, minmax(0, 422px));
+  }
+  .profile-audience {
+    grid-template-columns: minmax(0, 351px) minmax(0, 493px);
+  }
+  .profile-actions {
+    @apply max-h-[320px] overflow-y-auto;
+  }
+  .profile-followers > .page-chart-card {
+    @apply max-h-[320px];
+  }
+  .profile-pair > .page-chart-card {
+    @apply max-h-[279px];
+  }
+  .profile-audience > .page-chart-card {
+    @apply max-h-[272px];
+  }
+  .profile {
+    @apply max-h-[1069px] overflow-y-auto;
+  }
+}

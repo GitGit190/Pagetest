@@ -1,0 +1,29 @@
+@reference "../../../index.css";
+
+.wizard-shell {
+  @apply centered-form;
+}
+
+.wizard-choice {
+  @apply flex items-center gap-2 rounded-card border border-divider p-3;
+}
+
+.wizard-card {
+  @apply content-start;
+}
+
+@media (min-width: 1440px) {
+  .wizard-card {
+    @apply overflow-y-auto;
+  }
+
+  .wizard-card[data-step="about"] {
+    @apply max-h-[640px];
+  }
+  .wizard-card[data-step="account"] {
+    @apply max-h-[645px];
+  }
+  .wizard-card[data-step="address"] {
+    @apply max-h-[405px];
+  }
+}
