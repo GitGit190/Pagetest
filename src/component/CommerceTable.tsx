@@ -4,10 +4,12 @@ import "./CommerceTable.css";
 export function CommerceTable({
   label,
   headings,
+  headingAs: Heading,
   children,
 }: {
   label: string;
   headings: readonly string[];
+  headingAs?: "h5";
   children: ReactNode;
 }) {
   return (
@@ -18,7 +20,7 @@ export function CommerceTable({
             <tr>
               {headings.map((heading) => (
                 <th key={heading} scope="col">
-                  {heading}
+                  {Heading ? <Heading>{heading}</Heading> : heading}
                 </th>
               ))}
             </tr>

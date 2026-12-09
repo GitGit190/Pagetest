@@ -7,7 +7,8 @@ export default function OrderListPage() {
   return (
     <CommerceTable
       label="Order List"
-      headings={["Customer", "Product", "Id", "SKU", "Status", "Date"]}
+      headingAs="h5"
+      headings={["Customer", "Product", "Id", "Status", "Revenue", "Date"]}
     >
       {orders.map((order) => (
         <tr key={order.id}>
@@ -16,7 +17,7 @@ export default function OrderListPage() {
               className="commerce-list-identity"
               to={"/commerce/orders/" + order.id}
             >
-              <Avatar name={order.customer} />
+              <Avatar name={order.customer} image={order.avatar} />
               <span>
                 <strong>{order.customer}</strong>
                 <small>{order.email}</small>
@@ -32,7 +33,7 @@ export default function OrderListPage() {
               #{order.number}
             </Link>
           </td>
-          <td>{order.sku}</td>
+          <td className="whitespace-nowrap tabular-nums">{order.sku}</td>
           <td>
             <span className="commerce-order-status" data-status={order.status}>
               {order.status}

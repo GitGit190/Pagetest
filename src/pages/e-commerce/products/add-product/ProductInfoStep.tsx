@@ -3,7 +3,13 @@ import { useFormContext } from "react-hook-form";
 import { Field } from "@/component/PageForm";
 import type { ProductValues } from "@/type/product";
 
-export function ProductInfoStep() {
+const sizes = ["Small", "Medium", "Large", "XL"];
+const categories = ["Clothing", "Electronics", "Furniture", "Shoes"];
+
+export function ProductInfoStep({
+  existingSize,
+  existingCategory,
+}: { existingSize?: string; existingCategory?: string } = {}) {
   const {
     control,
     register,
@@ -31,14 +37,21 @@ export function ProductInfoStep() {
           <FormSelect
             control={control}
             name="size"
-            options={["Small", "Medium", "Large", "XL"]}
+            options={[
+              ...new Set([...sizes, ...(existingSize ? [existingSize] : [])]),
+            ]}
           />
         </Field>
         <Field label="Category" error={errors.category?.message}>
           <FormSelect
             control={control}
             name="category"
-            options={["Clothing", "Electronics", "Furniture", "Shoes"]}
+            options={[
+              ...new Set([
+                ...categories,
+                ...(existingCategory ? [existingCategory] : []),
+              ]),
+            ]}
           />
         </Field>
         <Field label="Description" error={errors.description?.message}>

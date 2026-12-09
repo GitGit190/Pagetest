@@ -45,6 +45,7 @@ export function PricingStep() {
                   .split(",")
                   .map((tag) => tag.trim())
                   .filter(Boolean),
+                { shouldDirty: true, shouldValidate: true },
               )
             }
           />

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Lato";
+  src: url("./assets/Lato-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 @theme {
   --color-surface-default: #fff;
   --color-surface-page: #f4f5f9;
@@ -67,10 +75,10 @@
     @apply text-card-title font-bold;
   }
   h4{
-    @apply text-section-title;
+    @apply text-section-title font-medium;
   }
-  h5{
-    @apply text-subtitle font-bold;
+  h5 {
+    @apply font-ui text-subtitle font-medium;
   }
   h6{
     @apply text-large;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router-dom";
 import PaypalIcon from "@/assets/paypal.svg?react";
-import PlusIcon from "@/assets/plus.svg?react";
+import PlusIcon from "@/assets/plus-filled.svg?react";
 import VisaIcon from "@/assets/visa.svg?react";
 import { Field } from "@/component/PageForm";
 import { useUser } from "@/context/UserContext";

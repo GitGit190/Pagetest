@@ -15,6 +15,14 @@ export type Product = {
   brand?: string;
   images?: string[];
   currency?: "USD" | "EUR" | "VND";
+  weight?: number;
+  size?: string;
+  facebook?: string;
+  instagram?: string;
+  linkedin?: string;
+  dribble?: string;
+  behance?: string;
+  ui8?: string;
 };
 
 export const productSchema = z.object({

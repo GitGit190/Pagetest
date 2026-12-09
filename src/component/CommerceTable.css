@@ -49,7 +49,7 @@
   @apply bg-[#f7cbd3] text-red-700;
 }
 .commerce-order-status {
-  @apply flex items-center gap-2.5;
+  @apply inline-flex items-center gap-2.5 whitespace-nowrap;
 }
 .commerce-order-status::before {
   @apply size-3 shrink-0 rounded-full content-[''];

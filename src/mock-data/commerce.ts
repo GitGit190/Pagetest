@@ -121,6 +121,7 @@ type Order = {
   product: string;
   sku: string;
   customer: string;
+  avatar?: string;
   email: string;
   date: string;
   status: OrderStatus;
@@ -128,22 +129,22 @@ type Order = {
 };
 
 const customers = [
-  ["David", "Paid"],
-  ["Warner", "Canceled"],
-  ["Smith", "Refunded"],
-  ["Devo", "Paid"],
-  ["Victory", "Paid"],
-  ["Henry", "Canceled"],
-  ["Mark", "Refunded"],
-  ["Anderson", "Refunded"],
-  ["John", "Paid"],
-  ["Duplesis", "Canceled"],
-  ["Miz", "Canceled"],
-  ["Watson", "Refunded"],
+  ["David", "Paid", 1],
+  ["Warner", "Canceled", 2],
+  ["Smith", "Refunded", 3],
+  ["Devo", "Paid", 4],
+  ["Victory", "Paid", 5],
+  ["Henry", "Canceled", 6],
+  ["Mark", "Refunded", 7],
+  ["Anderson", "Refunded", 8],
+  ["John", "Paid", 9],
+  ["Duplesis", "Canceled", 10],
+  ["Miz", "Canceled", 11],
+  ["Watson", "Refunded", 1],
 ] as const;
 
 export const orders: Order[] = catalog.map(({ name, sku, price }, index) => {
-  const [customer, status] = customers[index];
+  const [customer, status, avatar] = customers[index];
   const number = 10421 + index;
   return {
     id: String(number),
@@ -151,6 +152,7 @@ export const orders: Order[] = catalog.map(({ name, sku, price }, index) => {
     product: name,
     sku,
     customer,
+    avatar: `${import.meta.env.BASE_URL}product-avatars/${avatar}.png`,
     email: customer.toLowerCase() + "@gmail.com",
     date: "2023-01-" + (12 + index),
     status,

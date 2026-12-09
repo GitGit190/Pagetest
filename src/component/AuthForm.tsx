@@ -2,7 +2,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import GoogleIcon from "../assets/google.svg?react";
+import GoogleIcon from "../assets/googlee.svg?react";
 import { useUser } from "../context/UserContext";
 import "./AuthForm.css";
 
