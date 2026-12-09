@@ -1,4 +1,4 @@
-@reference "../index.css";
+@reference "../../index.css";
 
 .top-bar {
   @apply relative z-10 flex min-h-[46px] flex-wrap items-center gap-x-24 gap-y-3 font-ui text-body;

@@ -1,12 +1,11 @@
-@reference "../index.css";
+@reference "../../index.css";
 
 .sidebar {
   @apply flex min-w-0 flex-col bg-surface-default px-5 pb-5;
 }
 @media (min-width: 1440px) {
   .sidebar {
-    /* Figma Home, node 207:746: 218 × 1200. */
-    @apply h-full max-h-[1200px] max-w-[218px] overflow-y-auto;
+    @apply max-w-[218px];
   }
 }
 .sidebar-brand {
@@ -47,7 +46,7 @@
 }
 .sidebar-children a:hover,
 .sidebar-children a[aria-current="page"],
-.sidebar-children a[data-active="true"] {
+.sidebar-navigation > a[aria-current="page"] {
   @apply text-brand;
 }
 .sidebar-subgroup summary {
@@ -80,20 +79,23 @@
 .sidebar-mobile-toggle {
   @apply hidden;
 }
-.sidebar-commerce-children,
-.sidebar-commerce-children .sidebar-sub-links {
+:where(.sidebar-navigation) [data-spacing="compact"],
+:where(.sidebar-navigation) [data-spacing="compact"] .sidebar-sub-links {
   @apply gap-0 pt-0;
 }
-.sidebar-commerce-children {
+:where(.sidebar-navigation) [data-spacing="compact"] {
   @apply pt-2.5;
 }
-.sidebar-commerce-children :is(a, summary, span[aria-disabled]) {
+:where(.sidebar-navigation) [data-spacing="compact"] :is(a, summary, span[aria-disabled]) {
   @apply flex min-h-10 items-center;
 }
 
 @media (min-width: 901px) {
+  .sidebar {
+    @apply sticky top-0 h-dvh self-start overflow-y-auto;
+  }
   .dashboard-layout-shell[data-commerce] .sidebar {
-    @apply max-h-none pr-3;
+    @apply pr-3;
   }
   .dashboard-layout-shell[data-commerce] .sidebar-brand {
     @apply mt-[50px] mb-[52px] -translate-x-1;

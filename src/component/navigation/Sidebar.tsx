@@ -1,0 +1,189 @@
+import { ChevronDown, LogOut } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Link,
+  matchPath,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import Logo from "@/assets/logo.svg?react";
+import { useUser } from "@/context/UserContext";
+import { Avatar } from "../Avatar";
+import { navigation, type NavigationNode } from "./navigation";
+import "./Sidebar.css";
+
+export function Sidebar() {
+  const { pathname } = useLocation();
+  const { user, signOut } = useUser();
+  const navigate = useNavigate();
+  const name = user ? `${user.firstName} ${user.lastName}` : "Guest";
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const sidebar = useRef<HTMLElement>(null);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
+
+  function logout() {
+    signOut();
+    navigate("/auth/sign-in", { replace: true });
+  }
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const mobileViewport = window.matchMedia("(max-width: 900px)");
+
+    function handleOutsidePress(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !sidebar.current?.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        setMobileMenuOpen(false);
+        mobileMenuButton.current?.focus();
+      }
+    }
+
+    function closeOnResize(event: MediaQueryListEvent) {
+      if (!event.matches) setMobileMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handleOutsidePress);
+    document.addEventListener("keydown", handleEscape);
+    mobileViewport.addEventListener("change", closeOnResize);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePress);
+      document.removeEventListener("keydown", handleEscape);
+      mobileViewport.removeEventListener("change", closeOnResize);
+    };
+  }, [mobileMenuOpen]);
+
+  function isActive(node: NavigationNode): boolean {
+    if (node.hidden) return false;
+    if (node.type === "group") return node.children.some(isActive);
+    return Boolean(node.path && matchPath(node.pattern ?? node.path, pathname));
+  }
+
+  function renderNode(node: NavigationNode, nested = false) {
+    if (node.hidden) return null;
+    const Icon = node.icon;
+    if (node.type === "link") {
+      return (
+        <Link
+          key={node.path}
+          to={node.path}
+          aria-current={isActive(node) ? "page" : undefined}
+          onClick={() => setMobileMenuOpen(false)}
+          className={`${nested ? "sidebar-subgroup" : "sidebar-group"} ${!node.path ? "pointer-events-none" : ""}`}
+        >
+          <summary className={nested ? undefined : "sidebar-group-title"}>
+            {Icon && (
+              <span className="sidebar-item-icon" aria-hidden="true">
+                <Icon />
+              </span>
+            )}
+            {node.label}
+          </summary>
+        </Link>
+      );
+    }
+
+    const active = isActive(node);
+    return (
+      <details
+        key={node.label + active}
+        className={nested ? "sidebar-subgroup" : "sidebar-group"}
+        data-active={active}
+        open={active}
+      >
+        <summary className={nested ? undefined : "sidebar-group-title"}>
+          {Icon && (
+            <span className="sidebar-item-icon" aria-hidden="true">
+              <Icon />
+            </span>
+          )}
+          {node.label}
+          <ChevronDown
+            size={15}
+            className={nested ? "sidebar-sub-chevron" : "sidebar-chevron"}
+            aria-hidden="true"
+          />
+        </summary>
+        <div
+          className={nested ? "sidebar-sub-links" : "sidebar-children"}
+          data-spacing={node.spacing}
+        >
+          {node.children.map((child) => renderNode(child, true))}
+        </div>
+      </details>
+    );
+  }
+
+  return (
+    <aside className="sidebar" ref={sidebar}>
+      <NavLink
+        to="/dashboard"
+        className="sidebar-brand"
+        aria-label="Home"
+        onClick={() => setMobileMenuOpen(false)}
+      >
+        <Logo aria-hidden="true" />
+      </NavLink>
+
+      <button
+        ref={mobileMenuButton}
+        type="button"
+        className="sidebar-mobile-toggle"
+        aria-controls="sidebar-navigation"
+        aria-expanded={mobileMenuOpen}
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        Menu
+        <ChevronDown size={15} aria-hidden="true" />
+      </button>
+
+      <nav
+        id="sidebar-navigation"
+        className="sidebar-navigation"
+        aria-label="Main navigation"
+      >
+        {navigation.items.map((node) => renderNode(node))}
+        {user && (
+          <button
+            className="sidebar-mobile-sign-out"
+            type="button"
+            onClick={logout}
+          >
+            Sign out
+          </button>
+        )}
+      </nav>
+
+      <div className="sidebar-profile">
+        <Avatar name={name} image={user?.image} />
+        <Link
+          className="sidebar-profile-text"
+          to={user ? "/profile" : "/auth/sign-in"}
+        >
+          <strong>{user ? name : "Sign in"}</strong>
+          {user && <span>{user.email}</span>}
+        </Link>
+        {user && (
+          <button
+            type="button"
+            className="sidebar-sign-out"
+            aria-label="Sign out"
+            onClick={logout}
+          >
+            <LogOut size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </aside>
+  );
+}

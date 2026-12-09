@@ -1,21 +1,15 @@
 import { useEffect } from "react";
-import { matchPath, Outlet, useLocation } from "react-router-dom";
-import { Sidebar } from "../component/Sidebar";
-import { TopBar } from "../component/TopBar";
-import { navigationLinks } from "../navigation";
+import { Outlet, useLocation } from "react-router-dom";
+import { Sidebar } from "../component/navigation/Sidebar";
+import { TopBar } from "../component/navigation/TopBar";
 import "./DashboardLayout.css";
 
 export function DashboardLayout() {
   const { pathname } = useLocation();
 
-  const title =
-    navigationLinks.find(({ pattern }) => matchPath(pattern, pathname))
-      ?.title ?? "Dashboard";
-
   useEffect(() => {
-    document.title = title;
     window.scrollTo(0, 0);
-  }, [title]);
+  }, [pathname]);
 
   return (
     <div
@@ -24,7 +18,7 @@ export function DashboardLayout() {
     >
       <Sidebar />
       <main className="dashboard-layout-content">
-        <TopBar title={title} />
+        <TopBar />
         <Outlet />
       </main>
     </div>

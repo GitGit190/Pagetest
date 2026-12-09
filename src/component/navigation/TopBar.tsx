@@ -1,18 +1,38 @@
-import SearchIcon from "../assets/search.svg?react";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { navigationLinks } from "../navigation";
+import SearchIcon from "@/assets/search.svg?react";
+import { useEffect, useState } from "react";
+import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
+import { navigation, type NavigationNode } from "./navigation";
 import "./TopBar.css";
 
-const pages = navigationLinks.map(({ label, path }) => ({
-  label,
-  route: path,
-}));
+type PageLink = Extract<NavigationNode, { type: "link" }>;
+
+function collectPages(nodes: NavigationNode[]): PageLink[] {
+  return nodes.flatMap((node) => {
+    if (node.type === "group") return collectPages(node.children);
+    return node.path ? [node] : [];
+  });
+}
+
+const pages = collectPages(navigation.items);
 
 // Tiêu đề và ô tìm kiếm ở đầu mỗi màn hình Home.
-export function TopBar({ title }: { title: string }) {
+export function TopBar() {
   const [query, setQuery] = useState("");
+  const { pathname } = useLocation();
   const navigate = useNavigate();
+
+  const activeLink = pages.find((page) =>
+    matchPath(page.pattern ?? page.path, pathname),
+  );
+  const title = activeLink?.title ?? activeLink?.label ?? "Dashboard";
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  if (matchPath("/commerce/products", pathname)) {
+    return null;
+  }
 
   const search = query.trim().toLowerCase();
   const matches = search
@@ -29,7 +49,7 @@ export function TopBar({ title }: { title: string }) {
         onSubmit={(event) => {
           event.preventDefault();
           if (matches[0]) {
-            navigate(matches[0].route);
+            navigate(matches[0].path);
             setQuery("");
           }
         }}
@@ -45,14 +65,14 @@ export function TopBar({ title }: { title: string }) {
           value={query}
         />
         <button type="submit" aria-label="Search">
-          <SearchIcon/>
+          <SearchIcon />
         </button>
 
         {search && (
           <div className="top-bar-results">
             {matches.length ? (
-              matches.map(({ label, route }) => (
-                <Link key={route} to={route} onClick={() => setQuery("")}>
+              matches.map(({ label, path }) => (
+                <Link key={path} to={path} onClick={() => setQuery("")}>
                   {label}
                 </Link>
               ))
