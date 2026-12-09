@@ -1,111 +1,266 @@
+import { Select } from "@/component/Select";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  EllipsisVertical
+} from "lucide-react";
 import "./CalendarPage.css";
+import CalendarIcon from "@/assets/calendar.svg?react";
+import LeftIcon from "@/assets/left.svg?react";
+import RightIcon from "@/assets/right.svg?react";
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const events = [
-  { day: 9, title: "Weekend festival", time: "10:00 AM" },
-  { day: 16, title: "Eid festival", time: "9:00 AM" },
-  { day: 19, title: "Design conference", time: "11:00 AM" },
-  { day: 22, title: "Team meetup", time: "2:00 PM" },
-  { day: 25, title: "Product review", time: "3:00 PM" },
-  { day: 27, title: "Planning session", time: "9:30 AM" },
-  { day: 30, title: "Monthly wrap-up", time: "4:00 PM" },
-];
-
 const monthLabel = new Intl.DateTimeFormat("en-US", {
   month: "long",
   year: "numeric",
 });
 const dayLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
+const shortDate = new Intl.DateTimeFormat("en-US", {
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
 
-// Lịch xem theo tháng và danh sách sự kiện.
+const events = [
+  {
+    name: "Festival",
+    label: "Weekend festival",
+    place: "Berlin",
+    start: 4,
+    end: 7,
+    color: "cyan",
+  },
+  {
+    name: "Exam",
+    label: "Exam",
+    place: "France",
+    start: 4,
+    end: 4,
+    color: "green",
+  },
+  {
+    name: "Eid festival",
+    label: "Eid festival",
+    place: "Germany",
+    start: 13,
+    end: 13,
+    color: "blue",
+  },
+  {
+    name: "Conference",
+    label: "Weekend festival",
+    place: "UK",
+    start: 9,
+    end: 10,
+    color: "green",
+  },
+  {
+    name: "Design Review",
+    label: "Design conference",
+    place: "Berlin",
+    start: 18,
+    end: 18,
+    color: "purple",
+  },
+  {
+    name: "Glastobury",
+    label: "Glastonbury festival",
+    place: "Sweden",
+    start: 21,
+    end: 21,
+    color: "orange",
+  },
+  {
+    name: "Sport",
+    label: "Glastonbury festival",
+    place: "Switzerland",
+    start: 27,
+    end: 28,
+    color: "red",
+  },
+  {
+    name: "Design Review",
+    label: "Design conference",
+    place: "China",
+    start: 23,
+    end: 24,
+    color: "gold",
+  },
+];
+
+function shiftDate(date: Date, days: number) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
 export default function CalendarPage() {
-  const [month, setMonth] = useState(new Date(2022, 0, 1));
-  const [selected, setSelected] = useState<number>();
-  const year = month.getFullYear();
-  const monthIndex = month.getMonth();
-  const offset = month.getDay();
-  const monthEvents = year === 2022 && monthIndex === 0 ? events : [];
-  const listed = selected
-    ? monthEvents.filter(({ day }) => day === selected)
-    : monthEvents;
+  const [anchor, setAnchor] = useState(new Date(2022, 0, 1));
+  const [selected, setSelected] = useState<Date | null>(null);
+  const [view, setView] = useState("Month");
+  const year = anchor.getFullYear();
+  const month = anchor.getMonth();
+  const first = view === "Month" ? new Date(year, month, 1) : anchor;
+  const gridStart = shiftDate(first, -first.getDay());
+  const weekCount =
+    view === "Week"
+      ? 1
+      : Math.ceil(
+          (first.getDay() + new Date(year, month + 1, 0).getDate()) / 7,
+        );
+  const rangeStart = selected ?? (view === "Month" ? first : gridStart);
+  const rangeEnd =
+    selected ??
+    (view === "Month" ? new Date(year, month + 1, 0) : shiftDate(gridStart, 6));
+  const listed = events.filter(
+    (event) =>
+      new Date(2022, 0, event.start) <= rangeEnd &&
+      new Date(2022, 0, event.end) >= rangeStart,
+  );
 
-  function changeMonth(change: number) {
-    setMonth(new Date(year, monthIndex + change, 1));
-    setSelected(undefined);
+  function move(direction: number) {
+    setAnchor(
+      view === "Month"
+        ? new Date(year, month + direction, 1)
+        : shiftDate(anchor, direction * 7),
+    );
+    setSelected(null);
   }
 
   return (
     <div className="page-stack calendar-layout">
-      <section className="page-panel calendar-month">
-        <header className="page-heading-row">
-          <h2 className="section-heading">{monthLabel.format(month)}</h2>
-          <div className="page-actions">
-            <button
-              type="button"
-              className="page-button"
-              data-variant="outline"
-              aria-label="Previous month"
-              onClick={() => changeMonth(-1)}
+      <aside className="page-panel calendar-events">
+        <h2>Details Day</h2>
+        <p>
+          {selected
+            ? shortDate.format(selected)
+            : "Don't miss scheduled events"}
+        </p>
+        <div className="calendar-event-list">
+          {listed.map((event) => (
+            <article
+              className="calendar-event"
+              key={event.name + event.place}
+              data-color={event.color}
             >
-              <ChevronLeft size={16} />
+              <header>
+                <h3>{event.name}</h3>
+                <small>12am to 2pm</small>
+              </header>
+              <p>{event.place}</p>
+              <footer>
+                <CalendarIcon aria-hidden="true" />
+                {shortDate.format(new Date(2022, 0, event.start))}
+              </footer>
+            </article>
+          ))}
+          {!listed.length && <p>No events scheduled.</p>}
+        </div>
+      </aside>
+      <section className="page-panel calendar-month" aria-label="Calendar">
+        <header className="calendar-toolbar">
+          <div className="calendar-period">
+            <button aria-label="Previous period" onClick={() => move(-1)}>
+              <LeftIcon />
             </button>
-            <button
-              type="button"
-              className="page-button"
-              data-variant="outline"
-              aria-label="Next month"
-              onClick={() => changeMonth(1)}
-            >
-              <ChevronRight size={16} />
+            <h2>{monthLabel.format(anchor)}</h2>
+            <button aria-label="Next period" onClick={() => move(1)}>
+              <RightIcon />
             </button>
           </div>
+          <button
+            className="calendar-today"
+            onClick={() => {
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              setAnchor(today);
+              setSelected(today);
+            }}
+          >
+            Today
+          </button>
+          <label>
+            Sort By:{" "}
+            <Select
+              aria-label="Calendar view"
+              value={view}
+              onValueChange={(value) => {
+                setView(value);
+                setAnchor(selected ?? anchor);
+                setSelected(null);
+              }}
+              options={["Month", "Week"]}
+            />
+          </label>
+          <details className="calendar-options">
+            <summary aria-label="Calendar options">
+              <EllipsisVertical size={18} />
+            </summary>
+            <button
+              onClick={(event) => {
+                event.currentTarget.closest("details")!.open = false;
+                window.print();
+              }}
+            >
+              Print calendar
+            </button>
+          </details>
         </header>
         <div className="calendar-grid">
-          {weekdays.map((day) => (
-            <strong key={day}>{day}</strong>
-          ))}
-          {Array.from({ length: 42 }, (_, index) => {
-            const date = new Date(year, monthIndex, index - offset + 1);
-            const day = date.getDate();
-            const isCurrentMonth = date.getMonth() === monthIndex;
-            const event = isCurrentMonth
-              ? monthEvents.find((item) => item.day === day)
-              : undefined;
+          <div className="calendar-weekdays">
+            {weekdays.map((day) => (
+              <span key={day}>{day}</span>
+            ))}
+          </div>
+          {Array.from({ length: weekCount }, (_, week) => {
+            const dates = Array.from({ length: 7 }, (_, i) =>
+              shiftDate(gridStart, week * 7 + i),
+            );
             return (
-              <button
-                key={date.getTime()}
-                type="button"
-                disabled={!isCurrentMonth}
-                aria-label={dayLabel.format(date)}
-                aria-pressed={isCurrentMonth && day === selected}
-                onClick={() => setSelected(day === selected ? undefined : day)}
-              >
-                {day}
-                {event && <span>{event.title}</span>}
-              </button>
+              <div className="calendar-week" key={dates[0].getTime()}>
+                {dates.map((date) => (
+                  <button
+                    key={date.getTime()}
+                    className="calendar-date"
+                    disabled={view === "Month" && date.getMonth() !== month}
+                    aria-label={dayLabel.format(date)}
+                    aria-pressed={selected?.getTime() === date.getTime()}
+                    onClick={() =>
+                      setSelected(
+                        selected?.getTime() === date.getTime() ? null : date,
+                      )
+                    }
+                  >
+                    {date.getDate()}
+                  </button>
+                ))}
+                <div className="calendar-bars" aria-hidden="true">
+                  {events.map((event) => {
+                    const columns = dates.flatMap((date, i) =>
+                      date.getFullYear() === 2022 &&
+                      date.getMonth() === 0 &&
+                      date.getDate() >= event.start &&
+                      date.getDate() <= event.end
+                        ? [i + 1]
+                        : [],
+                    );
+                    if (!columns.length) return null;
+                    return (
+                      <span
+                        key={event.name + event.place}
+                        data-color={event.color}
+                        style={{
+                          gridColumn: columns[0] + " / span " + columns.length,
+                        }}
+                      >
+                        {event.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>
       </section>
-      <aside className="page-panel calendar-events">
-        <h2 className="section-heading">
-          {selected ? "Events on " + selected : "Events"}
-        </h2>
-        {listed.length ? (
-          listed.map((event) => (
-            <article className="surface-card calendar-event" key={event.day}>
-              <strong>{event.title}</strong>
-              <p>
-                {event.time} · January {event.day}
-              </p>
-            </article>
-          ))
-        ) : (
-          <p className="page-caption">No events scheduled.</p>
-        )}
-      </aside>
     </div>
   );
 }

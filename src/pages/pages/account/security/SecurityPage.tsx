@@ -2,8 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import MoreIcon from "../../../../assets/more.svg?react";
-import { Field } from "../../../../component/PageForm";
+import MoreIcon from "@/assets/more.svg?react";
+import { Field } from "@/component/PageForm";
 import "./SecurityPage.css";
 
 const passwordSchema = z

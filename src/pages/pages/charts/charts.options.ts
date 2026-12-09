@@ -1,16 +1,16 @@
 import type { EChartsCoreOption } from "echarts/core";
-import type { ChartLayout } from "../../../component/EChart";
+import type { ChartLayout } from "@/component/EChart";
 import {
   chartLight,
   chartPurple,
   genderChart,
   seriesChart,
-} from "../../../mock-data/page-charts";
-import { salesByAge } from "../../../mock-data/sales-by-age-chart";
+} from "@/mock-data/page-charts";
+import { salesByAge } from "@/mock-data/sales-by-age-chart";
 import {
   salesOptions,
   type SalesPeriod,
-} from "../../../mock-data/sales-funnel-chart";
+} from "@/mock-data/sales-funnel-chart";
 
 const muted = "#89868d";
 const divider = "#e2e2ed";

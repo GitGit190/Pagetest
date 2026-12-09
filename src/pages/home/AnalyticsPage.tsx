@@ -1,19 +1,20 @@
+import { Select } from "@/component/Select";
 import FlagGermany from "flag-icons/flags/4x3/de.svg?react";
 import FlagSpain from "flag-icons/flags/4x3/es.svg?react";
 import FlagPakistan from "flag-icons/flags/4x3/pk.svg?react";
 import FlagUnitedStates from "flag-icons/flags/4x3/us.svg?react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
-import DesktopIcon from "../../assets/desktop.svg?react";
-import LaptopIcon from "../../assets/laptop.svg?react";
-import PhoneIcon from "../../assets/phone.svg?react";
-import TabletIcon from "../../assets/tablet.svg?react";
-import { EChart } from "../../component/EChart";
+import DesktopIcon from "@/assets/desktop.svg?react";
+import LaptopIcon from "@/assets/laptop.svg?react";
+import PhoneIcon from "@/assets/phone.svg?react";
+import TabletIcon from "@/assets/tablet.svg?react";
+import { EChart } from "@/component/EChart";
 import { watchlistOptions, type WatchlistPeriod } from "./analytics.charts";
 import {
   salesOptions,
   type SalesPeriod,
-} from "../../mock-data/sales-funnel-chart";
+} from "@/mock-data/sales-funnel-chart";
 import "./AnalyticsPage.css";
 
 const metrics = [
@@ -93,21 +94,14 @@ export function AnalyticsPage() {
         <header className="analytics-card-heading">
           <h2 className="section-heading">Sales Funnel</h2>
           <div className="analytics-select">
-            <select
+            <Select
               aria-label="Sales period"
               value={salesPeriod}
-              onChange={(event) =>
-                setSalesPeriod(
-                  event.target.value === "Last Month"
-                    ? "Last Month"
-                    : "This Month",
-                )
+              onValueChange={(value) =>
+                setSalesPeriod(value === "Last Month" ? "Last Month" : "This Month")
               }
-            >
-              <option>This Month</option>
-              <option>Last Month</option>
-            </select>
-            <ChevronDown size={16} aria-hidden="true" />
+              options={["This Month", "Last Month"]}
+            />
           </div>
         </header>
         <EChart

@@ -1,13 +1,14 @@
+import { FormSelect } from "@/component/Select";
 import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router-dom";
-import PaypalIcon from "../../../../assets/paypal.svg?react";
-import PlusIcon from "../../../../assets/plus.svg?react";
-import VisaIcon from "../../../../assets/visa.svg?react";
-import { Field } from "../../../../component/PageForm";
-import { useUser } from "../../../../context/UserContext";
-import { invoices } from "../../../../mock-data/invoices";
+import PaypalIcon from "@/assets/paypal.svg?react";
+import PlusIcon from "@/assets/plus.svg?react";
+import VisaIcon from "@/assets/visa.svg?react";
+import { Field } from "@/component/PageForm";
+import { useUser } from "@/context/UserContext";
+import { invoices } from "@/mock-data/invoices";
 import "./InvoicePage.css";
 
 type Payment = {
@@ -34,6 +35,7 @@ export default function InvoicePage() {
   const fullName = user ? `${user.firstName} ${user.lastName}` : "";
   const [receipt, setReceipt] = useState("");
   const {
+    control,
     register,
     handleSubmit,
     formState: { errors },
@@ -157,14 +159,16 @@ export default function InvoicePage() {
             </div>
             <div className="invoice-half">
               <Field label="Billing address">
-                <select {...register("country")}>
-                  {user && !countries.includes(user.address.country) && (
-                    <option>{user.address.country}</option>
-                  )}
-                  {countries.map((country) => (
-                    <option key={country}>{country}</option>
-                  ))}
-                </select>
+                <FormSelect
+                  control={control}
+                  name="country"
+                  options={
+                    user?.address.country &&
+                    !countries.includes(user.address.country)
+                      ? [user.address.country, ...countries]
+                      : countries
+                  }
+                />
               </Field>
             </div>
             <div className="page-fields">

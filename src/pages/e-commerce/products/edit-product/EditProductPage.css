@@ -13,3 +13,9 @@
 .edit-product-actions .page-button {
   @apply w-auto font-normal;
 }
+.edit-product-section h2 {
+  @apply text-center text-section-title leading-tight font-medium;
+}
+.edit-product-section .page-fields {
+  @apply gap-x-[30px] gap-y-[29px];
+}

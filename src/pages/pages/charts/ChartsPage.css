@@ -47,7 +47,7 @@
 .charts-period {
   @apply relative text-brand;
 }
-.charts-period select {
+.charts-period .select-trigger {
   @apply cursor-pointer appearance-none rounded-md bg-surface-page py-1.5 pr-6 pl-2 text-[9px];
 }
 .charts-period svg {

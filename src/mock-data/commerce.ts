@@ -79,7 +79,7 @@ const catalog = [
     price: 327900,
     category: "Electronics",
     stock: 34,
-    inStock: true,
+    inStock: false,
   },
   {
     name: "BKLGO Hoodie",
@@ -174,6 +174,14 @@ export const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
+
+export function formatProductPrice(product: Product, compact = false) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: product.currency ?? "USD",
+    ...(compact && { minimumFractionDigits: 0 }),
+  }).format(product.price);
+}
 
 export const orderDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

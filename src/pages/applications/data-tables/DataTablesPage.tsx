@@ -1,4 +1,5 @@
-import { DataTable } from "../../../component/DataTable";
+import { DataTable } from "@/component/DataTable";
+import { Avatar } from "@/component/Avatar";
 
 const employees = [
   ["Tiger Nixon", "System Architect", 61, "Tokyo", 170750, "2009-05-22"],
@@ -50,6 +51,25 @@ const employees = [
   ["Quinn Flynn", "Support Lead", 22, "Edinburgh", 342000, "2013-03-03"],
 ] as const;
 
+const rows = employees.map(
+  ([name, position, age, office, salary, startDate], index) => ({
+    name,
+    position,
+    age,
+    office,
+    salary,
+    startDate,
+    avatar: `${import.meta.env.BASE_URL}product-avatars/${index + 1}.png`,
+  }),
+);
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -62,19 +82,32 @@ export default function DataTablesPage() {
     <div className="page-stack">
       <DataTable
         title="Data tables"
-        rows={employees}
-        rowId={(row) => row[0]}
+        rows={rows}
+        rowId={(row) => row.name}
         columns={[
-          { label: "Name", value: (row) => row[0] },
-          { label: "Position", value: (row) => row[1] },
-          { label: "Age", value: (row) => row[2] },
-          { label: "Office", value: (row) => row[3] },
+          {
+            label: "Name",
+            value: (row) => row.name,
+            render: (row) => (
+              <span className="employee-name">
+                <Avatar name={row.name} image={row.avatar} />
+                {row.name}
+              </span>
+            ),
+          },
+          { label: "Position", value: (row) => row.position },
+          { label: "Age", value: (row) => row.age },
+          { label: "Office", value: (row) => row.office },
           {
             label: "Salary",
-            value: (row) => row[4],
-            render: (row) => currency.format(row[4]),
+            value: (row) => row.salary,
+            render: (row) => currency.format(row.salary),
           },
-          { label: "Start date", value: (row) => row[5] },
+          {
+            label: "Start date",
+            value: (row) => row.startDate,
+            render: (row) => dateFormat.format(new Date(row.startDate)),
+          },
         ]}
       />
     </div>

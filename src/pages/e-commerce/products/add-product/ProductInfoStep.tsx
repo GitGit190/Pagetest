@@ -1,0 +1,53 @@
+import { FormSelect } from "@/component/Select";
+import { useFormContext } from "react-hook-form";
+import { Field } from "@/component/PageForm";
+import type { ProductValues } from "@/type/product";
+
+export function ProductInfoStep() {
+  const {
+    control,
+    register,
+    formState: { errors },
+  } = useFormContext<ProductValues>();
+  return (
+    <>
+      <h2>Product Information</h2>
+      <div className="page-fields">
+        <Field label="Name" error={errors.title?.message}>
+          <input placeholder="Off -White" {...register("title")} />
+        </Field>
+        <Field label="Weight" error={errors.weight?.message}>
+          <input
+            type="number"
+            min="0"
+            step="any"
+            placeholder="42"
+            {...register("weight", {
+              setValueAs: (value) => (value === "" ? undefined : Number(value)),
+            })}
+          />
+        </Field>
+        <Field label="Sizes" error={errors.size?.message}>
+          <FormSelect
+            control={control}
+            name="size"
+            options={["Small", "Medium", "Large", "XL"]}
+          />
+        </Field>
+        <Field label="Category" error={errors.category?.message}>
+          <FormSelect
+            control={control}
+            name="category"
+            options={["Clothing", "Electronics", "Furniture", "Shoes"]}
+          />
+        </Field>
+        <Field label="Description" error={errors.description?.message}>
+          <input
+            placeholder="Some initial bold text"
+            {...register("description")}
+          />
+        </Field>
+      </div>
+    </>
+  );
+}

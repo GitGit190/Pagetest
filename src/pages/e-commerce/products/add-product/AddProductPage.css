@@ -36,3 +36,23 @@
 .add-product-upload img {
   @apply mx-auto mt-3 max-h-[140px] max-w-full rounded-card object-contain;
 }
+.add-product-card h2 {
+  @apply text-center text-section-title leading-tight font-medium;
+}
+.add-product-card .page-fields {
+  @apply gap-x-[30px] gap-y-[29px];
+}
+.add-product-card .page-fields :is(input, .select-trigger) {
+  @apply text-text-muted focus:text-text-primary;
+}
+@media (min-width: 700px) and (max-width: 1149px) {
+  .add-product-shell .step-indicator {
+    @apply flex flex-nowrap items-center justify-between gap-3;
+  }
+  .add-product-shell .step-indicator li:not(:last-child) {
+    @apply grow;
+  }
+  .add-product-shell .step-indicator li:not(:last-child)::after {
+    @apply h-px flex-1 bg-divider content-[''];
+  }
+}

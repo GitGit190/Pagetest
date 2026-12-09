@@ -1,24 +1,33 @@
 @reference "../index.css";
 
 .data-table-panel {
-  @apply grid content-start gap-6 page-width;
+  @apply page-width p-0 shadow-sm;
 }
-
-.data-table-search {
-  @apply max-w-[280px];
+.data-table-panel table {
+  @apply min-w-[760px];
 }
-
-.data-table-controls,
-.data-table-sort {
+.data-table-panel :is(th, td) {
+  @apply h-[70px] px-3 py-2;
+}
+.data-table-panel :is(th, td):first-child {
+  @apply pl-[30px];
+}
+.data-table-panel :is(th, td):last-child {
+  @apply pr-[30px];
+}
+.data-table-panel th {
+  @apply text-subtitle font-medium;
+}
+.data-table-panel tbody {
+  @apply text-text-muted;
+}
+.data-table-sort,
+.employee-name {
   @apply inline-flex items-center gap-2 whitespace-nowrap;
 }
-
-.data-table-controls select {
-  @apply w-auto;
+.employee-name {
+  @apply flex gap-2.5;
 }
-
-@media (min-width: 1440px) {
-  .data-table-panel {
-    @apply max-h-[910px] overflow-y-auto;
-  }
+.employee-name .avatar {
+  @apply size-10;
 }

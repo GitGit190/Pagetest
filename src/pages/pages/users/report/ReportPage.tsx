@@ -1,6 +1,6 @@
-import { ChevronDown } from "lucide-react";
+import { Select } from "@/component/Select";
 import { useSearchParams } from "react-router-dom";
-import { PageChart } from "../../../../component/PageChart";
+import { PageChart } from "@/component/PageChart";
 import {
   loanIncomeOptions,
   paymentsOptions,
@@ -32,25 +32,18 @@ export default function ReportPage() {
   function renderPeriodSelect(filter: PeriodFilter, label: string) {
     return (
       <div className="report-period">
-        <select
+        <Select
           aria-label={label}
           value={getPeriod(filter)}
-          onChange={(event) => {
-            const value = event.target.value;
+          onValueChange={(value) => {
             setParams((previous) => {
               const next = new URLSearchParams(previous);
               next.set(filter, value);
               return next;
             });
           }}
-        >
-          {periods.map(([value, text]) => (
-            <option key={value} value={value}>
-              {text}
-            </option>
-          ))}
-        </select>
-        <ChevronDown aria-hidden="true" size={16} />
+          options={periods.map(([value, label]) => ({ value, label }))}
+        />
       </div>
     );
   }

@@ -1,16 +1,15 @@
+import { FormSelect } from "@/component/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ProductFields } from "../../../../component/ProductFields";
-import { saveProduct, useAppSelector } from "../../../../store";
+import { Field } from "@/component/PageForm";
+import { saveProduct, useAppSelector } from "@/store";
 import {
   productSchema,
   type Product,
   type ProductValues,
-} from "../../../../type/product";
+} from "@/type/product";
 import "./EditProductPage.css";
-
-const sections = ["info", "media", "inventory", "pricing"] as const;
 
 function EditProductForm({
   product,
@@ -31,6 +30,7 @@ function EditProductForm({
     },
   });
   const { isDirty, isSubmitting, errors } = form.formState;
+  const { control, register } = form;
 
   function save(values: ProductValues) {
     form.clearErrors("root");
@@ -50,15 +50,64 @@ function EditProductForm({
       noValidate
       onSubmit={form.handleSubmit(save)}
     >
-      {sections.map((section) => (
-        <section
-          className="page-panel page-form edit-product-section"
-          data-section={section}
-          key={section}
-        >
-          <ProductFields section={section} form={form} />
-        </section>
-      ))}
+      <section className="page-panel page-form edit-product-section">
+        <h2>Product Information</h2>
+        <div className="page-fields">
+          <Field label="Name" error={errors.title?.message}>
+            <input {...register("title")} />
+          </Field>
+          <Field label="Category" error={errors.category?.message}>
+            <input {...register("category")} />
+          </Field>
+          <Field label="Description" error={errors.description?.message}>
+            <textarea {...register("description")} />
+          </Field>
+        </div>
+      </section>
+      <section className="page-panel page-form edit-product-section">
+        <h2>Media</h2>
+        <div className="page-fields">
+          <Field label="Image URL" error={errors.thumbnail?.message}>
+            <input {...register("thumbnail")} />
+          </Field>
+        </div>
+      </section>
+      <section className="page-panel page-form edit-product-section">
+        <h2>Inventory</h2>
+        <div className="page-fields">
+          <Field label="SKU" error={errors.sku?.message}>
+            <input {...register("sku")} />
+          </Field>
+          <Field label="Quantity" error={errors.stock?.message}>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              {...register("stock", { valueAsNumber: true })}
+            />
+          </Field>
+          <Field label="Status" error={errors.availabilityStatus?.message}>
+            <FormSelect
+              control={control}
+              name="availabilityStatus"
+              options={productSchema.shape.availabilityStatus.options}
+            />
+          </Field>
+        </div>
+      </section>
+      <section className="page-panel page-form edit-product-section">
+        <h2>Pricing</h2>
+        <div className="page-fields">
+          <Field label="Price" error={errors.price?.message}>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              {...register("price", { valueAsNumber: true })}
+            />
+          </Field>
+        </div>
+      </section>
       {errors.root?.message && <p role="alert">{errors.root.message}</p>}
       <div className="page-actions edit-product-actions">
         <Link to={listPath} className="page-button" data-variant="outline">

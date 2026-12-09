@@ -1,10 +1,10 @@
 import { Camera, Star } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import CrateIcon from "../../../../assets/crate.svg?react";
-import HelpIcon from "../../../../assets/help.svg?react";
-import { StepIndicator } from "../../../../component/StepIndicator";
-import { demoOrder, money, orderDate, orders } from "../../../../mock-data/commerce";
+import CrateIcon from "@/assets/crate.svg?react";
+import HelpIcon from "@/assets/help.svg?react";
+import { StepIndicator } from "@/component/StepIndicator";
+import { demoOrder, money, orderDate, orders } from "@/mock-data/commerce";
 import "./OrderDetailPage.css";
 
 const milestones = [

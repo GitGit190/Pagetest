@@ -1,11 +1,11 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import MoreIcon from "../../../../assets/more.svg?react";
-import PdfIcon from "../../../../assets/pdf.svg?react";
-import { Avatar } from "../../../../component/Avatar";
-import { invoices } from "../../../../mock-data/invoices";
-import VisaIcon from "../../../../assets/visa.svg?react"
+import MoreIcon from "@/assets/more.svg?react";
+import PdfIcon from "@/assets/pdf.svg?react";
+import { Avatar } from "@/component/Avatar";
+import { invoices } from "@/mock-data/invoices";
+import VisaIcon from "@/assets/visa.svg?react"
 import "./BillingPage.css";
 
 const teammates = [

@@ -1,10 +1,11 @@
+import { FormSelect } from "@/component/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { Field, UploadField } from "../../../../component/PageForm";
-import { projectAdded, useAppDispatch } from "../../../../store";
+import { Field, UploadField } from "@/component/PageForm";
+import { projectAdded, useAppDispatch } from "@/store";
 import "./NewProjectPage.css";
 
 const projectSchema = z
@@ -28,6 +29,7 @@ export default function NewProjectPage() {
   const navigate = useNavigate();
   const [file, setFile] = useState<File>();
   const {
+    control,
     register,
     handleSubmit,
     formState: { errors },
@@ -77,11 +79,11 @@ export default function NewProjectPage() {
             <input {...register("title")} />
           </Field>
           <Field label="Project Tags">
-            <select {...register("tag")}>
-              <option>Choice 1</option>
-              <option>Design</option>
-              <option>Development</option>
-            </select>
+            <FormSelect
+              control={control}
+              name="tag"
+              options={["Choice 1", "Design", "Development"]}
+            />
           </Field>
           <Field label="Start Date" error={errors.startDate?.message}>
             <div className="new-project-date">

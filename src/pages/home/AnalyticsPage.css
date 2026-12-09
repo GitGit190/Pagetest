@@ -47,7 +47,7 @@
 .analytics-select {
   @apply relative flex items-center text-brand;
 }
-.analytics-select select {
+.analytics-select .select-trigger {
   @apply cursor-pointer appearance-none rounded-lg bg-surface-page py-2 pl-3 pr-8;
 }
 .analytics-select svg {

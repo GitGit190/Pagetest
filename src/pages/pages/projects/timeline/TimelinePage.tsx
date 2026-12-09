@@ -1,8 +1,8 @@
-import AuthenticationIcon from "../../../../assets/authentication.svg?react";
-import NotificationIcon from "../../../../assets/notification.svg?react";
-import PageIcon from "../../../../assets/pages.svg?react";
-import PaypalIcon from "../../../../assets/paypal.svg?react";
-import PhoneIcon from "../../../../assets/phone.svg?react";
+import AuthenticationIcon from "@/assets/authentication.svg?react";
+import NotificationIcon from "@/assets/notification.svg?react";
+import PageIcon from "@/assets/pages.svg?react";
+import PaypalIcon from "@/assets/paypal.svg?react";
+import PhoneIcon from "@/assets/phone.svg?react";
 import "./TimelinePage.css";
 
 const events = [

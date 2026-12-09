@@ -1,8 +1,8 @@
 import { Play, Send } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Avatar } from "../../../component/Avatar";
-import { useUser } from "../../../context/UserContext";
+import { Avatar } from "@/component/Avatar";
+import { useUser } from "@/context/UserContext";
 import "./ChatPage.css";
 
 const contacts = [

@@ -1,11 +1,12 @@
+import { FormSelect } from "@/component/Select";
 import { UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import CloudIcon from "../../../../assets/cloud.svg?react";
-import GoogleIcon from "../../../../assets/google.svg?react";
-import { Avatar } from "../../../../component/Avatar";
-import { Field, UploadDashedBorder } from "../../../../component/PageForm";
-import { useUser } from "../../../../context/UserContext";
+import CloudIcon from "@/assets/cloud.svg?react";
+import GoogleIcon from "@/assets/google.svg?react";
+import { Avatar } from "@/component/Avatar";
+import { Field, UploadDashedBorder } from "@/component/PageForm";
+import { useUser } from "@/context/UserContext";
 import "./SettingPage.css";
 
 const fields = [
@@ -43,7 +44,7 @@ export default function SettingPage() {
   const [saved, setSaved] = useState(false);
   const [photoUrl, setPhotoUrl] = useState<string | null>();
   const photoInput = useRef<HTMLInputElement>(null);
-  const { register, handleSubmit, reset } = useForm<Settings>({
+  const { control, register, handleSubmit, reset } = useForm<Settings>({
     defaultValues: user
       ? {
           ...defaults,
@@ -133,10 +134,11 @@ export default function SettingPage() {
           </div>
           <div className="relative">
             <Field label="Bio">
-              <select {...register("format")}>
-                <option>Normal Text</option>
-                <option>Plain Text</option>
-              </select>
+              <FormSelect
+                control={control}
+                name="format"
+                options={["Normal Text", "Plain Text"]}
+              />
             </Field>
             <p className="absolute top-[2px] left-6 text-small text-text-muted">
               (Write a short introduction)
@@ -149,11 +151,11 @@ export default function SettingPage() {
             />
           </Field>
           <Field label="Timezone">
-            <select {...register("timezone")}>
-              <option>Pacific Standard Time</option>
-              <option>UTC</option>
-              <option>Indochina Time</option>
-            </select>
+            <FormSelect
+              control={control}
+              name="timezone"
+              options={["Pacific Standard Time", "UTC", "Indochina Time"]}
+            />
           </Field>
         </form>
         <aside className="setting-side">

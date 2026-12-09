@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { Avatar } from "../../../../component/Avatar";
-import { CommerceTable } from "../../../../component/CommerceTable";
-import { orderDate, orders } from "../../../../mock-data/commerce";
+import { Avatar } from "@/component/Avatar";
+import { CommerceTable } from "@/component/CommerceTable";
+import { orderDate, orders } from "@/mock-data/commerce";
 
 export default function OrderListPage() {
   return (

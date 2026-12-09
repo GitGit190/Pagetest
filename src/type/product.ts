@@ -14,9 +14,20 @@ export type Product = {
   tags?: string[];
   brand?: string;
   images?: string[];
+  currency?: "USD" | "EUR" | "VND";
 };
 
 export const productSchema = z.object({
+  weight: z.number().nonnegative().optional(),
+  size: z.string().optional(),
+  currency: z.enum(["USD", "EUR", "VND"]).optional(),
+  tags: z.array(z.string()).optional(),
+  facebook: z.string().optional(),
+  instagram: z.string().optional(),
+  linkedin: z.string().optional(),
+  dribble: z.string().optional(),
+  behance: z.string().optional(),
+  ui8: z.string().optional(),
   title: z.string().trim().min(1, "Enter a product name."),
   category: z.string().trim().min(1, "Enter a category."),
   description: z.string().trim(),

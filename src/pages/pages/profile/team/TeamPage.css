@@ -22,8 +22,8 @@
 .team-invite-role {
   @apply relative flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-divider bg-white text-text-muted focus-within:border-brand-light;
 }
-.team-invite-role select {
-  @apply absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0;
+.team-invite-role .select-trigger {
+  @apply h-full w-full justify-center;
 }
 
 .team-member {

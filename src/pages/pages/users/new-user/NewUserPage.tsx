@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Field } from "../../../../component/PageForm";
+import { Field } from "@/component/PageForm";
 import "./NewUserPage.css";
 
 const userSchema = z

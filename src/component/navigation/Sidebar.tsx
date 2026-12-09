@@ -150,6 +150,7 @@ export function Sidebar() {
       <nav
         id="sidebar-navigation"
         className="sidebar-navigation"
+        data-compact={navigation.items.filter((node) => !node.hidden).length > 9}
         aria-label="Main navigation"
       >
         {navigation.items.map((node) => renderNode(node))}

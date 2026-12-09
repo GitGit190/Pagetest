@@ -1,5 +1,5 @@
 import type { EChartsCoreOption } from "echarts/core";
-import { categoryAxis, gradient } from "../../mock-data/sales-funnel-chart";
+import { categoryAxis, gradient } from "@/mock-data/sales-funnel-chart";
 
 const green = "#36bf78";
 const orange = "#f5a91e";

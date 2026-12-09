@@ -14,7 +14,7 @@
 .new-project-wrapper .page-fields > :nth-child(4) {
   @apply sm:col-start-1;
 }
-.new-project-wrapper select {
+.new-project-wrapper .select-trigger {
   @apply text-brand;
 }
 .new-project-date {

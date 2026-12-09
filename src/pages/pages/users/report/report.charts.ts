@@ -1,6 +1,6 @@
 import type { EChartsCoreOption } from "echarts/core";
-import type { ChartLayout } from "../../../../component/EChart";
-import { chartLight, chartPurple, seriesChart } from "../../../../mock-data/page-charts";
+import type { ChartLayout } from "@/component/EChart";
+import { chartLight, chartPurple, seriesChart } from "@/mock-data/page-charts";
 
 export const sales = [
   180, 214, 145, 87, 43, 117, 180, 88, 102, 176, 218, 173, 220, 285, 174, 302,

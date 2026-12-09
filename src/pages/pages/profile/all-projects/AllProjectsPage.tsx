@@ -1,8 +1,8 @@
 import { FolderKanban } from "lucide-react";
 import { Link } from "react-router-dom";
-import MoreIcon from "../../../../assets/more.svg?react";
-import { Avatar } from "../../../../component/Avatar";
-import { useAppSelector } from "../../../../store";
+import MoreIcon from "@/assets/more.svg?react";
+import { Avatar } from "@/component/Avatar";
+import { useAppSelector } from "@/store";
 import "./AllProjectsPage.css";
 
 const people = ["Max Novak", "Alice Turner", "Cameron Wu", "Leslie Alexander"];

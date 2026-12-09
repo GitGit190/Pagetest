@@ -134,7 +134,7 @@
   }
   .page-form
     input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-  .page-form select,
+  .page-form .select-trigger,
   .page-form textarea,
   .page-input {
     @apply min-h-[46px] w-full min-w-0 rounded-lg border border-divider bg-surface-page px-4 py-2 outline-none focus:border-brand-light;
@@ -169,5 +169,19 @@
   }
   .route-loading {
     @apply p-6 text-text-muted;
+  }
+}
+
+@layer components {
+  .select-trigger {
+    @apply inline-flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md text-left focus-visible:outline-2 focus-visible:outline-brand;
+  }
+  .select-content {
+    @apply z-50 overflow-hidden rounded-lg border border-divider bg-white text-sm text-text-primary shadow-lg;
+    min-width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+  }
+  .select-item {
+    @apply flex cursor-pointer items-center justify-between gap-4 rounded-md px-3 py-2 outline-none data-[highlighted]:bg-surface-page data-[state=checked]:text-brand;
   }
 }

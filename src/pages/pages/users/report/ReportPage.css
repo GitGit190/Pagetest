@@ -32,7 +32,7 @@
 .report-period {
   @apply relative text-text-muted;
 }
-.report-period select {
+.report-period .select-trigger {
   @apply cursor-pointer appearance-none rounded-sm bg-transparent py-1 pr-6 pl-2 text-small;
 }
 .report-period svg {

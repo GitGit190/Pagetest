@@ -1,8 +1,8 @@
-import { ChevronDown } from "lucide-react";
+import { Select } from "@/component/Select";
 import { useState } from "react";
-import HelpIcon from "../../../assets/help.svg?react";
-import { PageChart } from "../../../component/PageChart";
-import type { SalesPeriod } from "../../../mock-data/sales-funnel-chart";
+import HelpIcon from "@/assets/help.svg?react";
+import { PageChart } from "@/component/PageChart";
+import type { SalesPeriod } from "@/mock-data/sales-funnel-chart";
 import { barChart, gradientChart, lineChart, pieChart } from "./charts.options";
 import "./ChartsPage.css";
 
@@ -48,15 +48,12 @@ export default function ChartsPage() {
           options={gradientChart(period)}
           controls={
             <div className="charts-period">
-              <select
+              <Select
                 aria-label="Gradient chart period"
                 value={period}
-                onChange={(event) => setPeriod(event.target.value as SalesPeriod)}
-              >
-                <option>This Month</option>
-                <option>Last Month</option>
-              </select>
-              <ChevronDown size={13} aria-hidden="true" />
+                onValueChange={(value) => setPeriod(value as SalesPeriod)}
+                options={["This Month", "Last Month"]}
+              />
             </div>
           }
         />

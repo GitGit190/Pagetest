@@ -1,189 +1,340 @@
+import { Select } from "@/component/Select";
 import { useState } from "react";
-import PlusIcon from "../../../assets/plus.svg?react";
-import { Avatar } from "../../../component/Avatar";
+import { Link, useSearchParams } from "react-router-dom";
+import { MessageCircle, Paperclip, Users } from "lucide-react";
+import ClockIcon from "@/assets/clock.svg?react";
+import SearchIcon from "@/assets/search.svg?react";
+import CalendarIcon from "@/assets/calendar.svg?react";
+import FilterIcon from "@/assets/filter.svg?react";
+import ShareIcon from "@/assets/share.svg?react";
+import MoreIcon from "@/assets/more.svg?react";
+import PlusIcon from "@/assets/plus.svg?react";
+import {
+  columns,
+  members,
+  initialTasks,
+  type Task,
+  type Column,
+} from "./tasks";
 import "./KanbanPage.css";
 
-const columns = ["To Do task", "In Progress", "Completed"] as const;
-type Column = (typeof columns)[number];
+function Portrait({ id }: { id: number }) {
+  const member = members[id];
+  return (
+    <img
+      className="kanban-portrait"
+      alt={member.name}
+      title={member.name}
+      src={
+        import.meta.env.BASE_URL + "product-avatars/" + member.photo + ".png"
+      }
+    />
+  );
+}
 
-const team = ["Arda Cruz", "Alice Turner", "Max Novak"];
+const pageSize = 12;
 
-const initialTasks = [
-  {
-    id: "1",
-    title: "Design new dashboard",
-    owner: team[0],
-    column: columns[0],
-  },
-  {
-    id: "2",
-    title: "Review user feedback",
-    owner: team[1],
-    column: columns[0],
-  },
-  {
-    id: "3",
-    title: "Build the component library",
-    owner: team[2],
-    column: columns[0],
-  },
-  {
-    id: "4",
-    title: "Update the calendar layout",
-    owner: team[1],
-    column: columns[1],
-  },
-  {
-    id: "5",
-    title: "Design the product list",
-    owner: team[0],
-    column: columns[1],
-  },
-  { id: "6", title: "Collect references", owner: team[2], column: columns[2] },
-  {
-    id: "7",
-    title: "Map application routes",
-    owner: team[0],
-    column: columns[2],
-  },
-];
-
-type Task = (typeof initialTasks)[number];
-
-// Bảng công việc với bộ lọc thành viên và thao tác chuyển cột.
 export default function KanbanPage() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
-  const [member, setMember] = useState("");
-  const [filter, setFilter] = useState("");
-  const [newTask, setNewTask] = useState("");
+  const [tasks, setTasks] = useState(initialTasks);
+  const [params, setParams] = useSearchParams();
+  const [adding, setAdding] = useState<Column | null>(null);
+  const [shareMessage, setShareMessage] = useState("");
+  const query = params.get("q") ?? "";
+  const date = params.get("date") ?? "";
+  const member = params.get("member") ?? "";
+  const filtered = tasks.filter(
+    (task) =>
+      (task.title + " " + task.team)
+        .toLowerCase()
+        .includes(query.toLowerCase()) &&
+      (!date || task.date === date) &&
+      (!member || task.members.includes(Number(member))),
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const page = Math.min(
+    pages,
+    Math.max(1, Math.trunc(Number(params.get("page"))) || 1),
+  );
+  const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
 
-  function addTask() {
-    const title = newTask.trim();
-    if (!title) return;
-    setTasks((previous) => [
-      {
-        id: crypto.randomUUID(),
-        title,
-        owner: filter || team[0],
-        column: columns[0],
-      },
-      ...previous,
-    ]);
-    setNewTask("");
+  function pageParams(next: number) {
+    const result = new URLSearchParams(params);
+    if (next === 1) result.delete("page");
+    else result.set("page", String(next));
+    return result;
   }
 
-  function move(id: string, column: Column) {
+  function updateTask(id: string, changes: Partial<Task>) {
     setTasks((previous) =>
-      previous.map((task) => (task.id === id ? { ...task, column } : task)),
+      previous.map((task) => (task.id === id ? { ...task, ...changes } : task)),
     );
   }
 
   return (
     <div className="page-stack">
       <section className="page-panel kanban-panel">
-        <header className="page-heading-row">
+        <header className="kanban-heading">
           <div>
-            <h2 className="section-heading">Overview</h2>
-            <p className="page-caption">Edit or modify all card as you want</p>
+            <h2>Overview</h2>
+            <p>Edit or modify all card as you want</p>
           </div>
-          <form
-            className="page-actions"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setFilter(member);
-            }}
-          >
-            <label>
-              Teams Members:
-              <select
-                className="page-input"
-                value={member}
-                onChange={(event) => setMember(event.target.value)}
+          <div className="kanban-team">
+            <h2>Teams Members:</h2>
+            <div className="kanban-members">
+              {members.map((person, id) => (
+                <button
+                  key={person.name}
+                  aria-label={"Filter by " + person.name}
+                  aria-pressed={member === String(id)}
+                  onClick={() => {
+                    const next = pageParams(1);
+                    if (member === String(id)) next.delete("member");
+                    else next.set("member", String(id));
+                    setParams(next);
+                  }}
+                >
+                  <Portrait id={id} />
+                </button>
+              ))}
+              <button
+                className="kanban-icon"
+                aria-label="Copy board link"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(location.href);
+                    setShareMessage("Link copied");
+                  } catch {
+                    setShareMessage(
+                      "Copy the address from your browser to share this board.",
+                    );
+                  }
+                }}
               >
-                <option value="">All members</option>
-                {team.map((name) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
-            </label>
-            <button className="page-button" type="submit">
-              Apply Filter
-            </button>
-          </form>
+                <ShareIcon />
+              </button>
+            </div>
+            {shareMessage && <small role="status">{shareMessage}</small>}
+          </div>
         </header>
         <form
-          className="page-heading-row"
+          className="kanban-filters"
+          key={JSON.stringify([query, date])}
           onSubmit={(event) => {
             event.preventDefault();
-            addTask();
+            const values = new FormData(event.currentTarget);
+            const next = pageParams(1);
+            for (const field of ["q", "date"]) {
+              const value = String(values.get(field) ?? "").trim();
+              if (value) next.set(field, value);
+              else next.delete(field);
+            }
+            setParams(next);
           }}
         >
-          <input
-            aria-label="New task title"
-            placeholder="Task title"
-            className="page-input kanban-new-task"
-            value={newTask}
-            onChange={(event) => setNewTask(event.target.value)}
-          />
-          <button
-            type="submit"
-            className="page-button"
-            disabled={!newTask.trim()}
-          >
-            <PlusIcon aria-hidden="true" />
-            Add task
+          <label>
+            <SearchIcon />
+            <input
+              type="search"
+              name="q"
+              defaultValue={query}
+              aria-label="Search projects"
+              placeholder="Search projects"
+            />
+          </label>
+          <label>
+            <CalendarIcon />
+            <input
+              type="date"
+              name="date"
+              aria-label="Project date"
+              defaultValue={date}
+            />
+          </label>
+          <button className="kanban-apply">
+            <span className="kanban-icon">
+              <FilterIcon />
+            </span>
+            Apply Filter
           </button>
         </form>
-        <div className="kanban-board">
-          {columns.map((column) => {
-            const cards = tasks.filter(
-              (task) =>
-                task.column === column && (!filter || task.owner === filter),
-            );
-            return (
+        <div className="kanban-frame">
+          <div className="kanban-board">
+            {columns.map((column) => (
               <section
                 className="kanban-column"
                 key={column}
                 onDragOver={(event) => event.preventDefault()}
                 onDrop={(event) => {
                   event.preventDefault();
-                  move(event.dataTransfer.getData("text/plain"), column);
+                  updateTask(event.dataTransfer.getData("text/plain"), {
+                    column,
+                  });
                 }}
               >
-                <h3 className="section-heading">
-                  {column} <small>({cards.length})</small>
-                </h3>
-                {cards.map((task) => (
-                  <article
-                    className="surface-card kanban-task"
-                    key={task.id}
-                    draggable
-                    onDragStart={(event) =>
-                      event.dataTransfer.setData("text/plain", task.id)
-                    }
-                  >
-                    <strong>{task.title}</strong>
-                    <span className="kanban-owner">
-                      <Avatar name={task.owner} />
-                      {task.owner}
-                    </span>
-                    <select
-                      className="page-input"
-                      aria-label={"Move " + task.title}
-                      value={column}
-                      onChange={(event) =>
-                        move(task.id, event.target.value as Column)
-                      }
+                <header>
+                  <h3>{column}</h3>
+                  <details className="kanban-menu">
+                    <summary aria-label={"Options for " + column}>
+                      <MoreIcon />
+                    </summary>
+                    <button
+                      onClick={(event) => {
+                        event.currentTarget.closest("details")!.open = false;
+                        setAdding(column);
+                      }}
                     >
-                      {columns.map((target) => (
-                        <option key={target}>{target}</option>
-                      ))}
-                    </select>
-                  </article>
-                ))}
+                      Add task
+                    </button>
+                  </details>
+                </header>
+                <div className="kanban-column-body">
+                  {column === columns[0] && adding !== column && (
+                    <button
+                      className="kanban-add"
+                      aria-label="Add task"
+                      onClick={() => setAdding(column)}
+                    >
+                      <PlusIcon />
+                    </button>
+                  )}
+                  {adding === column && (
+                    <form
+                      className="kanban-create"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        const title = String(
+                          new FormData(event.currentTarget).get("title") ?? "",
+                        ).trim();
+                        if (!title) return;
+                        setTasks((previous) => [
+                          {
+                            id: crypto.randomUUID(),
+                            title,
+                            column,
+                            team: "Design Team",
+                            date: date || "2021-04-12",
+                            days: 1,
+                            attachments: 0,
+                            comments: 0,
+                            members: [Number(member) || 0],
+                          },
+                          ...previous,
+                        ]);
+                        const next = pageParams(1);
+                        next.delete("q");
+                        setParams(next);
+                        setAdding(null);
+                      }}
+                    >
+                      <input
+                        name="title"
+                        required
+                        autoFocus
+                        aria-label="Task title"
+                        placeholder="Task title"
+                      />
+                      <button>Add</button>
+                      <button type="button" onClick={() => setAdding(null)}>
+                        Cancel
+                      </button>
+                    </form>
+                  )}
+                  {visible
+                    .filter((task) => task.column === column)
+                    .map((task) => (
+                      <article
+                        className="kanban-task"
+                        draggable
+                        key={task.id}
+                        onDragStart={(event) =>
+                          event.dataTransfer.setData("text/plain", task.id)
+                        }
+                      >
+                        <div className="kanban-title">
+                          <strong>{task.title}</strong>
+                          <span>
+                            <ClockIcon aria-hidden="true" />
+                            {task.days} Days
+                          </span>
+                        </div>
+                        <p>
+                          <Users />
+                          {task.team}
+                        </p>
+                        <footer>
+                          <span aria-label={task.attachments + " attachments"}>
+                            <Paperclip />
+                            {task.attachments}
+                          </span>
+                          <span aria-label={task.comments + " comments"}>
+                            <MessageCircle />
+                            {task.comments}
+                          </span>
+                          <details className="kanban-task-menu">
+                            <summary
+                              className="kanban-icon"
+                              aria-label={"Manage " + task.title}
+                            >
+                              <PlusIcon />
+                            </summary>
+                            <div>
+                              <label>
+                                Move to
+                                <Select
+                                  value={column}
+                                  onValueChange={(value) =>
+                                    updateTask(task.id, {
+                                      column: value as Column,
+                                    })
+                                  }
+                                  options={columns}
+                                />
+                              </label>
+                              {members.map((person, id) => (
+                                <label key={person.name}>
+                                  <input
+                                    type="checkbox"
+                                    checked={task.members.includes(id)}
+                                    onChange={(event) =>
+                                      updateTask(task.id, {
+                                        members: event.target.checked
+                                          ? [...task.members, id]
+                                          : task.members.filter(
+                                              (value) => value !== id,
+                                            ),
+                                      })
+                                    }
+                                  />
+                                  {person.name}
+                                </label>
+                              ))}
+                            </div>
+                          </details>
+                          <div className="kanban-members">
+                            {task.members.map((id) => (
+                              <Portrait id={id} key={id} />
+                            ))}
+                          </div>
+                        </footer>
+                      </article>
+                    ))}
+                </div>
               </section>
-            );
-          })}
+            ))}
+          </div>
+          {!filtered.length && <p role="status">No matching projects.</p>}
+          {pages > 1 && (
+            <nav className="kanban-pagination" aria-label="Board pages">
+              {Array.from({ length: pages }, (_, index) => (
+                <Link
+                  key={index}
+                  to={{ search: pageParams(index + 1).toString() }}
+                  aria-current={page === index + 1 ? "page" : undefined}
+                  aria-label={"Page " + (index + 1)}
+                />
+              ))}
+            </nav>
+          )}
         </div>
       </section>
     </div>

@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import CloudIcon from "../assets/cloud.svg?react";
+import CloudIcon from "../assets/upload.svg?react";
 import "./PageForm.css";
 
 export function Field({

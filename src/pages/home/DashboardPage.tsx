@@ -1,18 +1,18 @@
-import { ChevronRight } from "lucide-react";
 import { useRef } from "react";
-import ClickIcon from "../../assets/click.svg?react";
-import CrateIcon from "../../assets/crate.svg?react";
-import SaleIcon from "../../assets/sale.svg?react";
-import UserIcon from "../../assets/user.svg?react";
-import PageIcon from "../../assets/pages.svg?react";
-import { EChart } from "../../component/EChart";
+import ClickIcon from "@/assets/click.svg?react";
+import CrateIcon from "@/assets/crate.svg?react";
+import SaleIcon from "@/assets/sale.svg?react";
+import UserIcon from "@/assets/user.svg?react";
+import PageIcon from "@/assets/pages.svg?react";
+import RightIcon from "@/assets/right.svg?react";
+import { EChart } from "@/component/EChart";
 import {
   activeUsers,
   activitySparkline,
   impressions,
 
 } from "./dashboard.charts";
-import { salesByAge } from "../../mock-data/sales-by-age-chart";
+import { salesByAge } from "@/mock-data/sales-by-age-chart";
 import "./DashboardPage.css";
 
 const metrics = [
@@ -139,7 +139,7 @@ export function DashboardPage() {
                   <strong>Bento 3D Kit</strong>
                   <span>{kind}</span>
                 </span>
-                <ChevronRight className="dashboard-item-arrow" size={17} />
+                <RightIcon className="dashboard-item-arrow" width={17} height={17} aria-hidden="true" />
               </summary>
               <p>{description}</p>
             </details>

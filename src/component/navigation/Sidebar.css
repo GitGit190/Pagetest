@@ -17,6 +17,9 @@
 .sidebar-navigation {
   @apply flex flex-col gap-7;
 }
+.sidebar-navigation[data-compact="true"] {
+  @apply gap-2;
+}
 .sidebar-group-title {
   @apply relative flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-text-primary;
 }
@@ -100,7 +103,7 @@
   .dashboard-layout-shell[data-commerce] .sidebar-brand {
     @apply mt-[50px] mb-[52px] -translate-x-1;
   }
-  .dashboard-layout-shell[data-commerce] .sidebar-navigation {
+  .dashboard-layout-shell[data-commerce] .sidebar-navigation:not([data-compact="true"]) {
     @apply gap-[30px];
   }
   .dashboard-layout-shell[data-commerce] .sidebar-profile {
@@ -140,6 +143,9 @@
   }
   .sidebar-mobile-toggle[aria-expanded="true"] + .sidebar-navigation {
     @apply flex;
+  }
+  .sidebar-navigation[data-compact="true"] {
+    @apply gap-1;
   }
   .sidebar-children,
   .sidebar-sub-links {

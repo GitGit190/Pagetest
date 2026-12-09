@@ -1,29 +1,68 @@
 @reference "../../../index.css";
 
 .wizard-shell {
-  @apply centered-form;
+  @apply centered-form mt-[50px] gap-[50px];
 }
-
-.wizard-choice {
-  @apply flex items-center gap-2 rounded-card border border-divider p-3;
+.wizard-shell .step-indicator {
+  @apply mx-auto flex w-full max-w-[705px] flex-nowrap items-center justify-between gap-[clamp(4px,2vw,30px)];
 }
-
+.wizard-shell .step-indicator li {
+  @apply gap-[clamp(4px,1vw,15px)];
+}
+.wizard-shell .step-indicator li:not(:last-child) {
+  @apply grow;
+}
+.wizard-shell .step-indicator li:not(:last-child)::after {
+  @apply ml-1 h-px flex-1 bg-divider content-[''];
+}
 .wizard-card {
-  @apply content-start;
+  @apply grid gap-[30px] p-5 shadow-sm sm:p-[30px];
 }
-
-@media (min-width: 1440px) {
-  .wizard-card {
-    @apply overflow-y-auto;
-  }
-
-  .wizard-card[data-step="about"] {
-    @apply max-h-[640px];
-  }
-  .wizard-card[data-step="account"] {
-    @apply max-h-[645px];
-  }
-  .wizard-card[data-step="address"] {
-    @apply max-h-[405px];
-  }
+.wizard-card header {
+  @apply mx-auto grid max-w-[440px] gap-3 text-center;
+}
+.wizard-card header h2 {
+  @apply text-section-title font-medium;
+}
+.wizard-card header p {
+  @apply leading-tight;
+}
+.wizard-card .page-fields {
+  @apply gap-[30px];
+}
+.wizard-card .page-button {
+  @apply h-8 w-[100px] py-0 font-normal;
+}
+.wizard-photo {
+  @apply mb-5 flex items-center gap-[30px];
+}
+.wizard-photo label {
+  @apply relative block shrink-0 cursor-pointer rounded-full focus-within:outline-2 focus-within:outline-brand;
+}
+.wizard-photo img {
+  @apply size-20 rounded-full object-cover;
+}
+.wizard-photo label span {
+  @apply absolute -right-1 bottom-1 grid size-6 place-items-center rounded-full bg-brand text-white;
+}
+.wizard-photo strong {
+  @apply text-large font-medium;
+}
+.wizard-photo p {
+  @apply mt-1 text-text-muted;
+}
+.wizard-choices {
+  @apply mx-auto grid min-w-0 max-w-full grid-cols-[repeat(3,auto)] gap-[clamp(8px,2vw,30px)];
+}
+.wizard-choice {
+  @apply grid min-w-0 cursor-pointer gap-4 rounded-card border border-divider p-[clamp(8px,1.4vw,20px)] text-[clamp(16px,2vw,28px)] font-bold shadow-sm;
+}
+.wizard-choice span {
+  @apply grid size-[30px] place-items-center rounded-lg bg-brand-soft text-brand;
+}
+.wizard-choice:has(:checked) {
+  @apply border-brand;
+}
+.wizard-choice:has(:focus-visible) {
+  @apply outline-2 outline-brand;
 }

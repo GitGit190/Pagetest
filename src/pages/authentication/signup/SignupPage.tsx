@@ -1,6 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
-import { AuthForm } from "../../../component/AuthForm";
-import { AuthLayout } from "../../../layout/AuthLayout";
+import { AuthForm } from "@/component/AuthForm";
+import { AuthLayout } from "@/layout/AuthLayout";
 
 export default function SignupPage() {
   const { variant } = useParams();

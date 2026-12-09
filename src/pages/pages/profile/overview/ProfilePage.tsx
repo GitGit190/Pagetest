@@ -1,19 +1,19 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import HelpIcon from "../../../../assets/help.svg?react";
-import SettingIcon from "../../../../assets/setting.svg?react";
-import UserIcon from "../../../../assets/user.svg?react";
-import { Avatar } from "../../../../component/Avatar";
-import { useUser } from "../../../../context/UserContext";
-import { EChart, type ChartOptions } from "../../../../component/EChart";
-import { PageChart } from "../../../../component/PageChart";
+import HelpIcon from "@/assets/help.svg?react";
+import SettingIcon from "@/assets/setting.svg?react";
+import UserIcon from "@/assets/user.svg?react";
+import { Avatar } from "@/component/Avatar";
+import { useUser } from "@/context/UserContext";
+import { EChart, type ChartOptions } from "@/component/EChart";
+import { PageChart } from "@/component/PageChart";
 import {
   chartLight,
   chartPurple,
   genderChartWithMarker,
   seriesChart,
-} from "../../../../mock-data/page-charts";
+} from "@/mock-data/page-charts";
 import "./ProfilePage.css";
 
 const dates = ["25.02", "26.02", "27.02", "28.02", "29.02"];

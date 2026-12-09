@@ -1,8 +1,8 @@
-import { ChevronDown } from "lucide-react";
+import { Select } from "@/component/Select";
 import { useState } from "react";
-import MailIcon from "../../../../assets/mail.svg?react";
-import PlusIcon from "../../../../assets/plus.svg?react";
-import { Avatar } from "../../../../component/Avatar";
+import MailIcon from "@/assets/mail.svg?react";
+import PlusIcon from "@/assets/plus.svg?react";
+import { Avatar } from "@/component/Avatar";
 import "./TeamPage.css";
 
 const roles = ["Read-only", "Editor", "Admin"];
@@ -98,21 +98,18 @@ export default function TeamPage() {
                     />
                   </label>
                   <div className="team-invite-role">
-                    <span aria-hidden="true">{role}</span>
-                    <ChevronDown size={16} aria-hidden="true" />
-                    <select
+                    <Select
                       name={"role-" + index}
                       aria-label={"Invite role " + (index + 1)}
                       value={role}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setInviteRoles((current) => ({ ...current, [index]: value }));
+                      onValueChange={(value) => {
+                        setInviteRoles((current) => ({
+                          ...current,
+                          [index]: value,
+                        }));
                       }}
-                    >
-                      {roles.map((option) => (
-                        <option key={option}>{option}</option>
-                      ))}
-                    </select>
+                      options={roles}
+                    />
                   </div>
                 </div>
               );

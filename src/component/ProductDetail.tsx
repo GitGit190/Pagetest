@@ -1,14 +1,16 @@
-import { useEffect, useId, useRef } from "react";
-import { money } from "../mock-data/commerce";
+import { useEffect, useId, useRef, type ReactNode } from "react";
+import { formatProductPrice } from "../mock-data/commerce";
 import type { Product } from "../type/product";
 import "./ProductDetail.css";
 
 export function ProductDetail({
   product,
   onClose,
+  children,
 }: {
   product: Product;
   onClose: () => void;
+  children?: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -47,7 +49,7 @@ export function ProductDetail({
             <dl className="product-detail-fields">
               <div>
                 <dt>Price</dt>
-                <dd>{money.format(product.price)}</dd>
+                <dd>{formatProductPrice(product)}</dd>
               </div>
               <div>
                 <dt>Category</dt>
@@ -80,6 +82,7 @@ export function ProductDetail({
             </dl>
           </div>
         </div>
+        {children && <footer className="page-actions">{children}</footer>}
       </section>
     </dialog>
   );
