@@ -21,7 +21,7 @@ const copy = {
   },
   login: {
     title: "Login",
-    description: "Enter your email to open the local demo.",
+    description: "Enter your email and password to open the local demo.",
     action: "Sign in",
     success: "Signed in to the demo.",
   },
@@ -125,34 +125,41 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
         )}
       </div>
 
-      {signup && (
+      {(signup || login) && (
         <div className="auth-field">
-          <label className="sr-only" htmlFor="auth-password">
+          <label
+            className={signup ? "sr-only" : undefined}
+            htmlFor="auth-password"
+          >
             Password
           </label>
-          <div className="auth-password">
+          <div className={signup ? "auth-password" : undefined}>
             <input
               id="auth-password"
-              autoComplete="new-password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
+              autoComplete={login ? "current-password" : "new-password"}
+              type={signup && showPassword ? "text" : "password"}
+              placeholder={login ? "••••••••••••" : "Password"}
               aria-invalid={Boolean(errors.password)}
               aria-describedby={
                 errors.password ? "auth-password-error" : undefined
               }
               {...register("password", {
                 required: "Enter your password.",
-                minLength: { value: 8, message: "Use at least 8 characters." },
+                minLength: signup
+                  ? { value: 8, message: "Use at least 8 characters." }
+                  : undefined,
               })}
             />
-            <button
-              type="button"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-controls="auth-password"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
-            </button>
+            {signup && (
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-controls="auth-password"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+              </button>
+            )}
           </div>
           {errors.password && (
             <small id="auth-password-error">{errors.password.message}</small>
