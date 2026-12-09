@@ -54,6 +54,9 @@
   button:enabled {
     @apply cursor-pointer;
   }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    @apply opacity-0;
+  }
   h1 {
     @apply text-display font-bold;
   }
