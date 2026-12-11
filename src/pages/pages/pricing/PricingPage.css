@@ -36,7 +36,7 @@
   @apply mt-px grid size-4 shrink-0 place-items-center rounded-[2px] border border-[#26c9ee];
 }
 .pricing-feature-icon[data-included="true"] {
-  @apply bg-[#26c9ee] text-white;
+  @apply bg-[#26c9ee] text-text-on-tint;
 }
 .pricing-plan li > span:last-child {
   @apply pt-0.5;

@@ -61,11 +61,17 @@
 .sidebar-sub-links {
   @apply flex flex-col gap-2.5 pl-3 pt-2.5;
 }
+.sidebar-account {
+  @apply grid min-w-0 gap-2;
+}
+.sidebar-account > .appearance-controls {
+  @apply justify-between;
+}
 .sidebar-profile {
-  @apply mt-auto flex min-w-0 items-center gap-2 rounded-lg bg-brand p-2 text-white relative;
+  @apply relative flex min-w-0 items-center gap-2 rounded-lg bg-brand-solid p-2 text-text-on-solid;
 }
 .sidebar-sign-out {
-  @apply shrink-0 rounded p-1 hover:bg-white/15 focus-visible:outline-2;
+  @apply shrink-0 rounded p-1 hover:bg-text-on-solid/15 focus-visible:outline-2;
 }
 .sidebar-mobile-sign-out {
   @apply hidden;
@@ -74,7 +80,7 @@
   @apply flex min-w-0 grow flex-col whitespace-nowrap text-small;
 }
 .sidebar-profile-text span {
-  @apply truncate text-micro text-brand-soft;
+  @apply truncate text-micro text-text-on-solid-muted;
 }
 .sidebar-profile-text strong {
   @apply truncate;
@@ -97,6 +103,12 @@
   .sidebar {
     @apply sticky top-0 h-dvh self-start overflow-y-auto;
   }
+  .sidebar-navigation {
+    @apply flex-1;
+  }
+  .sidebar-account {
+    @apply mt-auto;
+  }
   .dashboard-layout-shell[data-commerce] .sidebar {
     @apply pr-3;
   }
@@ -106,8 +118,11 @@
   .dashboard-layout-shell[data-commerce] .sidebar-navigation:not([data-compact="true"]) {
     @apply gap-[30px];
   }
+  .dashboard-layout-shell[data-commerce] .sidebar-account {
+    @apply mr-2;
+  }
   .dashboard-layout-shell[data-commerce] .sidebar-profile {
-    @apply mr-2 min-h-[55px];
+    @apply min-h-[55px];
   }
 }
 

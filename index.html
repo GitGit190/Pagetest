@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/logo.svg" />
     <title>Dashboard</title>
+    <script>
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      let theme = systemTheme.matches ? "dark" : "light";
+      try {
+        const saved = localStorage.getItem("week3.theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch {
+        // Browser storage can be disabled.
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
   </head>
   <body>
     <div id="root"></div>

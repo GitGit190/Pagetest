@@ -68,7 +68,7 @@ function Timeline({ theme }: { theme: "light" | "dark" }) {
     timeZone: "UTC",
   });
   return (
-    <section className="page-panel timeline-card" data-theme={theme}>
+    <section className="page-panel timeline-card" data-variant={theme}>
       <h3>{t("timelineWithDottedLine")}</h3>
       <ol>
         {events.map(({ title, time, tags, icon, tone }) => (

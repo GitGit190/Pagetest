@@ -42,7 +42,7 @@
   @apply mt-1 flex -space-x-1.5;
 }
 .all-projects-avatars span {
-  @apply size-[20px] border border-white text-micro;
+  @apply size-[20px] border border-surface-default text-micro;
 }
 .all-projects-project dl {
   @apply flex justify-between gap-3 border-t border-divider pt-3;

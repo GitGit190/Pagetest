@@ -20,7 +20,7 @@
   @apply flex items-center;
 }
 .kanban-portrait {
-  @apply block size-6 shrink-0 rounded-full border border-white object-cover;
+  @apply block size-6 shrink-0 rounded-full border border-surface-default object-cover;
 }
 .kanban-team .kanban-portrait {
   @apply size-9;
@@ -87,7 +87,7 @@
 }
 .kanban-menu > button,
 .kanban-task-menu > div {
-  @apply absolute right-0 top-full z-10 grid w-max gap-2 rounded-card border border-divider bg-white p-3 shadow-md;
+  @apply absolute right-0 top-full z-10 grid w-max gap-2 rounded-card border border-divider bg-surface-default p-3 shadow-md;
 }
 .kanban-task-menu label {
   @apply flex items-center gap-2 text-small;
@@ -105,7 +105,7 @@
   @apply w-full rounded border border-divider p-2;
 }
 .kanban-task {
-  @apply grid min-w-0 gap-3 rounded-card border border-divider bg-white p-[clamp(10px,1vw,16px)] shadow-sm;
+  @apply grid min-w-0 gap-3 rounded-card border border-divider bg-surface-default p-[clamp(10px,1vw,16px)] shadow-sm;
 }
 .kanban-title {
   @apply flex items-start justify-between gap-2;

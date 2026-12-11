@@ -6,9 +6,9 @@
   @apply min-w-0 p-5 shadow-sm sm:p-[30px] xl:min-h-[1074px];
   --event-background: var(--color-surface-default);
 }
-.timeline-card[data-theme="dark"] {
-  @apply border-text-primary bg-text-primary text-white;
-  --event-background: var(--color-text-primary);
+.timeline-card[data-variant="dark"] {
+  @apply border-surface-contrast bg-surface-contrast text-text-on-solid;
+  --event-background: var(--color-surface-contrast);
 }
 .timeline-card h2 {
   @apply text-card-title leading-tight font-bold;
@@ -19,16 +19,30 @@
 
 .timeline-card li {
   @apply relative grid min-h-[144px] grid-cols-[20px_minmax(0,1fr)] items-start gap-[19px] pb-5;
-  --event-color: var(--color-brand);
+  --event-color: var(--color-brand-solid);
+  --tag-ink: var(--color-text-on-solid);
 }
 .timeline-card li::before {
-  @apply absolute top-6 bottom-2 left-[9px] w-px bg-[#d8d7da] content-[''];
+  @apply absolute top-6 bottom-2 left-[9px] w-px bg-divider-strong content-[''];
 }
-.timeline-card li[data-tone="cyan"] { --event-color: #26c9ee; }
-.timeline-card li[data-tone="blue"] { --event-color: #503de1; }
-.timeline-card li[data-tone="lilac"] { --event-color: var(--color-brand-soft); }
-.timeline-card li[data-tone="red"] { --event-color: #fa2929; }
-.timeline-card li[data-tone="soft"] { --event-color: #ab77ff; }
+.timeline-card li[data-tone="cyan"] {
+  --event-color: #26c9ee;
+  --tag-ink: var(--color-text-on-tint);
+}
+.timeline-card li[data-tone="blue"] {
+  --event-color: #503de1;
+}
+.timeline-card li[data-tone="lilac"] {
+  --event-color: var(--color-brand-light);
+  --tag-ink: var(--color-text-on-tint);
+}
+.timeline-card li[data-tone="red"] {
+  --event-color: #fa2929;
+}
+.timeline-card li[data-tone="soft"] {
+  --event-color: #ab77ff;
+  --tag-ink: var(--color-text-on-tint);
+}
 .timeline-icon {
   @apply relative grid size-5 place-items-center;
   color: var(--event-color);
@@ -47,7 +61,7 @@
   @apply mt-[11px] max-w-[300px] text-small leading-[15px] text-text-muted;
 }
 
-.timeline-title{
+.timeline-title {
   @apply text-large;
 }
 
@@ -55,6 +69,7 @@
   @apply mt-2.5 flex flex-wrap gap-2.5;
 }
 .timeline-tags span {
-  @apply flex justify-center items-center w-[60px] h-[20px] rounded-sm px-1 text-small leading-none text-white;
+  @apply flex justify-center items-center w-[60px] h-[20px] rounded-sm px-1 text-small leading-none;
+  color: var(--tag-ink);
   background: var(--event-color);
 }

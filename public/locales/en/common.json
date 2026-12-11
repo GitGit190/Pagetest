@@ -65,7 +65,10 @@
   "selectAnOption": "Select an option",
   "signIn": "Sign in",
   "signOut": "Sign out",
+  "confirmSignOut": "Are you sure you want to sign out?",
+  "cancel": "Cancel",
   "uploadFormats": "SVG, PNG, JPG or GIF",
   "uploadPrompt": "Click to upload or drag and drop",
-  "validation.invalid": "Enter a valid value."
+  "validation.invalid": "Enter a valid value.",
+  "theme.darkMode": "Dark mode"
 }

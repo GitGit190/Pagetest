@@ -5,13 +5,13 @@
 }
 
 .auth-form header h1 {
-  @apply leading-[1.2] text-[#090909];
+  @apply leading-[1.2] text-text-primary;
 }
 
 .auth-form header p,
 .auth-footer,
 .auth-terms {
-  @apply text-[#6d6874];
+  @apply text-text-muted;
 }
 
 .auth-form header p {
@@ -40,7 +40,7 @@
 }
 
 .auth-form input:not([type="checkbox"]) {
-  @apply border-[#d8d7dc] bg-[#f2f3f8];
+  @apply border-divider-strong bg-surface-input;
 }
 
 .auth-form input:not([type="checkbox"]):focus {
@@ -48,11 +48,11 @@
 }
 
 .auth-form input[aria-invalid="true"]:not([type="checkbox"]) {
-  @apply border-[#b42318];
+  @apply border-danger;
 }
 
 .auth-field small {
-  @apply text-[#b42318];
+  @apply text-danger;
 }
 
 .auth-password {
@@ -64,7 +64,7 @@
 }
 
 .auth-password button {
-  @apply absolute inset-y-0 right-0 left-auto grid w-11 place-items-center rounded-lg text-[#6d6874];
+  @apply absolute inset-y-0 right-0 left-auto grid w-11 place-items-center rounded-lg text-text-muted;
 }
 
 .auth-forgot {
@@ -85,15 +85,15 @@
 }
 
 .auth-form .auth-submit {
-  @apply rounded-lg bg-[#6935c5] text-[16px] font-normal;
+  @apply rounded-lg bg-brand-solid text-[16px] font-normal;
 }
 
 .auth-social {
-  @apply rounded-[999px] border border-[#d8d7dc] text-[13px];
+  @apply rounded-[999px] border border-divider-strong text-[13px];
 }
 
 .auth-social:hover {
-  @apply bg-[#f2f3f8];
+  @apply bg-surface-input;
 }
 
 .auth-social svg,
@@ -102,7 +102,7 @@
 }
 
 .auth-facebook {
-  @apply rounded-[50%] bg-[#1877f2] text-center text-white [font:bold_16px/20px_Arial,sans-serif];
+  @apply rounded-[50%] bg-[#1877f2] text-center text-text-on-solid [font:bold_16px/20px_Arial,sans-serif];
 }
 
 .auth-footer {

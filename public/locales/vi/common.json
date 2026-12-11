@@ -65,7 +65,10 @@
   "selectAnOption": "Chọn một mục",
   "signIn": "Đăng nhập",
   "signOut": "Đăng xuất",
+  "confirmSignOut": "Bạn có chắc muốn đăng xuất không?",
+  "cancel": "Hủy",
   "uploadFormats": "SVG, PNG, JPG hoặc GIF",
   "uploadPrompt": "Nhấp để tải lên hoặc kéo và thả",
-  "validation.invalid": "Nhập giá trị hợp lệ."
+  "validation.invalid": "Nhập giá trị hợp lệ.",
+  "theme.darkMode": "Chế độ tối"
 }

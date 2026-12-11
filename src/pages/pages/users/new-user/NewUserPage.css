@@ -23,8 +23,11 @@
 .new-user-form {
   @apply gap-10 p-6 md:p-12 h-[591px];
 }
-.new-user-form .new-user-page-fields {
-  column-gap: clamp(24px, 9vw, 150px);
+.new-user-form .page-fields input {
+  max-width: 330px;
+}
+.new-user-form .page-fields {
+  @apply sm:grid-cols-[repeat(2,minmax(0,330px))] sm:justify-between;
 }
 
 /* Figma New users, nodes 207:1184 and 207:1199. */

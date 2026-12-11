@@ -43,7 +43,7 @@
   @apply size-20 rounded-full object-cover;
 }
 .wizard-photo label span {
-  @apply absolute -right-1 bottom-1 grid size-6 place-items-center rounded-full bg-brand text-white;
+  @apply absolute -right-1 bottom-1 grid size-6 place-items-center rounded-full bg-brand-solid text-text-on-solid;
 }
 .wizard-photo strong {
   @apply text-large font-medium;

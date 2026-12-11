@@ -10,6 +10,7 @@ import { store } from "./store";
 import { BrowserRouter } from "react-router-dom";
 import { UserProvider } from "./context/UserContext";
 import "./index.css";
+import "./theme/theme";
 import "./i18n";
 import App from "./App";
 

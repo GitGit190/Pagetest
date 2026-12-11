@@ -17,7 +17,7 @@
 }
 
 .step-indicator li[data-reached="true"] span {
-  @apply bg-brand text-white;
+  @apply bg-brand-solid text-text-on-solid;
 }
 
 .step-indicator[data-connected] {
@@ -27,13 +27,13 @@
   @apply gap-[15px];
 }
 .step-indicator[data-connected] li span {
-  @apply size-[30px] text-subtitle font-normal text-white;
+  @apply size-[30px] text-subtitle font-normal text-text-on-solid;
 }
 .step-indicator[data-connected] li[data-reached="false"] {
-  @apply text-[#cdb2ff];
+  @apply text-text-muted;
 }
 .step-indicator[data-connected] li[data-reached="false"] span {
-  @apply bg-[#cdb2ff];
+  @apply bg-brand-soft text-brand;
 }
 @media (min-width: 1150px) {
   .step-indicator[data-connected] li:not(:last-child) {

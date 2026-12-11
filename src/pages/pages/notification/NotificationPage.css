@@ -10,7 +10,8 @@
 }
 .notification-alert,
 .notification-toast {
-  @apply layout-row min-h-[45px] min-w-0 justify-between rounded-lg px-[15px] py-2 text-white;
+  @apply layout-row min-h-[45px] min-w-0 justify-between rounded-lg px-[15px] py-2;
+  color: var(--alert-ink, var(--color-text-on-solid));
   background: var(--alert-color);
 }
 .notification-alert p {
@@ -36,17 +37,39 @@
   @apply mt-7 grid grid-cols-2 gap-5 sm:grid-cols-4;
 }
 .notification-trigger {
-  @apply min-h-[89px] px-2 py-3 text-center text-large leading-tight text-white capitalize hover:brightness-95;
+  @apply min-h-[89px] px-2 py-3 text-center text-large leading-tight capitalize hover:brightness-95;
+  color: var(--alert-ink, var(--color-text-on-solid));
   background: var(--alert-color);
 }
-.notification-alert[data-tone="primary"] { --alert-color: var(--color-brand-soft); }
-.notification-alert[data-tone="info"] { --alert-color: #cdb2ff; }
-.notification-wrapper [data-tone="secondary"] { --alert-color: var(--color-brand); }
-.notification-wrapper [data-tone="success"] { --alert-color: #503de1; }
-.notification-wrapper [data-tone="danger"] { --alert-color: #fa2929; }
-.notification-wrapper [data-tone="warning"] { --alert-color: #26c9ee; }
-.notification-alert[data-tone="light"] { --alert-color: #afadb2; }
-.notification-alert[data-tone="dark"] { --alert-color: var(--color-text-primary); }
+.notification-alert[data-tone="primary"] {
+  --alert-color: var(--color-brand-soft);
+  --alert-ink: var(--color-text-primary);
+}
+.notification-alert[data-tone="info"] {
+  --alert-color: #cdb2ff;
+  --alert-ink: var(--color-text-on-tint);
+}
+.notification-wrapper [data-tone="secondary"] {
+  --alert-color: var(--color-brand-solid);
+}
+.notification-wrapper [data-tone="success"] {
+  --alert-color: #503de1;
+}
+.notification-wrapper [data-tone="danger"] {
+  --alert-color: #fa2929;
+  --alert-ink: var(--color-text-on-tint);
+}
+.notification-wrapper [data-tone="warning"] {
+  --alert-color: #26c9ee;
+  --alert-ink: var(--color-text-on-tint);
+}
+.notification-alert[data-tone="light"] {
+  --alert-color: #afadb2;
+  --alert-ink: var(--color-text-on-tint);
+}
+.notification-alert[data-tone="dark"] {
+  --alert-color: var(--color-surface-contrast);
+}
 .notification-toast {
   @apply fixed right-5 bottom-5 z-20 shadow-lg capitalize;
 }

@@ -9,7 +9,7 @@
   @apply centered-form grid gap-7;
 }
 .invoice-panel {
-  @apply min-w-0 rounded-card border border-divider bg-white shadow-sm;
+  @apply min-w-0 rounded-card border border-divider bg-surface-default shadow-sm;
 }
 .invoice-panel summary {
   @apply layout-row min-h-[69px] cursor-pointer list-none justify-between px-5 text-card-title leading-tight font-bold sm:px-[30px];
@@ -51,7 +51,7 @@
   @apply grid size-[26px] shrink-0 place-items-center rounded-sm border-[3px] border-divider text-transparent;
 }
 .invoice-method:has(input:checked) .invoice-method-check {
-  @apply border-brand bg-brand text-white;
+  @apply border-brand bg-brand-solid text-text-on-solid;
 }
 .invoice-method-text {
   @apply grow text-large leading-tight;

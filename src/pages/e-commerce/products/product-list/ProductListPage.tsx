@@ -1,11 +1,12 @@
 import { useLocale } from "@/i18n/useLocale";
+import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SearchIcon from "@/assets/search.svg?react";
 import { Avatar } from "@/component/Avatar";
 import { CommerceTable } from "@/component/CommerceTable";
-import { DeleteAlertCard } from "@/component/DeleteAlertCard";
+import { ConfirmAlertCard } from "@/component/ConfirmAlertCard";
 import { ProductDetail } from "@/component/ProductDetail";
 import { formatProductPrice, initialProducts } from "@/mock-data/commerce";
 import { removeProduct, useAppSelector } from "@/store";
@@ -181,8 +182,12 @@ export default function ProductListPage() {
         </ProductDetail>
       )}
       {deleteCandidate && (
-        <DeleteAlertCard
+        <ConfirmAlertCard
+          title={t("deleteProduct")}
           message={t("confirmDelete", { name: deleteCandidate.title })}
+          icon={<Trash2 size={20} />}
+          confirmLabel={t("delete")}
+          cancelLabel={t("cancel")}
           onCancel={() => setDeleteCandidate(null)}
           onConfirm={() => {
             setDeleteError("");

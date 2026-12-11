@@ -46,7 +46,7 @@ export function DashboardPage() {
   const { t } = useTranslation("dashboard");
   const locale = useLocale();
   const compact = new Intl.NumberFormat(locale, { notation: "compact" });
-  const earningsAmount = formatMoney(735.2, locale);
+  const earningsAmount = "735.2$";
   const payoutDialog = useRef<HTMLDialogElement>(null);
 
   return (

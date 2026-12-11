@@ -39,7 +39,7 @@ export default function AllProjectsPage() {
             </Link>
           </nav>
         </div>
-        <h2 className="rounded-sm bg-[#e9e4f3] px-5 py-6 font-bold text-large">
+        <h2 className="rounded-sm bg-brand-soft px-5 py-6 font-bold text-large">
           {t("someOfOurAwesomeProjects")}
         </h2>
         <div className="all-projects-projects">

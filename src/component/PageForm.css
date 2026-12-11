@@ -3,7 +3,7 @@
   @apply grid min-w-0 content-start gap-2;
 }
 .page-form-field small {
-  @apply text-small text-red-700;
+  @apply text-small text-danger;
 }
 .page-form-upload-container {
   @apply grid gap-3;

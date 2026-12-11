@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/component/LanguageSwitcher";
+import { ThemeSwitcher } from "@/component/ThemeSwitcher";
 import type { ReactNode } from "react";
 import portrait from "../assets/woman 1.png";
 import "./AuthLayout.css";
@@ -22,7 +23,10 @@ export function AuthLayout({
     <main className="auth-layout">
       <div className="auth-card" data-reset={reset}>
         <div className="auth-content">
-          <LanguageSwitcher />
+          <div className="appearance-controls">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </div>
           {children}
         </div>
         {!reset && (

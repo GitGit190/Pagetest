@@ -31,7 +31,7 @@
   @apply flex -space-x-1.5;
 }
 .billing-avatars .avatar {
-  @apply size-[30px] border border-white text-micro;
+  @apply size-[30px] border border-surface-default text-micro;
 }
 .billing-plan .page-actions {
   @apply self-end;
@@ -133,5 +133,5 @@
   display: none;
 }
 .billing-row-menu a {
-  @apply absolute right-0 bottom-full z-10 rounded-sm border border-divider bg-white px-3 py-2 shadow-sm hover:text-brand;
+  @apply absolute right-0 bottom-full z-10 rounded-sm border border-divider bg-surface-default px-3 py-2 shadow-sm hover:text-brand;
 }

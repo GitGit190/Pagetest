@@ -24,7 +24,7 @@
   scrollbar-width: thin;
 }
 .calendar-event {
-  @apply grid gap-2 rounded-card border border-divider bg-white p-[clamp(10px,1vw,15px)] shadow-sm;
+  @apply grid gap-2 rounded-card border border-divider bg-surface-default p-[clamp(10px,1vw,15px)] shadow-sm;
 }
 .calendar-event header,
 .calendar-event footer,
@@ -63,7 +63,7 @@
   @apply size-5;
 }
 .calendar-today {
-  @apply rounded-lg bg-[#eee5ff] px-3 py-1 text-small text-brand;
+  @apply rounded-lg bg-brand-soft px-3 py-1 text-small text-brand;
 }
 .calendar-toolbar label {
   @apply whitespace-nowrap text-small;
@@ -78,7 +78,7 @@
   @apply flex cursor-pointer list-none;
 }
 .calendar-options button {
-  @apply absolute right-0 z-10 w-max rounded-card border border-divider bg-white px-3 py-2 shadow-sm;
+  @apply absolute right-0 z-10 w-max rounded-card border border-divider bg-surface-default px-3 py-2 shadow-sm;
 }
 .calendar-grid {
   @apply overflow-hidden rounded-card border border-divider;
@@ -103,10 +103,10 @@
   @apply flex items-start justify-start p-[clamp(6px,1vw,15px)] text-large hover:bg-surface-page focus-visible:outline-offset-[-2px];
 }
 .calendar-date:disabled {
-  @apply bg-[#fafbfe] text-text-muted;
+  @apply bg-surface-page text-text-muted;
 }
 .calendar-date[aria-pressed="true"] {
-  @apply bg-[#f3ecff] text-brand;
+  @apply bg-brand-soft text-brand;
 }
 .calendar-bars {
   @apply pointer-events-none absolute inset-x-0 bottom-0 grid-flow-row-dense;

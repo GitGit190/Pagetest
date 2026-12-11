@@ -91,14 +91,14 @@
 .dashboard-payout strong {
   @apply text-dashboard-active-users leading-tight text-brand;
 }
-.dashboard-payout p {
-  @apply max-w-[175px] text-subtitle text-text-muted;
+.dashboard-payout > p {
+  @apply line-clamp-2 w-full text-subtitle text-text-muted;
 }
 .dashboard-payout button {
   @apply rounded-card border border-divider px-4 py-3 text-brand hover:bg-brand-soft text-large;
 }
 .dashboard-dialog {
-  @apply m-auto w-[calc(100%-32px)] max-w-[420px] space-y-4 rounded-card border border-divider bg-white p-6 text-left;
+  @apply m-auto w-[calc(100%-32px)] max-w-[420px] space-y-4 rounded-card border border-divider bg-surface-default p-6 text-left;
 }
 .dashboard-dialog::backdrop {
   background: rgb(30 20 45 / 35%);

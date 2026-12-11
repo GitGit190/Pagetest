@@ -34,10 +34,10 @@
   @apply grid min-w-0 gap-[9px];
 }
 .chat-contacts .page-input {
-  @apply h-[50px] border-transparent bg-white px-5 text-large;
+  @apply h-[50px] border-transparent bg-surface-default px-5 text-large;
 }
 .chat-contacts ul {
-  @apply max-h-[767px] overflow-y-auto rounded-card bg-white;
+  @apply max-h-[767px] overflow-y-auto rounded-card bg-surface-default;
 }
 .chat-contacts button {
   @apply grid min-h-20 w-full min-w-0 grid-cols-[30px_minmax(0,1fr)_auto] items-start gap-x-[10px] gap-y-1 px-[22px] py-[15px] text-left leading-tight text-text-muted hover:bg-surface-page;
@@ -96,10 +96,10 @@
 .chat-voice {
   @apply grid h-12 max-w-full min-w-0 grid-cols-[25px_minmax(0,1fr)] grid-rows-[1fr_auto] items-center gap-x-2.5 rounded-full border border-brand px-4 py-2 text-left text-brand;
   width: 233px;
-  background: linear-gradient(to right, var(--color-brand-soft) 65%, white 65%);
+  background: linear-gradient(to right, var(--color-brand-soft) 65%, var(--color-surface-default) 65%);
 }
 .chat-voice svg {
-  @apply row-span-2 size-[25px] rounded-full bg-brand p-1.5 text-white;
+  @apply row-span-2 size-[25px] rounded-full bg-brand-solid p-1.5 text-text-on-solid;
 }
 .chat-waveform {
   @apply flex items-end justify-between gap-px self-end;
@@ -117,7 +117,7 @@
   @apply relative min-w-0;
 }
 .chat-composer .page-input {
-  @apply h-9 min-h-9 bg-white pr-12 pl-6 text-micro shadow-sm;
+  @apply h-9 min-h-9 bg-surface-default pr-12 pl-6 text-micro shadow-sm;
 }
 .chat-composer .page-button {
   @apply absolute inset-y-0 right-1 my-auto size-7 min-h-0 p-0;

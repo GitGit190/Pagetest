@@ -8,13 +8,14 @@ import {
   type UseControllerProps,
 } from "react-hook-form";
 
-type Options = readonly (string | { value: string; label: string })[];
+type Options = readonly (string | { value: string; label: string; lang?: string })[];
 
 type SelectProps = {
   options: Options;
   value: string;
   onValueChange: (value: string) => void;
   name?: string;
+  disabled?: boolean;
   placeholder?: string;
   "aria-label"?: string;
   "aria-invalid"?: boolean;
@@ -26,13 +27,19 @@ export function Select({
   options,
   value,
   name,
+  disabled,
   placeholder,
   onValueChange,
   ...trigger
 }: SelectProps) {
   const { t } = useTranslation();
   return (
-    <Radix.Root name={name} value={value} onValueChange={onValueChange}>
+    <Radix.Root
+      name={name}
+      value={value}
+      disabled={disabled}
+      onValueChange={onValueChange}
+    >
       <Radix.Trigger className="select-trigger" {...trigger}>
         <Radix.Value
           placeholder={
@@ -54,13 +61,15 @@ export function Select({
         >
           <Radix.Viewport className="p-1">
             {options.map((option) => {
-              const { value, label } =
+              const { value, label, lang } =
                 typeof option === "string"
                   ? { value: option, label: option }
                   : option;
               return (
                 <Radix.Item key={value} value={value} className="select-item">
-                  <Radix.ItemText>{label}</Radix.ItemText>
+                  <Radix.ItemText>
+                    {lang ? <span lang={lang}>{label}</span> : label}
+                  </Radix.ItemText>
                   <Radix.ItemIndicator>
                     <Check size={15} aria-hidden="true" />
                   </Radix.ItemIndicator>

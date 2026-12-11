@@ -4,7 +4,7 @@
   @apply relative z-10 flex min-h-[46px] flex-wrap items-center gap-x-24 gap-y-3 font-ui text-body;
 }
 .top-bar-search {
-  @apply relative flex h-[46px] w-full max-w-[330px] items-center justify-between rounded-full border border-divider bg-white px-4 text-text-muted sm:w-[330px];
+  @apply relative flex h-[46px] w-full max-w-[330px] items-center justify-between rounded-full border border-divider bg-surface-default px-4 text-text-muted sm:w-[330px];
 }
 .top-bar-search input {
   @apply min-w-0 font-dm-sans font-bold text-text-primary outline-none placeholder:font-normal placeholder:text-text-muted;
@@ -13,7 +13,7 @@
   @apply border-brand-light;
 }
 .top-bar-results {
-  @apply absolute inset-x-0 top-full mt-1 grid gap-1 rounded-card border border-divider bg-white p-2 shadow-md;
+  @apply absolute inset-x-0 top-full mt-1 grid gap-1 rounded-card border border-divider bg-surface-default p-2 shadow-md;
 }
 .top-bar-results a,
 .top-bar-results span {

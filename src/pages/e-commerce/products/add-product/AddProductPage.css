@@ -25,7 +25,7 @@
   @apply sr-only;
 }
 .add-product-upload .page-form-upload {
-  @apply min-h-[200px] gap-2 bg-white text-large text-text-primary;
+  @apply min-h-[200px] gap-2 bg-surface-default text-large text-text-primary;
 }
 .add-product-upload .page-form-upload-icon {
   @apply mb-2 size-16 text-brand;

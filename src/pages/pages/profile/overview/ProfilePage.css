@@ -19,7 +19,7 @@
   @apply whitespace-nowrap text-body text-brand;
 }
 .profile-metric small[data-decrease="true"] {
-  @apply text-red-600;
+  @apply text-danger;
 }
 .profile-metric p {
   @apply text-body text-text-muted;
@@ -67,7 +67,7 @@
   @apply grid size-5 place-items-center text-brand;
 }
 .profile-filters button {
-  @apply muted-caption text-body text-brand-soft;
+  @apply muted-caption text-body text-text-muted;
 }
 .profile-filters button[aria-pressed="true"] {
   @apply font-bold text-brand;
@@ -89,7 +89,7 @@
 }
 .profile-progress progress {
   @apply h-4 min-w-0 flex-1 appearance-none overflow-hidden rounded-full border-0;
-  background-color: color-mix(in srgb, var(--color-brand) 8%, white);
+  background-color: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface-default));
 }
 .profile-progress progress::-webkit-progress-bar {
   background-color: transparent;

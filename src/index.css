@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./theme/colors.css";
+
+@custom-variant dark (&:where(:root[data-theme="dark"], :root[data-theme="dark"] *));
 
 @font-face {
   font-family: "Lato";
@@ -9,14 +12,6 @@
 }
 
 @theme {
-  --color-surface-default: #fff;
-  --color-surface-page: #f4f5f9;
-  --color-text-primary: #3a3541;
-  --color-text-muted: #89868d;
-  --color-brand: #6e39cb;
-  --color-brand-light: #b388fe;
-  --color-brand-soft: #deccfe;
-  --color-divider: #ebeaf0;
   --radius-card: 8px;
   --spacing-shell-gutter: 30px;
 }
@@ -114,7 +109,7 @@
     @apply mt-[30px] grid min-w-0 content-start gap-[24px];
   }
   .page-panel {
-    @apply min-w-0 rounded-card border border-divider bg-white p-6;
+    @apply min-w-0 rounded-card border border-divider bg-surface-default p-6;
   }
   .page-heading-row {
     @apply flex flex-wrap items-start justify-between gap-4;
@@ -123,16 +118,16 @@
     @apply mt-1 text-text-muted;
   }
   .page-button {
-    @apply inline-flex lg:min-w-[100px] lg:min-h-[32px] min-h-8 items-center justify-center gap-2 rounded-sm bg-brand px-4 py-2 text-center text-small font-bold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex lg:min-w-[100px] lg:min-h-[32px] min-h-8 items-center justify-center gap-2 rounded-sm bg-brand-solid px-4 py-2 text-center text-small font-bold text-text-on-solid hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .page-button[data-variant="outline"] {
-    @apply border border-brand bg-white text-brand;
+    @apply border border-brand bg-surface-default text-brand;
   }
   .page-button[data-variant="outline-dark"] {
-    @apply border border-divider bg-white text-text-primary;
+    @apply border border-divider bg-surface-default text-text-primary;
   }
   .page-button[data-variant="dark"] {
-    @apply bg-text-primary;
+    @apply bg-surface-contrast;
   }
   .page-fields {
     @apply grid gap-x-7 gap-y-6 sm:grid-cols-2;
@@ -185,7 +180,7 @@
     @apply inline-flex min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md text-left focus-visible:outline-2 focus-visible:outline-brand;
   }
   .select-content {
-    @apply z-50 overflow-hidden rounded-lg border border-divider bg-white text-sm text-text-primary shadow-lg;
+    @apply z-50 overflow-hidden rounded-lg border border-divider bg-surface-default text-sm text-text-primary shadow-lg;
     min-width: var(--radix-select-trigger-width);
     max-height: var(--radix-select-content-available-height);
   }
@@ -194,25 +189,24 @@
   }
 }
 
-.language-switcher select {
-  @apply max-w-full rounded-lg border border-divider bg-white px-2 py-1.5 text-small text-text-primary;
+.appearance-controls {
+  @apply flex min-w-0 flex-wrap items-center gap-2;
 }
-.language-switcher select:focus-visible {
+.language-switcher .select-trigger,
+.theme-switcher {
+  @apply min-h-8 max-w-full rounded-lg border border-divider bg-surface-default px-2 text-small text-text-primary;
+}
+.theme-switcher {
+  @apply inline-grid shrink-0 place-items-center hover:bg-surface-page;
+}
+.language-switcher .select-trigger:focus-visible,
+.theme-switcher:focus-visible {
   @apply outline-2 outline-brand;
 }
-.sidebar > .language-switcher {
-  margin-block: 1rem;
-}
-.sidebar > .language-switcher select {
-  width: 100%;
-}
-.auth-content > .language-switcher {
+.auth-content > .appearance-controls {
   justify-self: end;
 }
 @media (max-width: 900px) {
-  .sidebar > .language-switcher {
-    margin-block: 0;
-  }
   .sidebar {
     flex-wrap: wrap;
   }
