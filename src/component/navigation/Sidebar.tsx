@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ChevronDown, LogOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -9,15 +10,17 @@ import {
 } from "react-router-dom";
 import Logo from "@/assets/logo.svg?react";
 import { useUser } from "@/context/UserContext";
+import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Avatar } from "../Avatar";
 import { navigation, type NavigationNode } from "./navigation";
 import "./Sidebar.css";
 
 export function Sidebar() {
+  const { t } = useTranslation("common");
   const { pathname } = useLocation();
   const { user, signOut } = useUser();
   const navigate = useNavigate();
-  const name = user ? `${user.firstName} ${user.lastName}` : "Guest";
+  const name = user ? `${user.firstName} ${user.lastName}` : t("guest");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sidebar = useRef<HTMLElement>(null);
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
@@ -87,7 +90,7 @@ export function Sidebar() {
                 <Icon />
               </span>
             )}
-            {node.label}
+            {t(node.label)}
           </summary>
         </Link>
       );
@@ -107,7 +110,7 @@ export function Sidebar() {
               <Icon />
             </span>
           )}
-          {node.label}
+          {t(node.label)}
           <ChevronDown
             size={15}
             className={nested ? "sidebar-sub-chevron" : "sidebar-chevron"}
@@ -129,7 +132,7 @@ export function Sidebar() {
       <NavLink
         to="/dashboard"
         className="sidebar-brand"
-        aria-label="Home"
+        aria-label={t("home")}
         onClick={() => setMobileMenuOpen(false)}
       >
         <Logo aria-hidden="true" />
@@ -143,15 +146,17 @@ export function Sidebar() {
         aria-expanded={mobileMenuOpen}
         onClick={() => setMobileMenuOpen((open) => !open)}
       >
-        Menu
+        {t("menu")}
         <ChevronDown size={15} aria-hidden="true" />
       </button>
 
       <nav
         id="sidebar-navigation"
         className="sidebar-navigation"
-        data-compact={navigation.items.filter((node) => !node.hidden).length > 9}
-        aria-label="Main navigation"
+        data-compact={
+          navigation.items.filter((node) => !node.hidden).length > 9
+        }
+        aria-label={t("mainNavigation")}
       >
         {navigation.items.map((node) => renderNode(node))}
         {user && (
@@ -160,25 +165,26 @@ export function Sidebar() {
             type="button"
             onClick={logout}
           >
-            Sign out
+            {t("signOut")}
           </button>
         )}
       </nav>
 
+      <LanguageSwitcher />
       <div className="sidebar-profile">
         <Avatar name={name} image={user?.image} />
         <Link
           className="sidebar-profile-text"
           to={user ? "/profile" : "/auth/sign-in"}
         >
-          <strong>{user ? name : "Sign in"}</strong>
+          <strong>{user ? name : t("signIn")}</strong>
           {user && <span>{user.email}</span>}
         </Link>
         {user && (
           <button
             type="button"
             className="sidebar-sign-out"
-            aria-label="Sign out"
+            aria-label={t("signOut")}
             onClick={logout}
           >
             <LogOut size={16} aria-hidden="true" />

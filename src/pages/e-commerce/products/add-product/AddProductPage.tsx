@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, type FormEvent } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -19,6 +21,7 @@ const base = "/commerce/products/new/";
 const steps = ["info", "media", "social", "pricing"];
 
 export default function AddProductPage() {
+  const { t } = useTranslation("commerce");
   const { step = "info" } = useParams();
   const navigate = useNavigate();
   const [uploading, setUploading] = useState(false);
@@ -63,7 +66,7 @@ export default function AddProductPage() {
           navigate("/commerce/products");
         } catch {
           form.setError("root", {
-            message: "Could not save the product. Please try again.",
+            message: "validation.couldNotSaveTheProductPleaseTry",
           });
         }
       },
@@ -77,7 +80,12 @@ export default function AddProductPage() {
   return (
     <div className="page-stack add-product-shell">
       <StepIndicator
-        labels={["Product Info", "Media", "Social", "Pricing"]}
+        labels={[
+          t("copy.productInfo"),
+          t("copy.media"),
+          t("copy.social"),
+          t("copy.pricing"),
+        ]}
         active={index}
         connected
       />
@@ -92,14 +100,16 @@ export default function AddProductPage() {
           {step === "social" && <SocialStep />}
           {step === "pricing" && <PricingStep />}
           {form.formState.errors.root && (
-            <p role="alert">{form.formState.errors.root.message}</p>
+            <p role="alert">
+              {translateError(t, form.formState.errors.root.message)}
+            </p>
           )}
           <div className="page-actions">
             <button
               className="page-button"
               disabled={uploading || form.formState.isSubmitting}
             >
-              Next
+              {t("next")}
             </button>
           </div>
         </form>

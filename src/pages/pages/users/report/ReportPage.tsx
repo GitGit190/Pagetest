@@ -1,3 +1,6 @@
+import { formatMoney } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Select } from "@/component/Select";
 import { useSearchParams } from "react-router-dom";
 import { PageChart } from "@/component/PageChart";
@@ -9,31 +12,34 @@ import {
 } from "./report.charts";
 import "./ReportPage.css";
 
-const metrics = [
-  ["$8,098.32", "Payment"],
-  ["$901,256.01", "Loan income"],
-  ["$987,256.98", "Gross amount"],
-  ["$564,164.57", "Jobs create"],
+const metrics: [number, string][] = [
+  [8098.32, "copy.payment"],
+  [901256.01, "copy.loanIncome"],
+  [987256.98, "copy.grossAmount"],
+  [564164.57, "copy.jobsCreate"],
 ];
 const periods = [
-  ["Last month", "Month"],
-  ["Last quarter", "Quarter"],
+  ["Last month", "copy.month"],
+  ["Last quarter", "copy.quarter"],
 ] as const;
 type PeriodFilter = "period" | "paymentsPeriod";
 
 export default function ReportPage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
   const [params, setParams] = useSearchParams();
 
   const getPeriod = (filter: PeriodFilter) =>
     params.get(filter) === periods[1][0] ? periods[1][0] : periods[0][0];
   const factor = getPeriod("period") === periods[0][0] ? 1 : 1.4;
-  const paymentsFactor = getPeriod("paymentsPeriod") === periods[0][0] ? 1 : 1.4;
+  const paymentsFactor =
+    getPeriod("paymentsPeriod") === periods[0][0] ? 1 : 1.4;
 
   function renderPeriodSelect(filter: PeriodFilter, label: string) {
     return (
       <div className="report-period">
         <Select
-          aria-label={label}
+          aria-label={t(label)}
           value={getPeriod(filter)}
           onValueChange={(value) => {
             setParams((previous) => {
@@ -42,7 +48,10 @@ export default function ReportPage() {
               return next;
             });
           }}
-          options={periods.map(([value, label]) => ({ value, label }))}
+          options={periods.map(([value, label]) => ({
+            value,
+            label: t(label),
+          }))}
         />
       </div>
     );
@@ -51,27 +60,32 @@ export default function ReportPage() {
   return (
     <div className="page-stack">
       {/* Chỉ số thanh toán và thu nhập. */}
-      <section className="page-panel report-metrics" aria-label="Report totals">
+      <section
+        className="page-panel report-metrics"
+        aria-label={t("reportTotals")}
+      >
         {metrics.map(([amount, label]) => (
           <div key={label}>
-            <h1>{amount}</h1>
-            <p>{label}</p>
+            <h1>{formatMoney(amount, locale)}</h1>
+            <p>{t(label)}</p>
           </div>
         ))}
       </section>
 
       <PageChart
         title=""
-        chartLabel="Case closed"
+        chartLabel={t("caseClosed")}
         size="expanded"
-        options={salesClosedOptions(sales.map((value) => Math.round(value * factor)))}
+        options={salesClosedOptions(
+          sales.map((value) => Math.round(value * factor)),
+        )}
         controls={
           <div className="report-chart-heading">
             <div>
-              <p>Statistics</p>
-              <h3>Case closed</h3>
+              <p>{t("statistics")}</p>
+              <h3>{t("caseClosed")}</h3>
             </div>
-            {renderPeriodSelect("period", "Report period")}
+            {renderPeriodSelect("period", "reportPeriod")}
           </div>
         }
       />
@@ -79,27 +93,27 @@ export default function ReportPage() {
       <div className="report-breakdown">
         <PageChart
           title=""
-          chartLabel="Payments"
+          chartLabel={t("payments")}
           options={paymentsOptions(paymentsFactor)}
           controls={
             <div className="report-chart-heading">
               <div>
-                <p>Payments</p>
-                <h3>$7,124.80</h3>
+                <p>{t("payments")}</p>
+                <h3>{formatMoney(7124.8, locale)}</h3>
               </div>
-              {renderPeriodSelect("paymentsPeriod", "Payments period")}
+              {renderPeriodSelect("paymentsPeriod", "paymentsPeriod")}
             </div>
           }
         />
         <PageChart
           title=""
-          chartLabel="Loan income"
+          chartLabel={t("loanIncome")}
           options={loanIncomeOptions(factor)}
           controls={
             <div className="report-chart-heading">
               <div>
-                <p>Loan income</p>
-                <h3>$860,472.29</h3>
+                <p>{t("loanIncome")}</p>
+                <h3>{formatMoney(860472.29, locale)}</h3>
               </div>
             </div>
           }

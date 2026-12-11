@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -8,21 +10,21 @@ import "./SecurityPage.css";
 
 const passwordSchema = z
   .object({
-    current: z.string().min(1, "Enter your current password."),
+    current: z.string().min(1, "validation.enterYourCurrentPassword"),
     password: z
       .string()
-      .min(8, "Use at least eight characters.")
+      .min(8, "validation.useAtLeastEightCharacters")
       .regex(/\d/, "Include a number.")
       .regex(/[^a-zA-Z0-9\s]/, "Include a special character."),
     confirmation: z.string(),
   })
   .refine(({ password, current }) => password !== current, {
     path: ["password"],
-    message: "Choose a different password.",
+    message: "validation.chooseADifferentPassword",
   })
   .refine(({ password, confirmation }) => password === confirmation, {
     path: ["confirmation"],
-    message: "Passwords do not match.",
+    message: "validation.passwordsDoNotMatch",
   });
 
 const initialDevices = [
@@ -33,13 +35,14 @@ const initialDevices = [
   "Samsung",
 ];
 const requirements = [
-  "Minimum 8 characters",
-  "At least one special character",
-  "At least one number",
-  "Can’t be the same as a previous password",
+  "copy.minimum8Characters",
+  "copy.atLeastOneSpecialCharacter",
+  "copy.atLeastOneNumber",
+  "copy.cantBeTheSameAsAPrevious",
 ];
 
 export default function SecurityPage() {
+  const { t } = useTranslation("pages");
   const [devices, setDevices] = useState(initialDevices);
   const [saved, setSaved] = useState(false);
   const {
@@ -53,7 +56,7 @@ export default function SecurityPage() {
 
   return (
     <div className="page-stack">
-      <h2>Security Setting</h2>
+      <h2>{t("securitySetting")}</h2>
       <div className="security-columns">
         {/* Mật khẩu và quy tắc mật khẩu. */}
         <form
@@ -65,56 +68,61 @@ export default function SecurityPage() {
           noValidate
         >
           <header>
-            <h3>Password</h3>
+            <h3>{t("password")}</h3>
             <p className="page-caption max-w-[280px]">
-              The Last Pass password generator creates random
-passwords based on parameters set by you.
+              {t("theLastPassPasswordGeneratorCreatesRandom")}
             </p>
           </header>
-          <Field label="Current password" error={errors.current?.message}>
+          <Field
+            label={t("currentPassword")}
+            error={translateError(t, errors.current?.message)}
+          >
             <input
               type="password"
               autoComplete="current-password"
-              placeholder="Current password"
+              placeholder={t("currentPassword")}
               {...register("current")}
             />
           </Field>
-          <Field label="New password" error={errors.password?.message}>
+          <Field
+            label={t("newPassword")}
+            error={translateError(t, errors.password?.message)}
+          >
             <input
               type="password"
               autoComplete="new-password"
-              placeholder="New password"
+              placeholder={t("newPassword")}
               {...register("password")}
             />
           </Field>
-          <Field label="Confirm password" error={errors.confirmation?.message}>
+          <Field
+            label={t("confirmPassword")}
+            error={translateError(t, errors.confirmation?.message)}
+          >
             <input
               type="password"
               autoComplete="new-password"
-              placeholder="Confirm password"
+              placeholder={t("confirmPassword")}
               {...register("confirmation")}
             />
           </Field>
           <div className="security-rules">
-            <strong>Rules for password</strong>
-            <p className="page-caption">
-              To create a new password, you have to meet all of the following
-              requirements.
-            </p>
+            <strong>{t("rulesForPassword")}</strong>
+            <p className="page-caption">{t("toCreateANewPasswordYouHave")}</p>
             <ul>
               {requirements.map((rule) => (
-                <li key={rule}>{rule}</li>
+                <li key={t(rule)}>{t(rule)}</li>
               ))}
             </ul>
           </div>
           <div>
             <button type="submit" className="page-button">
-              Update password
+              {t("updatePassword")}
             </button>
           </div>
           {saved && (
             <p className="page-feedback" role="status">
-              Demo password updated.
+              {t("demoPasswordUpdated")}
             </p>
           )}
         </form>
@@ -122,9 +130,10 @@ passwords based on parameters set by you.
         {/* Danh sách thiết bị đang đăng nhập. */}
         <section className="page-panel security-devices">
           <header>
-            <h3>Devices</h3>
-            <p className="page-caption text-small">The Last Pass password generator creates random
-passwords based on parameters set by you.</p>
+            <h3>{t("devices")}</h3>
+            <p className="page-caption text-small">
+              {t("theLastPassPasswordGeneratorCreatesRandom")}
+            </p>
           </header>
           <button
             type="button"
@@ -132,18 +141,18 @@ passwords based on parameters set by you.</p>
             disabled={devices.length === 0}
             onClick={() => setDevices([])}
           >
-            Sign out from all devices
+            {t("signOutFromAllDevices")}
           </button>
           <ul>
             {devices.map((device) => (
               <li key={device}>
                 <span>
                   <p className="text-large">{device}</p>
-                  <small>Recent session</small>
+                  <small>{t("recentSession")}</small>
                 </span>
                 <button
                   type="button"
-                  aria-label={"Sign out " + device}
+                  aria-label={t("signOutOf", { name: device })}
                   onClick={() =>
                     setDevices(devices.filter((item) => item !== device))
                   }
@@ -155,12 +164,10 @@ passwords based on parameters set by you.</p>
           </ul>
           {devices.length === 0 && (
             <p role="status" className="page-caption">
-              No active demo devices.
+              {t("noActiveDemoDevices")}
             </p>
           )}
-          <button>
-            Need help?
-          </button>
+          <button>{t("needHelp")}</button>
         </section>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Trash2 } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import "./DeleteAlertCard.css";
@@ -11,6 +12,7 @@ export function DeleteAlertCard({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation("commerce");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const messageId = useId();
@@ -35,7 +37,7 @@ export function DeleteAlertCard({
         <Trash2 size={20} />
       </span>
       <h2 id={titleId} className="section-heading">
-        Delete product
+        {t("deleteProduct")}
       </h2>
       <p id={messageId}>{message}</p>
       <form method="dialog" className="page-actions">
@@ -46,14 +48,14 @@ export function DeleteAlertCard({
           value="cancel"
           autoFocus
         >
-          Cancel
+          {t("cancel")}
         </button>
         <button
           type="submit"
           className="page-button delete-alert-confirm"
           value="delete"
         >
-          Delete
+          {t("delete")}
         </button>
       </form>
     </dialog>

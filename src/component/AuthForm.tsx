@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "react-i18next";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -14,26 +15,27 @@ type Values = {
 
 const copy = {
   signup: {
-    title: "Sign up",
-    description: "Start your 30-day free trial.",
-    action: "Get started",
-    success: "Demo account created.",
+    title: "signup.title",
+    description: "signup.description",
+    action: "signup.action",
+    success: "signup.success",
   },
   login: {
-    title: "Login",
-    description: "Enter your email and password to open the local demo.",
-    action: "Sign in",
-    success: "Signed in to the demo.",
+    title: "login.title",
+    description: "login.description",
+    action: "login.action",
+    success: "login.success",
   },
   reset: {
-    title: "Forgot password?",
-    description: "No worries, we’ll send you reset instructions.",
-    action: "Reset Password",
-    success: "Password reset requested for this demo.",
+    title: "reset.title",
+    description: "reset.description",
+    action: "reset.action",
+    success: "reset.success",
   },
 };
 
 export function AuthForm({ mode }: { mode: keyof typeof copy }) {
+  const { t } = useTranslation("auth");
   const signup = mode === "signup";
   const login = mode === "login";
   const { title, description, action, success } = copy[mode];
@@ -56,7 +58,7 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
         signIn(values.email.trim());
         navigate("/dashboard", { replace: true });
       } catch {
-        setSignInError("Could not start the demo session. Please try again.");
+        setSignInError("validation.couldNotStartTheDemoSessionPlease");
       }
       return;
     }
@@ -76,52 +78,57 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
       noValidate
     >
       <header>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{t(title)}</h1>
+        <p>{t(description)}</p>
       </header>
 
       {signup && (
         <div className="auth-field">
           <label className="sr-only" htmlFor="auth-name">
-            Full Name
+            {t("fullName")}
           </label>
           <input
             id="auth-name"
             autoComplete="name"
-            placeholder="Full Name"
+            placeholder={t("fullName")}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "auth-name-error" : undefined}
             {...register("name", {
-              validate: (value) => Boolean(value.trim()) || "Enter your name.",
+              validate: (value) =>
+                Boolean(value.trim()) || "validation.enterYourName",
             })}
           />
           {errors.name && (
-            <small id="auth-name-error">{errors.name.message}</small>
+            <small id="auth-name-error">
+              {errors.name.message && t(errors.name.message)}
+            </small>
           )}
         </div>
       )}
 
       <div className="auth-field">
         <label className={signup ? "sr-only" : undefined} htmlFor="auth-email">
-          {signup ? "Email Address" : "Email"}
+          {signup ? t("emailAddress") : t("email")}
         </label>
         <input
           id="auth-email"
           type="email"
           autoComplete="email"
-          placeholder={signup ? "Email Address" : "Enter your email"}
+          placeholder={signup ? t("emailAddress") : t("enterYourEmail")}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "auth-email-error" : undefined}
           {...register("email", {
-            required: "Enter your email.",
+            required: "validation.enterYourEmail",
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter a valid email address.",
+              message: "validation.enterAValidEmailAddress",
             },
           })}
         />
         {errors.email && (
-          <small id="auth-email-error">{errors.email.message}</small>
+          <small id="auth-email-error">
+            {errors.email.message && t(errors.email.message)}
+          </small>
         )}
       </div>
 
@@ -131,29 +138,31 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
             className={signup ? "sr-only" : undefined}
             htmlFor="auth-password"
           >
-            Password
+            {t("password")}
           </label>
           <div className={signup ? "auth-password" : undefined}>
             <input
               id="auth-password"
               autoComplete={login ? "current-password" : "new-password"}
               type={signup && showPassword ? "text" : "password"}
-              placeholder={login ? "••••••••••••" : "Password"}
+              placeholder={login ? "••••••••••••" : t("password")}
               aria-invalid={Boolean(errors.password)}
               aria-describedby={
                 errors.password ? "auth-password-error" : undefined
               }
               {...register("password", {
-                required: "Enter your password.",
+                required: "validation.enterYourPassword",
                 minLength: signup
-                  ? { value: 8, message: "Use at least 8 characters." }
+                  ? { value: 8, message: "validation.useAtLeast8Characters" }
                   : undefined,
               })}
             />
             {signup && (
               <button
                 type="button"
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword ? t("hidePassword") : t("showPassword")
+                }
                 aria-controls="auth-password"
                 onClick={() => setShowPassword(!showPassword)}
               >
@@ -162,22 +171,22 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
             )}
           </div>
           {errors.password && (
-            <small id="auth-password-error">{errors.password.message}</small>
+            <small id="auth-password-error">
+              {errors.password.message && t(errors.password.message)}
+            </small>
           )}
         </div>
       )}
 
       {login && (
         <Link className="page-link auth-forgot" to="/auth/forgot-password">
-          Forgot password
+          {t("forgotPassword")}
         </Link>
       )}
 
       {signup && (
         <p className="auth-terms">
-          You are agreeing to the <span>Terms of Service</span>
-          <br />
-          and <span>Privacy Policy</span>
+          <Trans ns="auth" i18nKey="terms" components={{ accent: <span /> }} />
         </p>
       )}
 
@@ -186,12 +195,12 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
         className="page-button auth-submit"
         disabled={isSubmitting}
       >
-        {login && isSubmitting ? "Signing in…" : action}
+        {login && isSubmitting ? t("signingIn") : t(action)}
       </button>
 
       {signInError && (
         <p className="page-feedback" role="alert">
-          {signInError}
+          {t(signInError)}
         </p>
       )}
       {login && (
@@ -200,41 +209,45 @@ export function AuthForm({ mode }: { mode: keyof typeof copy }) {
             type="button"
             className="auth-social"
             onClick={() =>
-              setMessage("Google sign-in is unavailable in this demo.")
+              setMessage("validation.googleSignInIsUnavailableInThis")
             }
           >
             <GoogleIcon aria-hidden="true" />
-            Sign in with Google
+            {t("signInWithGoogle")}
           </button>
           <button
             type="button"
             className="auth-social"
             onClick={() =>
-              setMessage("Facebook sign-in is unavailable in this demo.")
+              setMessage("validation.facebookSignInIsUnavailableInThis")
             }
           >
             <span className="auth-facebook" aria-hidden="true">
               f
             </span>
-            Sign in with Facebook
+            {t("signInWithFacebook")}
           </button>
         </>
       )}
 
       {message && (
         <p className="page-feedback" role="status">
-          {message}
+          {t(message)}
         </p>
       )}
 
       <p className="auth-footer">
-        {signup && "Already a member? "}
-        {login && "Don’t have an account? "}
+        {signup && t("alreadyMember") + " "}
+        {login && t("noAccount") + " "}
         <Link
           className="page-link"
           to={login ? "/auth/signup" : "/auth/sign-in"}
         >
-          {mode === "reset" ? "Back to login" : signup ? "Sign in" : "Sign up"}
+          {mode === "reset"
+            ? t("backToLogin")
+            : signup
+              ? t("signIn")
+              : t("signUp")}
         </Link>
       </p>
     </form>

@@ -1,3 +1,6 @@
+import { formatMoney } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Select } from "@/component/Select";
 import FlagGermany from "flag-icons/flags/4x3/de.svg?react";
 import FlagSpain from "flag-icons/flags/4x3/es.svg?react";
@@ -11,60 +14,60 @@ import PhoneIcon from "@/assets/phone.svg?react";
 import TabletIcon from "@/assets/tablet.svg?react";
 import { EChart } from "@/component/EChart";
 import { watchlistOptions, type WatchlistPeriod } from "./analytics.charts";
-import {
-  salesOptions,
-  type SalesPeriod,
-} from "@/mock-data/sales-funnel-chart";
+import { salesOptions, type SalesPeriod } from "@/mock-data/sales-funnel-chart";
 import "./AnalyticsPage.css";
 
 const metrics = [
   {
-    title: "Available to withdraw",
-    value: "$1,567.99",
-    note: "Wed, Jul 20",
-    change: "10.0%",
+    title: "copy.availableToWithdraw",
+    value: 1567.99,
+    change: 0.1,
     tone: "purple",
   },
   {
-    title: "Today Revenue",
-    value: "$2,868.99",
-    note: "143 Orders",
-    change: "3.0%",
+    title: "copy.todayRevenueTitle",
+    value: 2868.99,
+    change: 0.03,
     tone: "red",
   },
   {
-    title: "Today Sessions",
-    value: "156k",
-    note: "32k Visitors",
-    change: "3.2%",
+    title: "copy.todaySessionsTitle",
+    value: 156000,
+    change: 0.032,
     tone: "green",
   },
   {
-    title: "Subscribers",
-    value: "3,422",
-    note: "$32.48 Average Order",
-    change: "8.3%",
+    title: "copy.subscribers",
+    value: 3422,
+    change: 0.083,
     tone: "purple",
   },
 ];
 
 const devices = [
-  { label: "Mobile", value: "96.42%", icon: PhoneIcon },
-  { label: "Desktop", value: "2.76%", icon: LaptopIcon },
-  { label: "Tablet", value: "0.82%", icon: TabletIcon },
-  { label: "TV", value: "12.3%", icon: DesktopIcon },
+  { label: "copy.mobile", value: 0.9642000000000001, icon: PhoneIcon },
+  { label: "copy.desktop", value: 0.0276, icon: LaptopIcon },
+  { label: "copy.tablet", value: 0.008199999999999999, icon: TabletIcon },
+  { label: "copy.tv", value: 0.12300000000000001, icon: DesktopIcon },
 ];
 
 const countries = [
-  { label: "Pakistan", value: "54%", flag: FlagPakistan },
-  { label: "Germany", value: "32%", flag: FlagGermany },
-  { label: "United State", value: "27%", flag: FlagUnitedStates },
-  { label: "Spain", value: "25%", flag: FlagSpain },
+  { label: "copy.pakistan", value: 0.54, flag: FlagPakistan },
+  { label: "copy.germany", value: 0.32, flag: FlagGermany },
+  { label: "copy.unitedStateTitle", value: 0.27, flag: FlagUnitedStates },
+  { label: "copy.spain", value: 0.25, flag: FlagSpain },
 ];
 
 const watchlistPeriods: WatchlistPeriod[] = ["Day", "Week", "Month"];
 
 export function AnalyticsPage() {
+  const { t } = useTranslation("dashboard");
+  const locale = useLocale();
+  const compact = new Intl.NumberFormat(locale, { notation: "compact" });
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 2,
+  });
   const [salesPeriod, setSalesPeriod] = useState<SalesPeriod>("This Month");
   const [watchlistPeriod, setWatchlistPeriod] =
     useState<WatchlistPeriod>("Day");
@@ -74,17 +77,41 @@ export function AnalyticsPage() {
       {/* Bốn chỉ số tổng quan của Analytics. */}
       <section
         className="surface-card analytics-metrics"
-        aria-label="Key metrics"
+        aria-label={t("keyMetrics")}
       >
-        {metrics.map(({ title, value, note, change, tone }) => (
-          <div className="analytics-metric" key={title}>
-            <h2>{title}</h2>
+        {metrics.map(({ title, value, change, tone }, index) => (
+          <div className="analytics-metric" key={t(title)}>
+            <h2>{t(title)}</h2>
             <span className="analytics-change" data-tone={tone}>
-              {tone === "red" ? <ChevronDown size={12} aria-hidden="true" /> : <ChevronUp size={12} aria-hidden="true" />}
-                {change}
+              {tone === "red" ? (
+                <ChevronDown size={12} aria-hidden="true" />
+              ) : (
+                <ChevronUp size={12} aria-hidden="true" />
+              )}
+              {percent.format(change)}
             </span>
-            <strong>{value}</strong>
-            <p>{note}</p>
+            <strong>
+              {index < 2
+                ? formatMoney(value, locale)
+                : index === 2
+                  ? compact.format(value)
+                  : value.toLocaleString(locale)}
+            </strong>
+            <p>
+              {
+                [
+                  new Intl.DateTimeFormat(locale, {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  }).format(Date.UTC(2022, 6, 20)),
+                  t("orders", { count: 143 }),
+                  t("visitorCount", { count: compact.format(32000) }),
+                  t("averageOrder", { amount: formatMoney(32.48, locale) }),
+                ][index]
+              }
+            </p>
           </div>
         ))}
       </section>
@@ -92,37 +119,50 @@ export function AnalyticsPage() {
       {/* Biểu đồ Sales Funnel và bộ lọc tháng. */}
       <section className="surface-card analytics-chart-card">
         <header className="analytics-card-heading">
-          <h2 className="section-heading">Sales Funnel</h2>
+          <h2 className="section-heading">{t("salesFunnel")}</h2>
           <div className="analytics-select">
             <Select
-              aria-label="Sales period"
+              aria-label={t("salesPeriod")}
               value={salesPeriod}
               onValueChange={(value) =>
-                setSalesPeriod(value === "Last Month" ? "Last Month" : "This Month")
+                setSalesPeriod(
+                  value === "Last Month" ? "Last Month" : "This Month",
+                )
               }
-              options={["This Month", "Last Month"]}
+              options={[
+                { value: "This Month", label: t("option.thisMonth") },
+                { value: "Last Month", label: t("option.lastMonth") },
+              ]}
             />
           </div>
         </header>
         <EChart
-          label={`Sales Funnel — ${salesPeriod}`}
+          label={
+            t("salesFunnel") +
+            " — " +
+            t(
+              salesPeriod === "This Month"
+                ? "option.thisMonth"
+                : "option.lastMonth",
+            )
+          }
           options={salesOptions(salesPeriod)}
         />
       </section>
 
       {/* Danh sách tỷ lệ theo thiết bị. */}
       <section className="surface-card analytics-list-card overflow-hidden">
-        <h2 className="section-heading">Device Category</h2>
+        <h2 className="section-heading">{t("deviceCategory")}</h2>
         <dl>
           {devices.map(({ label, value, icon: Icon }) => (
-            <div key={label}>
+            <div key={t(label)}>
               <dt>
                 <span className="analytics-device-icon">
                   <Icon aria-hidden="true" />
                 </span>
-                {label}
+                {t(label)}
               </dt>
-              <dd>{value}</dd>
+              <dd>{percent.format(value)}</dd>
             </div>
           ))}
         </dl>
@@ -131,15 +171,15 @@ export function AnalyticsPage() {
       {/* Biểu đồ Watchlists và bộ chọn ngày, tuần, tháng. */}
       <section className="surface-card analytics-chart-card analytics-watchlists">
         <header className="analytics-card-heading">
-          <h2 className="section-heading">Watchlists</h2>
+          <h2 className="section-heading">{t("watchlists")}</h2>
           <div
             className="analytics-periods"
             role="group"
-            aria-label="Watchlists period"
+            aria-label={t("watchlistsPeriod")}
           >
             {watchlistPeriods.map((period) => (
               <button
-                key={period}
+                key={t("period." + period)}
                 type="button"
                 aria-pressed={watchlistPeriod === period}
                 onClick={() => setWatchlistPeriod(period)}
@@ -150,24 +190,24 @@ export function AnalyticsPage() {
           </div>
         </header>
         <EChart
-          label={`Watchlists — ${watchlistPeriod}`}
+          label={t("watchlists") + " — " + t("period." + watchlistPeriod)}
           options={watchlistOptions(watchlistPeriod)}
         />
       </section>
 
       {/* Thẻ Top Countries. */}
       <section className="surface-card analytics-list-card analytics-countries">
-        <h2 className="section-heading">Top Countries</h2>
+        <h2 className="section-heading">{t("topCountries")}</h2>
         <dl>
           {countries.map(({ label, value, flag: Flag }) => (
-            <div key={label}>
+            <div key={t(label)}>
               <dt>
                 <span className="analytics-flag" aria-hidden="true">
                   <Flag />
                 </span>
-                {label}
+                {t(label)}
               </dt>
-              <dd>{value}</dd>
+              <dd>{percent.format(value)}</dd>
             </div>
           ))}
         </dl>

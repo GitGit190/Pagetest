@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useId, useState, type ReactNode } from "react";
 import CloudIcon from "../assets/upload.svg?react";
 import "./PageForm.css";
@@ -39,8 +40,8 @@ export function UploadField({
   title,
   accept,
   onSelect,
-  hint = "SVG, PNG, JPG or GIF",
-  prompt = "Click to upload or drag and drop",
+  hint,
+  prompt,
   dashPattern,
   icon,
 }: {
@@ -52,6 +53,7 @@ export function UploadField({
   dashPattern?: string;
   icon?: ReactNode;
 }) {
+  const { t } = useTranslation();
   const id = useId();
   const [filename, setFilename] = useState("");
 
@@ -75,9 +77,11 @@ export function UploadField({
         }}
       >
         {dashPattern && <UploadDashedBorder pattern={dashPattern} />}
-        {icon ?? <CloudIcon className="page-form-upload-icon" aria-hidden="true" />}
-        <span>{filename || prompt}</span>
-        <small>{hint}</small>
+        {icon ?? (
+          <CloudIcon className="page-form-upload-icon" aria-hidden="true" />
+        )}
+        <span>{filename || (prompt ?? t("uploadPrompt"))}</span>
+        <small>{hint ?? t("uploadFormats")}</small>
         <input
           id={id}
           type="file"

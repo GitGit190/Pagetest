@@ -68,19 +68,19 @@
   h1 {
     @apply text-display font-bold;
   }
-  h2{
+  h2 {
     @apply text-page-title font-bold;
   }
   h3 {
     @apply text-card-title font-bold;
   }
-  h4{
+  h4 {
     @apply text-section-title font-medium;
   }
   h5 {
     @apply font-ui text-subtitle font-medium;
   }
-  h6{
+  h6 {
     @apply text-large;
   }
 }
@@ -123,7 +123,7 @@
     @apply mt-1 text-text-muted;
   }
   .page-button {
-    @apply inline-flex lg:w-[100px] lg:h-[32px] min-h-8 items-center justify-center gap-2 rounded-sm bg-brand px-4 py-2 text-center text-small font-bold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex lg:min-w-[100px] lg:min-h-[32px] min-h-8 items-center justify-center gap-2 rounded-sm bg-brand px-4 py-2 text-center text-small font-bold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .page-button[data-variant="outline"] {
     @apply border border-brand bg-white text-brand;
@@ -192,4 +192,32 @@
   .select-item {
     @apply flex cursor-pointer items-center justify-between gap-4 rounded-md px-3 py-2 outline-none data-[highlighted]:bg-surface-page data-[state=checked]:text-brand;
   }
+}
+
+.language-switcher select {
+  @apply max-w-full rounded-lg border border-divider bg-white px-2 py-1.5 text-small text-text-primary;
+}
+.language-switcher select:focus-visible {
+  @apply outline-2 outline-brand;
+}
+.sidebar > .language-switcher {
+  margin-block: 1rem;
+}
+.sidebar > .language-switcher select {
+  width: 100%;
+}
+.auth-content > .language-switcher {
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .sidebar > .language-switcher {
+    margin-block: 0;
+  }
+  .sidebar {
+    flex-wrap: wrap;
+  }
+}
+
+:root:lang(vi) {
+  --font-ui: "Lato", Arial, sans-serif;
 }

@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { useFormContext } from "react-hook-form";
 import { UploadField } from "@/component/PageForm";
 import type { ProductValues } from "@/type/product";
@@ -7,6 +9,7 @@ export function MediaStep({
 }: {
   onUploading: (busy: boolean) => void;
 }) {
+  const { t } = useTranslation("commerce");
   const {
     watch,
     setValue,
@@ -22,7 +25,7 @@ export function MediaStep({
       file.size > 1024 * 1024
     ) {
       setError("thumbnail", {
-        message: "Choose a JPG or PNG image up to 1 MB.",
+        message: "validation.chooseAJpgOrPngImageUp",
       });
       return;
     }
@@ -33,31 +36,34 @@ export function MediaStep({
       setValue("thumbnail", String(reader.result));
     };
     reader.onerror = () =>
-      setError("thumbnail", { message: "Could not open the image." });
+      setError("thumbnail", { message: "validation.couldNotOpenTheImage" });
     reader.onloadend = () => onUploading(false);
     reader.readAsDataURL(file);
   }
 
   return (
     <>
-      <h2>Media</h2>
+      <h2>{t("media")}</h2>
       <div className="add-product-upload">
         <UploadField
-          title="Product image"
+          title={t("productImage")}
           accept="image/jpeg,image/png"
           onSelect={selectImage}
           dashPattern="5 5"
           hint="Support: JPG, JPEG, PNG"
           prompt={
             <>
-              Drop your image here or <span className="text-brand">Browse</span>
+              {t("dropYourImageHereOr")}{" "}
+              <span className="text-brand">{t("browse")}</span>
             </>
           }
         />
         {errors.thumbnail && (
-          <small role="alert">{errors.thumbnail.message}</small>
+          <small role="alert">
+            {translateError(t, errors.thumbnail.message)}
+          </small>
         )}
-        {thumbnail && <img src={thumbnail} alt="Product preview" />}
+        {thumbnail && <img src={thumbnail} alt={t("productPreview")} />}
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import "./StepIndicator.css";
 
 // Thanh tiến trình của wizard và đơn hàng.
@@ -10,11 +11,12 @@ export function StepIndicator({
   active: number;
   connected?: boolean;
 }) {
+  const { t } = useTranslation("common");
   return (
     <ol
       className="step-indicator"
       data-connected={connected || undefined}
-      aria-label="Progress"
+      aria-label={t("progress")}
     >
       {labels.map((label, index) => (
         <li

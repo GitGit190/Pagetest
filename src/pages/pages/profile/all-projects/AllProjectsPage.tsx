@@ -1,3 +1,6 @@
+import { formatDate } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { FolderKanban } from "lucide-react";
 import { Link } from "react-router-dom";
 import MoreIcon from "@/assets/more.svg?react";
@@ -8,6 +11,8 @@ import "./AllProjectsPage.css";
 const people = ["Max Novak", "Alice Turner", "Cameron Wu", "Leslie Alexander"];
 
 export default function AllProjectsPage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
   const projects = useAppSelector((state) => state.projects);
 
   return (
@@ -19,22 +24,24 @@ export default function AllProjectsPage() {
             <Avatar name="Max Novak" />
             <span>
               <strong>Max Novak</strong>
-              <p>Public Relations</p>
+              <p>{t("publicRelations")}</p>
             </span>
           </div>
-          <nav className="page-actions" aria-label="Profile pages">
+          <nav className="page-actions" aria-label={t("profilePages")}>
             <Link className="page-button" to="/projects" aria-current="page">
-              App
+              {t("app")}
             </Link>
             <Link className="page-button" data-variant="outline" to="/chat">
-              Messages
+              {t("messages")}
             </Link>
             <Link className="page-button" data-variant="outline" to="/settings">
-              Settings
+              {t("settings")}
             </Link>
           </nav>
         </div>
-        <h2 className="rounded-sm bg-[#e9e4f3] px-5 py-6 font-bold text-large">Some of Our Awesome projects</h2>
+        <h2 className="rounded-sm bg-[#e9e4f3] px-5 py-6 font-bold text-large">
+          {t("someOfOurAwesomeProjects")}
+        </h2>
         <div className="all-projects-projects">
           {projects.map((project) => (
             <article
@@ -52,7 +59,7 @@ export default function AllProjectsPage() {
                     {project.members > 0 && (
                       <div
                         className="all-projects-avatars"
-                        aria-label="Project members"
+                        aria-label={t("projectMembers")}
                       >
                         {people.map((name) => (
                           <Avatar key={name} name={name} />
@@ -62,23 +69,28 @@ export default function AllProjectsPage() {
                   </div>
                 </div>
 
-                <MoreIcon/>
+                <MoreIcon />
               </div>
               <p>{project.description}</p>
               <dl>
                 <div>
-                  <dt>Participants</dt>
-                  <dd>{project.members}</dd>
+                  <dt>{t("participants")}</dt>
+                  <dd>{project.members.toLocaleString(locale)}</dd>
                 </div>
                 <div>
-                  <dt>Due date</dt>
-                  <dd>{project.date}</dd>
+                  <dt>{t("dueDate")}</dt>
+                  <dd>
+                    {formatDate(
+                      project.date.split(".").reverse().join("-"),
+                      locale,
+                    )}
+                  </dd>
                 </div>
               </dl>
             </article>
           ))}
           <Link to="/projects/new" className="all-projects-new-project">
-            <h4>New Project</h4>
+            <h4>{t("newProject")}</h4>
           </Link>
         </div>
       </section>

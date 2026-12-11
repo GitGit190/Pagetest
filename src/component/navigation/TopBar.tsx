@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import SearchIcon from "@/assets/search.svg?react";
 import { useEffect, useState } from "react";
 import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
@@ -13,10 +14,19 @@ function collectPages(nodes: NavigationNode[]): PageLink[] {
   });
 }
 
+function normalizeSearch(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replaceAll("đ", "d");
+}
+
 const pages = collectPages(navigation.items);
 
 // Tiêu đề và ô tìm kiếm ở đầu mỗi màn hình Home.
 export function TopBar() {
+  const { t } = useTranslation("common");
   const [query, setQuery] = useState("");
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -24,7 +34,7 @@ export function TopBar() {
   const activeLink = pages.find((page) =>
     matchPath(page.pattern ?? page.path, pathname),
   );
-  const title = activeLink?.title ?? activeLink?.label ?? "Dashboard";
+  const title = t(activeLink?.title ?? activeLink?.label ?? "nav.dashboard");
 
   useEffect(() => {
     document.title = title;
@@ -34,9 +44,9 @@ export function TopBar() {
     return null;
   }
 
-  const search = query.trim().toLowerCase();
+  const search = normalizeSearch(query.trim());
   const matches = search
-    ? pages.filter(({ label }) => label.toLowerCase().includes(search))
+    ? pages.filter(({ label }) => normalizeSearch(t(label)).includes(search))
     : [];
 
   return (
@@ -55,16 +65,16 @@ export function TopBar() {
         }}
       >
         <input
-          aria-label="Search pages"
+          aria-label={t("searchPages")}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Escape") setQuery("");
           }}
-          placeholder="Search anything here..."
+          placeholder={t("searchAnythingHere")}
           type="search"
           value={query}
         />
-        <button type="submit" aria-label="Search">
+        <button type="submit" aria-label={t("search")}>
           <SearchIcon />
         </button>
 
@@ -73,11 +83,11 @@ export function TopBar() {
             {matches.length ? (
               matches.map(({ label, path }) => (
                 <Link key={path} to={path} onClick={() => setQuery("")}>
-                  {label}
+                  {t(label)}
                 </Link>
               ))
             ) : (
-              <span>No pages found</span>
+              <span>{t("noPagesFound")}</span>
             )}
           </div>
         )}

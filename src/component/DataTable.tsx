@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import "./DataTable.css";
@@ -21,6 +22,7 @@ export function DataTable<Row>({
   columns,
   rowId,
 }: TableProps<Row>) {
+  const { t } = useTranslation("common");
   const [sort, setSort] = useState<{ index: number; descending: boolean }>();
 
   const visible = [...rows];
@@ -91,7 +93,7 @@ export function DataTable<Row>({
           ))}
           {visible.length === 0 && (
             <tr>
-              <td colSpan={columns.length}>No results found.</td>
+              <td colSpan={columns.length}>{t("noResultsFound")}</td>
             </tr>
           )}
         </tbody>

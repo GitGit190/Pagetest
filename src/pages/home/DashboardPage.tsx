@@ -1,3 +1,6 @@
+import { formatMoney } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { useRef } from "react";
 import ClickIcon from "@/assets/click.svg?react";
 import CrateIcon from "@/assets/crate.svg?react";
@@ -10,37 +13,40 @@ import {
   activeUsers,
   activitySparkline,
   impressions,
-
 } from "./dashboard.charts";
 import { salesByAge } from "@/mock-data/sales-by-age-chart";
 import "./DashboardPage.css";
 
 const metrics = [
-  { label: "Users", value: "35k", tone: "purple", icon: UserIcon },
-  { label: "Clicks", value: "1m", tone: "green", icon: ClickIcon },
-  { label: "Sales", value: "345$", tone: "red", icon: SaleIcon },
-  { label: "Items", value: "68", tone: "blue", icon: CrateIcon },
+  { label: "copy.users", value: 35000, tone: "purple", icon: UserIcon },
+  { label: "copy.clicks", value: 1000000, tone: "green", icon: ClickIcon },
+  { label: "copy.sales", value: 345, tone: "red", icon: SaleIcon },
+  { label: "copy.items", value: 68, tone: "blue", icon: CrateIcon },
 ];
 
 const earnings = [
   {
-    kind: "Illustration",
+    kind: "copy.illustration",
     tone: "purple",
-    description: "Bento 3D Kit illustration pack",
+    description: "copy.bento3dKitIllustrationPackTitle",
   },
   {
-    kind: "Coded Template",
+    kind: "copy.codedTemplateTitle",
     tone: "green",
-    description: "Bento 3D Kit coded template",
+    description: "copy.bento3dKitCodedTemplateTitle",
   },
   {
-    kind: "Illustration",
+    kind: "copy.illustration",
     tone: "red",
-    description: "Bento 3D Kit illustration collection",
+    description: "copy.bento3dKitIllustrationCollectionTitle",
   },
 ];
 
 export function DashboardPage() {
+  const { t } = useTranslation("dashboard");
+  const locale = useLocale();
+  const compact = new Intl.NumberFormat(locale, { notation: "compact" });
+  const earningsAmount = formatMoney(735.2, locale);
   const payoutDialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -48,33 +54,44 @@ export function DashboardPage() {
       <div className="dashboard-column">
         {/* Card người dùng hoạt động và bộ chỉ số Dashboard. */}
         <section className="surface-card dashboard-activity-card">
-          <h2 className="section-heading">Active users right now</h2>
+          <h2 className="section-heading">{t("activeUsersRightNow")}</h2>
           <div className="dashboard-activity">
             <div className="dashboard-activity-summary">
-              <strong className="dashboard-user-total">300</strong>
+              <strong className="dashboard-user-total">
+                {compact.format(300)}
+              </strong>
               <span className="dashboard-page-views">
-                <PageIcon aria-hidden="true" /> Page views per minute
+                <PageIcon aria-hidden="true" /> {t("pageViewsPerMinute")}
               </span>
               <div className="dashboard-sparkline">
-                <EChart label="Page-view trend" options={activitySparkline} />
+                <EChart
+                  label={t("pageViewTrend")}
+                  options={activitySparkline}
+                />
               </div>
-              <p>Upgrade your payout method in setting</p>
+              <p>{t("upgradeYourPayoutMethodInSetting")}</p>
             </div>
             <div className="dashboard-activity-chart">
-              <EChart label="Active users by minute" options={activeUsers} />
+              <EChart label={t("activeUsersByMinute")} options={activeUsers} />
             </div>
           </div>
 
           <div className="dashboard-metrics">
             {metrics.map(({ label, value, tone, icon: Icon }) => (
-              <div key={label} className="dashboard-metric" data-tone={tone}>
+              <div key={t(label)} className="dashboard-metric" data-tone={tone}>
                 <span className="dashboard-metric-label">
                   <span className="dashboard-icon">
                     <Icon aria-hidden="true" />
                   </span>
-                  {label}
+                  {t(label)}
                 </span>
-                <strong>{value}</strong>
+                <strong>
+                  {label === "copy.sales"
+                    ? formatMoney(value, locale, "USD", {
+                        minimumFractionDigits: 0,
+                      })
+                    : compact.format(value)}
+                </strong>
                 <span className="dashboard-metric-bar" aria-hidden="true" />
               </div>
             ))}
@@ -84,11 +101,11 @@ export function DashboardPage() {
         {/* Biểu đồ Sales by Age. */}
         <section className="surface-card dashboard-sales-card">
           <header className="dashboard-sales-header">
-            <h2 className="section-heading">Sales by Age</h2>
-            <span className="dashboard-legend">Sales</span>
+            <h2 className="section-heading">{t("salesByAge")}</h2>
+            <span className="dashboard-legend">{t("sales")}</span>
           </header>
           <div>
-            <EChart label="Sales by age" options={salesByAge} />
+            <EChart label={t("salesByAgeChart")} options={salesByAge} />
           </div>
         </section>
       </div>
@@ -96,14 +113,14 @@ export function DashboardPage() {
       <div className="dashboard-column">
         {/* Card thu nhập, danh sách item và biểu đồ impression. */}
         <section className="surface-card dashboard-payout">
-          <h2 className="section-heading">Your earning this month</h2>
-          <strong>735.2$</strong>
-          <p>Update your payout method in Setting</p>
+          <h2 className="section-heading">{t("yourEarningThisMonth")}</h2>
+          <strong>{earningsAmount}</strong>
+          <p>{t("updateYourPayoutMethodInSetting")}</p>
           <button
             type="button"
             onClick={() => payoutDialog.current?.showModal()}
           >
-            Withdraw All Earnings
+            {t("withdrawAllEarnings")}
           </button>
           <dialog
             ref={payoutDialog}
@@ -111,24 +128,21 @@ export function DashboardPage() {
             aria-labelledby="payout-title"
           >
             <h2 id="payout-title" className="section-heading">
-              Withdraw All Earnings
+              {t("withdrawAllEarnings")}
             </h2>
-            <p>
-              Available earnings: $735.20. A payout method is required to
-              continue.
-            </p>
+            <p>{t("payoutNote", { amount: earningsAmount })}</p>
             <form method="dialog">
-              <button autoFocus>Close</button>
+              <button autoFocus>{t("close")}</button>
             </form>
           </dialog>
         </section>
 
         <section className="surface-card dashboard-items">
-          <h2 className="section-heading">Earnings by item</h2>
+          <h2 className="section-heading">{t("earningsByItem")}</h2>
           {earnings.map(({ kind, tone, description }) => (
             <details
               className="dashboard-item"
-              key={description}
+              key={t(description)}
               data-tone={tone}
             >
               <summary>
@@ -137,19 +151,24 @@ export function DashboardPage() {
                 </span>
                 <span className="dashboard-item-text">
                   <strong>Bento 3D Kit</strong>
-                  <span>{kind}</span>
+                  <span>{t(kind)}</span>
                 </span>
-                <RightIcon className="dashboard-item-arrow" width={17} height={17} aria-hidden="true" />
+                <RightIcon
+                  className="dashboard-item-arrow"
+                  width={17}
+                  height={17}
+                  aria-hidden="true"
+                />
               </summary>
-              <p>{description}</p>
+              <p>{t(description)}</p>
             </details>
           ))}
         </section>
 
         <section className="surface-card dashboard-impressions">
-          <h2 className="section-heading">Impression</h2>
+          <h2 className="section-heading">{t("impression")}</h2>
           <div>
-            <EChart label="Impressions by weekday" options={impressions} />
+            <EChart label={t("impressionsByWeekday")} options={impressions} />
           </div>
         </section>
       </div>

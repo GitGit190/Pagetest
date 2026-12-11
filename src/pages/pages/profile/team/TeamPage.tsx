@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Select } from "@/component/Select";
 import { useState } from "react";
 import MailIcon from "@/assets/mail.svg?react";
@@ -20,11 +21,12 @@ const initialMembers = [
 }));
 
 export default function TeamPage() {
+  const { t } = useTranslation("pages");
   const [members, setMembers] = useState(initialMembers);
   const [inviteRows, setInviteRows] = useState(3);
   const [inviteRoles, setInviteRoles] = useState<Record<number, string>>({});
   const [selected, setSelected] = useState<string[]>([]);
-  const [feedback, setFeedback] = useState("");
+  const [inviteCount, setInviteCount] = useState<number>();
 
   function removeMembers(ids: string[]) {
     setMembers((current) => current.filter(({ id }) => !ids.includes(id)));
@@ -35,19 +37,18 @@ export default function TeamPage() {
     <div className="page-stack">
       <section className="page-panel team-panel">
         <header>
-          <h1>Team management</h1>
+          <h1>{t("teamManagement")}</h1>
           <p className="page-caption">
-            Manage your team members and their account permissions here.
+            {t("manageYourTeamMembersAndTheirAccount")}
           </p>
         </header>
 
         {/* Form mời thành viên và chọn quyền. */}
         <div className="team-section">
           <div>
-            <h3>Invite team members</h3>
+            <h3>{t("inviteTeamMembers")}</h3>
             <p className="page-caption">
-              Get your projects up and running faster by inviting your team to
-              collaborate.
+              {t("getYourProjectsUpAndRunningFaster")}
             </p>
           </div>
           <form
@@ -76,11 +77,7 @@ export default function TeamPage() {
                 setMembers((current) => [...current, ...additions]);
                 form.reset();
               }
-              setFeedback(
-                additions.length
-                  ? additions.length + " demo invitation(s) added."
-                  : "Enter a new email address.",
-              );
+              setInviteCount(additions.length);
             }}
           >
             {Array.from({ length: inviteRows }, (_, index) => {
@@ -93,14 +90,14 @@ export default function TeamPage() {
                     <input
                       name={"email-" + index}
                       type="email"
-                      aria-label={"Invite email " + (index + 1)}
+                      aria-label={t("inviteEmail", { count: index + 1 })}
                       placeholder="team@example.com"
                     />
                   </label>
                   <div className="team-invite-role">
                     <Select
                       name={"role-" + index}
-                      aria-label={"Invite role " + (index + 1)}
+                      aria-label={t("inviteRole", { count: index + 1 })}
                       value={role}
                       onValueChange={(value) => {
                         setInviteRoles((current) => ({
@@ -108,7 +105,10 @@ export default function TeamPage() {
                           [index]: value,
                         }));
                       }}
-                      options={roles}
+                      options={roles.map((value) => ({
+                        value,
+                        label: t("role." + value),
+                      }))}
                     />
                   </div>
                 </div>
@@ -121,16 +121,21 @@ export default function TeamPage() {
                 className="flex gap-2 text-text-muted items-center text-small"
                 onClick={() => setInviteRows(inviteRows + 1)}
               >
-                <PlusIcon aria-hidden="true" /> Add another
+                <PlusIcon aria-hidden="true" /> {t("addAnother")}
               </button>
-              <button type="submit" className="flex gap-2 text-brand items-center px-4">
-                <MailIcon/>
-                Send invites
+              <button
+                type="submit"
+                className="flex gap-2 text-brand items-center px-4"
+              >
+                <MailIcon />
+                {t("sendInvites")}
               </button>
             </div>
-            {feedback && (
+            {inviteCount !== undefined && (
               <p className="page-feedback" role="status">
-                {feedback}
+                {inviteCount
+                  ? t("invitesAdded", { count: inviteCount })
+                  : t("newInviteEmail")}
               </p>
             )}
           </form>
@@ -139,9 +144,9 @@ export default function TeamPage() {
         {/* Bảng người dùng của team và quyền từng thành viên. */}
         <div className="team-section">
           <div>
-            <h3>Team members</h3>
+            <h3>{t("teamMembersHeading")}</h3>
             <p className="page-caption">
-              Collaborate and manage member access.
+              {t("collaborateAndManageMemberAccess")}
             </p>
           </div>
           <div className="page-table-wrap">
@@ -152,7 +157,7 @@ export default function TeamPage() {
                 data-variant="outline"
                 onClick={() => removeMembers(selected)}
               >
-                Remove selected
+                {t("removeSelected")}
               </button>
             )}
             <table className="page-table">
@@ -174,20 +179,20 @@ export default function TeamPage() {
                           )
                         }
                       />{" "}
-                      Name
+                      {t("name")}
                     </label>
                   </th>
-                  <th aria-label="Role and actions" />
+                  <th aria-label={t("roleAndActions")} />
                 </tr>
               </thead>
               <tbody>
-                {members.map(({ id, name, email }) => (
+                {members.map(({ id, name, email, role }) => (
                   <tr key={id}>
                     <td>
                       <label className="team-member">
                         <input
                           type="checkbox"
-                          aria-label={"Select " + name}
+                          aria-label={t("selection", { name })}
                           checked={selected.includes(id)}
                           onChange={(event) =>
                             setSelected(
@@ -208,9 +213,9 @@ export default function TeamPage() {
                     </td>
                     <td>
                       <div className="ml-auto page-actions team-member-actions">
-                        <p>Admin</p>
-                        <p>Delete</p>
-                        <p className="text-brand">Edit</p>
+                        <p>{t("role." + role)}</p>
+                        <p>{t("delete")}</p>
+                        <p className="text-brand">{t("edit")}</p>
                       </div>
                     </td>
                   </tr>

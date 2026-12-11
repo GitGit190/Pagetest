@@ -1,3 +1,6 @@
+import { formatDate, formatMoney } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -5,7 +8,7 @@ import MoreIcon from "@/assets/more.svg?react";
 import PdfIcon from "@/assets/pdf.svg?react";
 import { Avatar } from "@/component/Avatar";
 import { invoices } from "@/mock-data/invoices";
-import VisaIcon from "@/assets/visa.svg?react"
+import VisaIcon from "@/assets/visa.svg?react";
 import "./BillingPage.css";
 
 const teammates = [
@@ -40,25 +43,30 @@ function downloadReceipts(rows: typeof invoices) {
 }
 
 export default function BillingPage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
   const [selected, setSelected] = useState<string[]>([]);
 
   return (
     <div className="page-stack billing-page">
       <header className="billing-heading">
-        <h2 className="billing-title">Plans and billing</h2>
-        <p className="page-caption">Manage your plan and billing details</p>
+        <h2 className="billing-title">{t("plansAndBilling")}</h2>
+        <p className="page-caption">{t("manageYourPlanAndBillingDetails")}</p>
       </header>
       <div className="billing-cards">
         <section className="page-panel billing-plan">
           <div className="page-heading-row">
             <div>
-              <h3 className="billing-title">Basic plan</h3>
+              <h3 className="billing-title">{t("basicPlan")}</h3>
               <p className="page-caption">
-                Our most popular plan for small teams.
+                {t("ourMostPopularPlanForSmallTeams")}
               </p>
             </div>
             <span className="billing-price">
-              <strong>$20</strong> per month
+              <strong>
+                {formatMoney(20, locale, "USD", { minimumFractionDigits: 0 })}
+              </strong>{" "}
+              {t("perMonth")}
             </span>
           </div>
           <div className="billing-avatars">
@@ -68,24 +76,24 @@ export default function BillingPage() {
           </div>
           <div className="page-actions">
             <Link className="billing-upgrade" to="/pricing">
-              Upgrade plan
+              {t("upgradePlan")}
               <ChevronDown size={18} aria-hidden="true" />
             </Link>
           </div>
         </section>
         <section className="page-panel billing-payment-card">
           <div>
-            <h3 className="billing-title">Payment method</h3>
-            <p className="page-caption">Change how you pay for your plan.</p>
+            <h3 className="billing-title">{t("paymentMethod")}</h3>
+            <p className="page-caption">{t("changeHowYouPayForYourPlan")}</p>
           </div>
           <div className="billing-payment">
-            <VisaIcon/>
+            <VisaIcon />
             <div className="billing-payment-details">
-              <strong>Visa ending in 6789</strong>
-              <small>Expiry 01/2023</small>
+              <strong>{t("visaEndingIn6789")}</strong>
+              <small>{t("expiry012023")}</small>
             </div>
             <Link className="page-button" to="/billing/invoices/demo">
-              Edit
+              {t("edit")}
             </Link>
           </div>
         </section>
@@ -95,9 +103,9 @@ export default function BillingPage() {
       <section className="page-panel billing-history">
         <div className="page-heading-row billing-history-heading">
           <div>
-            <h2 className="billing-title">Billing history</h2>
+            <h2 className="billing-title">{t("billingHistory")}</h2>
             <p className="page-caption">
-              Download your previous plan receipts and usage details.
+              {t("downloadYourPreviousPlanReceiptsAndUsage")}
             </p>
           </div>
           <button
@@ -111,23 +119,23 @@ export default function BillingPage() {
               )
             }
           >
-            {selected.length ? "Download selected" : "Download all"}
+            {selected.length ? t("downloadSelected") : t("downloadAll")}
           </button>
         </div>
         <div className="page-table-wrap">
           <table className="page-table">
             <thead>
               <tr>
-                <th scope="col">Billing</th>
+                <th scope="col">{t("billing")}</th>
                 <th scope="col">
-                  <span className="sr-only">Payment status</span>
+                  <span className="sr-only">{t("paymentStatus")}</span>
                 </th>
-                <th scope="col">Billing Date</th>
-                <th scope="col">Amount</th>
-                <th scope="col">Plan</th>
-                <th scope="col">Users</th>
+                <th scope="col">{t("billingDate")}</th>
+                <th scope="col">{t("amount")}</th>
+                <th scope="col">{t("plan")}</th>
+                <th scope="col">{t("users")}</th>
                 <th scope="col">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t("actions")}</span>
                 </th>
               </tr>
             </thead>
@@ -138,7 +146,7 @@ export default function BillingPage() {
                     <div className="billing-invoice">
                       <input
                         type="checkbox"
-                        aria-label={"Select " + invoice.name}
+                        aria-label={t("selection", { name: invoice.name })}
                         checked={selected.includes(invoice.id)}
                         onChange={(event) =>
                           setSelected(
@@ -154,11 +162,13 @@ export default function BillingPage() {
                       </Link>
                     </div>
                   </td>
-                  <td>Paid</td>
-                  <td>{invoice.date}</td>
-                  <td>USD ${invoice.amount.toFixed(2)}</td>
-                  <td>Basic plan</td>
-                  <td>{invoice.users} Users</td>
+                  <td>{t("paid")}</td>
+                  <td>{formatDate(invoice.date, locale)}</td>
+                  <td>{formatMoney(invoice.amount, locale)}</td>
+                  <td>{t("basicPlan")}</td>
+                  <td>
+                    {invoice.users.toLocaleString(locale)} {t("users")}
+                  </td>
                   <td>
                     <div className="billing-row-actions">
                       <button
@@ -167,14 +177,16 @@ export default function BillingPage() {
                         data-variant="dark"
                         onClick={() => downloadReceipts([invoice])}
                       >
-                        Download all
+                        {t("downloadAll")}
                       </button>
                       <details className="billing-row-menu">
-                        <summary aria-label={"More actions for " + invoice.name}>
+                        <summary
+                          aria-label={t("moreActions", { name: invoice.name })}
+                        >
                           <MoreIcon aria-hidden="true" />
                         </summary>
                         <Link to={"/billing/invoices/" + invoice.id}>
-                          View invoice
+                          {t("viewInvoice")}
                         </Link>
                       </details>
                     </div>

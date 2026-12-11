@@ -1,0 +1,21 @@
+{
+  "Sales": "Doanh số",
+  "Page views": "Lượt xem trang",
+  "Previous": "Kỳ trước",
+  "Impressions": "Lượt hiển thị",
+  "Primary": "Chính",
+  "Secondary": "Phụ",
+  "Men": "Nam",
+  "Women": "Nữ",
+  "Spacer": "Khoảng trống",
+  "Income": "Thu nhập",
+  "Additional income": "Thu nhập bổ sung",
+  "Other income": "Thu nhập khác",
+  "Case closed": "Vụ việc đã đóng",
+  "Payments": "Khoản thanh toán",
+  "Additional payments": "Khoản thanh toán bổ sung",
+  "Loan income": "Thu nhập từ khoản vay",
+  "Series": "Chuỗi {{number}}",
+  "Week": "Tuần {{number}}",
+  "range": "{{from}} đến {{to}}"
+}

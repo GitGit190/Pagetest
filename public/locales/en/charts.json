@@ -1,0 +1,21 @@
+{
+  "Sales": "Sales",
+  "Page views": "Page views",
+  "Previous": "Previous",
+  "Impressions": "Impressions",
+  "Primary": "Primary",
+  "Secondary": "Secondary",
+  "Men": "Men",
+  "Women": "Women",
+  "Spacer": "Spacer",
+  "Income": "Income",
+  "Additional income": "Additional income",
+  "Other income": "Other income",
+  "Case closed": "Case closed",
+  "Payments": "Payments",
+  "Additional payments": "Additional payments",
+  "Loan income": "Loan income",
+  "Series": "Series {{number}}",
+  "Week": "Week {{number}}",
+  "range": "{{from}} to {{to}}"
+}

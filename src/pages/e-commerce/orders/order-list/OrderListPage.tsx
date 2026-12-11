@@ -1,14 +1,26 @@
+import { formatDate } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Avatar } from "@/component/Avatar";
 import { CommerceTable } from "@/component/CommerceTable";
-import { orderDate, orders } from "@/mock-data/commerce";
+import { orders } from "@/mock-data/commerce";
 
 export default function OrderListPage() {
+  const { t } = useTranslation("commerce");
+  const locale = useLocale();
   return (
     <CommerceTable
-      label="Order List"
+      label={t("orderList")}
       headingAs="h5"
-      headings={["Customer", "Product", "Id", "Status", "Revenue", "Date"]}
+      headings={[
+        t("copy.customer"),
+        t("copy.product"),
+        t("copy.id"),
+        t("copy.status"),
+        t("copy.revenue"),
+        t("copy.date"),
+      ]}
     >
       {orders.map((order) => (
         <tr key={order.id}>
@@ -40,11 +52,7 @@ export default function OrderListPage() {
             </span>
           </td>
           <td>
-            <time dateTime={order.date}>
-              {orderDate
-                .format(new Date(order.date))
-                .replace(/ ([0-9]{4})$/, ", $1")}
-            </time>
+            <time dateTime={order.date}>{formatDate(order.date, locale)}</time>
           </td>
         </tr>
       ))}

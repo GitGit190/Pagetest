@@ -3,7 +3,7 @@ import { AuthLayout } from "@/layout/AuthLayout";
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthLayout reset>
+    <AuthLayout reset mode="reset">
       <AuthForm mode="reset" />
     </AuthLayout>
   );

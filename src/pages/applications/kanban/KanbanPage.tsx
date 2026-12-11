@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Select } from "@/component/Select";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -35,6 +36,7 @@ function Portrait({ id }: { id: number }) {
 const pageSize = 12;
 
 export default function KanbanPage() {
+  const { t } = useTranslation("applications");
   const [tasks, setTasks] = useState(initialTasks);
   const [params, setParams] = useSearchParams();
   const [adding, setAdding] = useState<Column | null>(null);
@@ -75,16 +77,16 @@ export default function KanbanPage() {
       <section className="page-panel kanban-panel">
         <header className="kanban-heading">
           <div>
-            <h2>Overview</h2>
-            <p>Edit or modify all card as you want</p>
+            <h2>{t("overview")}</h2>
+            <p>{t("editOrModifyAllCardAsYou")}</p>
           </div>
           <div className="kanban-team">
-            <h2>Teams Members:</h2>
+            <h2>{t("teamsMembers")}</h2>
             <div className="kanban-members">
               {members.map((person, id) => (
                 <button
                   key={person.name}
-                  aria-label={"Filter by " + person.name}
+                  aria-label={t("filterMember", { name: person.name })}
                   aria-pressed={member === String(id)}
                   onClick={() => {
                     const next = pageParams(1);
@@ -98,22 +100,20 @@ export default function KanbanPage() {
               ))}
               <button
                 className="kanban-icon"
-                aria-label="Copy board link"
+                aria-label={t("copyBoardLink")}
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(location.href);
-                    setShareMessage("Link copied");
+                    setShareMessage("linkCopied");
                   } catch {
-                    setShareMessage(
-                      "Copy the address from your browser to share this board.",
-                    );
+                    setShareMessage("copyAddress");
                   }
                 }}
               >
                 <ShareIcon />
               </button>
             </div>
-            {shareMessage && <small role="status">{shareMessage}</small>}
+            {shareMessage && <small role="status">{t(shareMessage)}</small>}
           </div>
         </header>
         <form
@@ -137,8 +137,8 @@ export default function KanbanPage() {
               type="search"
               name="q"
               defaultValue={query}
-              aria-label="Search projects"
-              placeholder="Search projects"
+              aria-label={t("searchProjects")}
+              placeholder={t("searchProjects")}
             />
           </label>
           <label>
@@ -146,7 +146,7 @@ export default function KanbanPage() {
             <input
               type="date"
               name="date"
-              aria-label="Project date"
+              aria-label={t("projectDate")}
               defaultValue={date}
             />
           </label>
@@ -154,7 +154,7 @@ export default function KanbanPage() {
             <span className="kanban-icon">
               <FilterIcon />
             </span>
-            Apply Filter
+            {t("applyFilter")}
           </button>
         </form>
         <div className="kanban-frame">
@@ -174,7 +174,11 @@ export default function KanbanPage() {
                 <header>
                   <h3>{column}</h3>
                   <details className="kanban-menu">
-                    <summary aria-label={"Options for " + column}>
+                    <summary
+                      aria-label={t("columnOptions", {
+                        column: t("column." + column),
+                      })}
+                    >
                       <MoreIcon />
                     </summary>
                     <button
@@ -183,7 +187,7 @@ export default function KanbanPage() {
                         setAdding(column);
                       }}
                     >
-                      Add task
+                      {t("addTask")}
                     </button>
                   </details>
                 </header>
@@ -191,7 +195,7 @@ export default function KanbanPage() {
                   {column === columns[0] && adding !== column && (
                     <button
                       className="kanban-add"
-                      aria-label="Add task"
+                      aria-label={t("addTask")}
                       onClick={() => setAdding(column)}
                     >
                       <PlusIcon />
@@ -230,12 +234,12 @@ export default function KanbanPage() {
                         name="title"
                         required
                         autoFocus
-                        aria-label="Task title"
-                        placeholder="Task title"
+                        aria-label={t("taskTitle")}
+                        placeholder={t("taskTitle")}
                       />
-                      <button>Add</button>
+                      <button>{t("add")}</button>
                       <button type="button" onClick={() => setAdding(null)}>
-                        Cancel
+                        {t("cancel")}
                       </button>
                     </form>
                   )}
@@ -254,7 +258,7 @@ export default function KanbanPage() {
                           <strong>{task.title}</strong>
                           <span>
                             <ClockIcon aria-hidden="true" />
-                            {task.days} Days
+                            {task.days} {t("days")}
                           </span>
                         </div>
                         <p>
@@ -262,24 +266,30 @@ export default function KanbanPage() {
                           {task.team}
                         </p>
                         <footer>
-                          <span aria-label={task.attachments + " attachments"}>
+                          <span
+                            aria-label={t("attachments", {
+                              count: task.attachments,
+                            })}
+                          >
                             <Paperclip />
                             {task.attachments}
                           </span>
-                          <span aria-label={task.comments + " comments"}>
+                          <span
+                            aria-label={t("comments", { count: task.comments })}
+                          >
                             <MessageCircle />
                             {task.comments}
                           </span>
                           <details className="kanban-task-menu">
                             <summary
                               className="kanban-icon"
-                              aria-label={"Manage " + task.title}
+                              aria-label={t("manageTask", { name: task.title })}
                             >
                               <PlusIcon />
                             </summary>
                             <div>
                               <label>
-                                Move to
+                                {t("moveTo")}
                                 <Select
                                   value={column}
                                   onValueChange={(value) =>
@@ -287,7 +297,10 @@ export default function KanbanPage() {
                                       column: value as Column,
                                     })
                                   }
-                                  options={columns}
+                                  options={columns.map((value) => ({
+                                    value,
+                                    label: t("column." + value),
+                                  }))}
                                 />
                               </label>
                               {members.map((person, id) => (
@@ -322,15 +335,15 @@ export default function KanbanPage() {
               </section>
             ))}
           </div>
-          {!filtered.length && <p role="status">No matching projects.</p>}
+          {!filtered.length && <p role="status">{t("noMatchingProjects")}</p>}
           {pages > 1 && (
-            <nav className="kanban-pagination" aria-label="Board pages">
+            <nav className="kanban-pagination" aria-label={t("boardPages")}>
               {Array.from({ length: pages }, (_, index) => (
                 <Link
                   key={index}
                   to={{ search: pageParams(index + 1).toString() }}
                   aria-current={page === index + 1 ? "page" : undefined}
-                  aria-label={"Page " + (index + 1)}
+                  aria-label={t("boardPage", { count: index + 1 })}
                 />
               ))}
             </nav>

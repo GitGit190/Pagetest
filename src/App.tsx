@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { DashboardLayout } from "./layout/DashboardLayout";
@@ -7,7 +8,9 @@ import { DashboardPage } from "./pages/home/DashboardPage";
 const pages = [
   {
     path: "/projects",
-    Component: lazy(() => import("./pages/pages/profile/all-projects/AllProjectsPage")),
+    Component: lazy(
+      () => import("./pages/pages/profile/all-projects/AllProjectsPage"),
+    ),
   },
   {
     path: "/users/new",
@@ -19,16 +22,23 @@ const pages = [
   },
   {
     path: "/settings/security",
-    Component: lazy(() => import("./pages/pages/account/security/SecurityPage")),
+    Component: lazy(
+      () => import("./pages/pages/account/security/SecurityPage"),
+    ),
   },
-  { path: "/team", Component: lazy(() => import("./pages/pages/profile/team/TeamPage")) },
+  {
+    path: "/team",
+    Component: lazy(() => import("./pages/pages/profile/team/TeamPage")),
+  },
   {
     path: "/billing",
     Component: lazy(() => import("./pages/pages/account/billing/BillingPage")),
   },
   {
     path: "/projects/new",
-    Component: lazy(() => import("./pages/pages/projects/new-project/NewProjectPage")),
+    Component: lazy(
+      () => import("./pages/pages/projects/new-project/NewProjectPage"),
+    ),
   },
   {
     path: "/profile",
@@ -44,7 +54,9 @@ const pages = [
   },
   {
     path: "/timeline",
-    Component: lazy(() => import("./pages/pages/projects/timeline/TimelinePage")),
+    Component: lazy(
+      () => import("./pages/pages/projects/timeline/TimelinePage"),
+    ),
   },
   {
     path: "/pricing",
@@ -56,9 +68,14 @@ const pages = [
   },
   {
     path: "/notifications",
-    Component: lazy(() => import("./pages/pages/notification/NotificationPage")),
+    Component: lazy(
+      () => import("./pages/pages/notification/NotificationPage"),
+    ),
   },
-  { path: "/chat", Component: lazy(() => import("./pages/pages/chat/ChatPage")) },
+  {
+    path: "/chat",
+    Component: lazy(() => import("./pages/pages/chat/ChatPage")),
+  },
   {
     path: "/apps/kanban",
     Component: lazy(() => import("./pages/applications/kanban/KanbanPage")),
@@ -69,7 +86,9 @@ const pages = [
   },
   {
     path: "/apps/data-tables",
-    Component: lazy(() => import("./pages/applications/data-tables/DataTablesPage")),
+    Component: lazy(
+      () => import("./pages/applications/data-tables/DataTablesPage"),
+    ),
   },
   {
     path: "/apps/calendar",
@@ -77,23 +96,33 @@ const pages = [
   },
   {
     path: "/commerce/products/new/:step",
-    Component: lazy(() => import("./pages/e-commerce/products/add-product/AddProductPage")),
+    Component: lazy(
+      () => import("./pages/e-commerce/products/add-product/AddProductPage"),
+    ),
   },
   {
     path: "/commerce/products/:productId/edit",
-    Component: lazy(() => import("./pages/e-commerce/products/edit-product/EditProductPage")),
+    Component: lazy(
+      () => import("./pages/e-commerce/products/edit-product/EditProductPage"),
+    ),
   },
   {
     path: "/commerce/products",
-    Component: lazy(() => import("./pages/e-commerce/products/product-list/ProductListPage")),
+    Component: lazy(
+      () => import("./pages/e-commerce/products/product-list/ProductListPage"),
+    ),
   },
   {
     path: "/commerce/orders",
-    Component: lazy(() => import("./pages/e-commerce/orders/order-list/OrderListPage")),
+    Component: lazy(
+      () => import("./pages/e-commerce/orders/order-list/OrderListPage"),
+    ),
   },
   {
     path: "/commerce/orders/:orderId",
-    Component: lazy(() => import("./pages/e-commerce/orders/order-detail/OrderDetailPage")),
+    Component: lazy(
+      () => import("./pages/e-commerce/orders/order-detail/OrderDetailPage"),
+    ),
   },
 ];
 
@@ -108,16 +137,19 @@ const authPages = [
   },
   {
     path: "/auth/forgot-password",
-    Component: lazy(() => import("./pages/authentication/forgot-password/ForgotPasswordPage")),
+    Component: lazy(
+      () => import("./pages/authentication/forgot-password/ForgotPasswordPage"),
+    ),
   },
 ];
 
 export default function App() {
+  const { t } = useTranslation("common");
   return (
     <Suspense
       fallback={
         <p className="route-loading" role="status">
-          Loading page…
+          {t("loadingPage")}
         </p>
       }
     >

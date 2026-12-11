@@ -7,7 +7,7 @@ export default function SignupPage() {
   if (variant) return <Navigate replace to="/auth/signup" />;
 
   return (
-    <AuthLayout>
+    <AuthLayout mode="signup">
       <AuthForm mode="signup" />
     </AuthLayout>
   );

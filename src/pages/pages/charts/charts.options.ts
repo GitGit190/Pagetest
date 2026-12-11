@@ -7,10 +7,7 @@ import {
   seriesChart,
 } from "@/mock-data/page-charts";
 import { salesByAge } from "@/mock-data/sales-by-age-chart";
-import {
-  salesOptions,
-  type SalesPeriod,
-} from "@/mock-data/sales-funnel-chart";
+import { salesOptions, type SalesPeriod } from "@/mock-data/sales-funnel-chart";
 
 const muted = "#89868d";
 const divider = "#e2e2ed";
@@ -196,9 +193,7 @@ export function gradientChart(period: SalesPeriod): EChartsCoreOption {
         lineStyle: { ...series.lineStyle, width: 1.4 },
         markPoint: {
           ...series.markPoint,
-          data: [
-            { coord: ["17", data[7]], value: data[7].toLocaleString("en-US") },
-          ],
+          data: [{ coord: ["17", data[7]], value: data[7] }],
         },
         markLine: {
           ...series.markLine,

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import * as Radix from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import type { Ref } from "react";
@@ -25,15 +26,20 @@ export function Select({
   options,
   value,
   name,
-  placeholder = "Select an option",
+  placeholder,
   onValueChange,
   ...trigger
 }: SelectProps) {
+  const { t } = useTranslation();
   return (
     <Radix.Root name={name} value={value} onValueChange={onValueChange}>
       <Radix.Trigger className="select-trigger" {...trigger}>
         <Radix.Value
-          placeholder={<span className="text-text-muted">{placeholder}</span>}
+          placeholder={
+            <span className="text-text-muted">
+              {placeholder ?? t("selectAnOption")}
+            </span>
+          }
         />
         <Radix.Icon asChild>
           <ChevronDown size={16} aria-hidden="true" />

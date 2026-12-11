@@ -1,3 +1,5 @@
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatProductPrice } from "../mock-data/commerce";
 import type { Product } from "../type/product";
@@ -12,6 +14,8 @@ export function ProductDetail({
   onClose: () => void;
   children?: ReactNode;
 }) {
+  const { t } = useTranslation("commerce");
+  const locale = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const image = product.thumbnail || product.images?.[0];
@@ -35,7 +39,7 @@ export function ProductDetail({
           <h2 id={titleId}>{product.title}</h2>
           <form method="dialog">
             <button className="page-button" data-variant="outline" autoFocus>
-              Close
+              {t("close")}
             </button>
           </form>
         </header>
@@ -48,35 +52,41 @@ export function ProductDetail({
             {product.description && <p>{product.description}</p>}
             <dl className="product-detail-fields">
               <div>
-                <dt>Price</dt>
-                <dd>{formatProductPrice(product)}</dd>
+                <dt>{t("price")}</dt>
+                <dd>{formatProductPrice(product, locale)}</dd>
               </div>
               <div>
-                <dt>Category</dt>
-                <dd>{product.category}</dd>
+                <dt>{t("category")}</dt>
+                <dd>
+                  {t("option." + product.category, {
+                    defaultValue: product.category,
+                  })}
+                </dd>
               </div>
               <div>
-                <dt>SKU</dt>
+                <dt>{t("sku")}</dt>
                 <dd>{product.sku}</dd>
               </div>
               <div>
-                <dt>Quantity</dt>
-                <dd>{product.stock}</dd>
+                <dt>{t("quantity")}</dt>
+                <dd>{new Intl.NumberFormat(locale).format(product.stock)}</dd>
               </div>
               <div>
-                <dt>Status</dt>
-                <dd>{product.availabilityStatus}</dd>
+                <dt>{t("status")}</dt>
+                <dd>{t("status." + product.availabilityStatus)}</dd>
               </div>
               {product.brand && (
                 <div>
-                  <dt>Brand</dt>
+                  <dt>{t("brand")}</dt>
                   <dd>{product.brand}</dd>
                 </div>
               )}
               {product.rating !== undefined && (
                 <div>
-                  <dt>Rating</dt>
-                  <dd>{product.rating} / 5</dd>
+                  <dt>{t("rating")}</dt>
+                  <dd>
+                    {new Intl.NumberFormat(locale).format(product.rating)} / 5
+                  </dd>
                 </div>
               )}
             </dl>

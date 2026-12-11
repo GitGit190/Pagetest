@@ -21,16 +21,16 @@
 }
 
 .auth-aside p {
-  @apply relative z-1 m-[20%_0_0_9.7%] text-[clamp(25px,2.8vw,40px)] leading-[1.2] font-bold;
+  @apply relative z-1 mt-[20%] ms-[9.7%] me-[9.7%] text-[clamp(25px,2.8vw,40px)] leading-[1.2] font-bold;
 }
 
 .auth-aside img {
-  @apply absolute right-0 bottom-0 h-auto w-full;
+  @apply absolute inset-e-0 bottom-0 h-auto w-full;
 }
 
 .auth-aside::before,
 .auth-aside::after {
-  @apply absolute left-[9.7%] bg-[#ffffff66] content-[''];
+  @apply absolute inset-s-[9.7%] bg-[#ffffff66] content-[''];
 }
 
 .auth-aside::before {
@@ -59,11 +59,11 @@
   }
 
   .auth-aside p {
-    @apply m-[24px_0_24px_6%] w-[57%] text-[clamp(18px,4.4vw,28px)];
+    @apply my-6 ms-[6%] w-[57%] text-[clamp(18px,4.4vw,28px)];
   }
 
   .auth-aside img {
-    @apply right-[-8%] w-[min(68%,240px)];
+    @apply inset-e-[-8%] w-[min(68%,240px)];
   }
 
   .auth-aside::before,

@@ -1,67 +1,81 @@
+import { formatMoney } from "@/i18n/formatters";
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import "./PricingPage.css";
 
 const plans = [
   {
-    name: "Free/Personal",
-    note: "For a Lifetime",
-    action: "Current Plan",
+    name: "copy.freePersonal",
+    note: "copy.forALifetimeTitle",
+    action: "copy.currentPlanTitle",
     features: [
-      "Unlimited Projects",
-      "Share with 5 team members",
-      "Sync across devices",
-      "API Access",
-      "Complete Documentation",
-      "Integration help",
+      "copy.unlimitedProjectsTitle",
+      "copy.shareWith5TeamMembers",
+      "copy.syncAcrossDevices",
+      "copy.apiAccessTitle",
+      "copy.completeDocumentationTitle",
+      "copy.integrationHelp",
     ],
   },
   {
-    name: "$89/Professional",
-    note: "/year",
-    action: "Try for free",
+    name: "professionalPrice",
+    price: 89,
+    note: "copy.year",
+    action: "copy.tryForFree",
     features: [
-      "Everything in free plan",
-      "Unlimited projects",
-      "Share with 5 team members",
-      "30 day version history",
-      "Complete Documentation",
-      "Integration help",
+      "copy.everythingInFreePlan",
+      "copy.unlimitedProjects",
+      "copy.shareWith5TeamMembers",
+      "copy.30DayVersionHistory",
+      "copy.completeDocumentationTitle",
+      "copy.integrationHelp",
     ],
   },
   {
-    name: "Custom/Enterprise",
-    note: "Reach out for a quote",
-    action: "Contact Us",
+    name: "copy.customEnterprise",
+    note: "copy.reachOutForAQuote",
+    action: "copy.contactUsTitle",
     features: [
-      "Everything in Team plan",
-      "Advanced security",
-      "Custom contract",
-      "User provisioning (SCIM)",
-      "Complete Documentation",
-      "SAML SSO",
+      "copy.everythingInTeamPlanTitle",
+      "copy.advancedSecurity",
+      "copy.customContract",
+      "copy.userProvisioningScim",
+      "copy.completeDocumentationTitle",
+      "copy.samlSsoTitle",
     ],
   },
 ];
 
 export default function PricingPage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
   const [selected, setSelected] = useState("");
 
   return (
     <div className="page-stack pricing-page">
       <header>
-        <h2>Pricing</h2>
+        <h2>{t("pricing")}</h2>
         <p className="page-caption">
-          Simple Pricing. No Hidden Fees. Advance Features for your business.
+          {t("simplePricingNoHiddenFeesAdvanceFeatures")}
         </p>
       </header>
       {/* So sánh ba gói Personal, Professional và Enterprise. */}
       <div className="pricing-plans">
-        {plans.map(({ name, note, action, features }, index) => (
+        {plans.map(({ name, note, action, features, price }, index) => (
           <article className="page-panel pricing-plan" key={name}>
             <header>
-              <h3>{name}</h3>
-              <p className="page-caption">{note}</p>
+              <h3>
+                {price === undefined
+                  ? t(name)
+                  : t(name, {
+                      price: formatMoney(price, locale, "USD", {
+                        minimumFractionDigits: 0,
+                      }),
+                    })}
+              </h3>
+              <p className="page-caption">{t(note)}</p>
             </header>
             <button
               type="button"
@@ -70,7 +84,7 @@ export default function PricingPage() {
               disabled={index === 0}
               onClick={() => setSelected(name)}
             >
-              {action}
+              {t(action)}
             </button>
             <ul>
               {features.map((feature, item) => {
@@ -84,7 +98,7 @@ export default function PricingPage() {
                     >
                       {isAvailable && <Check size={12} />}
                     </span>
-                    <span>{feature}</span>
+                    <span>{t(feature)}</span>
                   </li>
                 );
               })}
@@ -92,8 +106,8 @@ export default function PricingPage() {
             {selected === name && (
               <p className="page-feedback" role="status">
                 {index === 1
-                  ? "Professional trial selected in this demo."
-                  : "Enterprise inquiry selected in this demo."}
+                  ? t("professionalTrialSelectedInThisDemo")
+                  : t("enterpriseInquirySelectedInThisDemo")}
               </p>
             )}
           </article>

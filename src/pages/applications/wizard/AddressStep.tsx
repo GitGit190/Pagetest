@@ -1,9 +1,12 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { FormSelect } from "@/component/Select";
 import { useFormContext } from "react-hook-form";
 import { Field } from "@/component/PageForm";
 import type { WizardValues } from "./wizardForm";
 
 export function AddressStep() {
+  const { t } = useTranslation("applications");
   const {
     control,
     register,
@@ -12,32 +15,35 @@ export function AddressStep() {
   return (
     <>
       <header>
-        <h2>Are you living in nice area?</h2>
-        <p>
-          One thing I love about the later sunsets is the chance to go for a
-          walk through the neighborhood woods before dinner
-        </p>
+        <h2>{t("areYouLivingInNiceArea")}</h2>
+        <p>{t("oneThingILoveAboutTheLater")}</p>
       </header>
       <div className="page-fields">
-        <Field label="Street name" error={errors.street?.message}>
+        <Field
+          label={t("streetName")}
+          error={translateError(t, errors.street?.message)}
+        >
           <input placeholder="Soft" {...register("street")} />
         </Field>
-        <Field label="Street no">
+        <Field label={t("streetNo")}>
           <input placeholder="197" {...register("streetNumber")} />
         </Field>
-        <Field label="City" error={errors.city?.message}>
+        <Field
+          label={t("city")}
+          error={translateError(t, errors.city?.message)}
+        >
           <input placeholder="Berlin" {...register("city")} />
         </Field>
-        <Field label="Country">
+        <Field label={t("country")}>
           <FormSelect
             control={control}
             name="country"
             options={[
-              "Germany",
-              "France",
-              "United Kingdom",
-              "United States",
-              "Vietnam",
+              { value: "Germany", label: t("option.germany") },
+              { value: "France", label: t("option.france") },
+              { value: "United Kingdom", label: t("option.unitedKingdom") },
+              { value: "United States", label: t("option.unitedStates") },
+              { value: "Vietnam", label: t("option.vietnam") },
             ]}
           />
         </Field>

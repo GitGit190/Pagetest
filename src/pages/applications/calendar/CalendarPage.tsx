@@ -1,86 +1,73 @@
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Select } from "@/component/Select";
 import { useState } from "react";
-import {
-  EllipsisVertical
-} from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import "./CalendarPage.css";
 import CalendarIcon from "@/assets/calendar.svg?react";
 import LeftIcon from "@/assets/left.svg?react";
 import RightIcon from "@/assets/right.svg?react";
 
-const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const monthLabel = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-});
-const dayLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
-const shortDate = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
-
 const events = [
   {
-    name: "Festival",
-    label: "Weekend festival",
+    name: "event.festival",
+    label: "event.weekendFestival",
     place: "Berlin",
     start: 4,
     end: 7,
     color: "cyan",
   },
   {
-    name: "Exam",
-    label: "Exam",
+    name: "event.exam",
+    label: "event.exam",
     place: "France",
     start: 4,
     end: 4,
     color: "green",
   },
   {
-    name: "Eid festival",
-    label: "Eid festival",
+    name: "event.eidFestival",
+    label: "event.eidFestival",
     place: "Germany",
     start: 13,
     end: 13,
     color: "blue",
   },
   {
-    name: "Conference",
-    label: "Weekend festival",
+    name: "event.conference",
+    label: "event.weekendFestival",
     place: "UK",
     start: 9,
     end: 10,
     color: "green",
   },
   {
-    name: "Design Review",
-    label: "Design conference",
+    name: "event.designReview",
+    label: "event.designConference",
     place: "Berlin",
     start: 18,
     end: 18,
     color: "purple",
   },
   {
-    name: "Glastobury",
-    label: "Glastonbury festival",
+    name: "event.glastobury",
+    label: "event.glastonburyFestival",
     place: "Sweden",
     start: 21,
     end: 21,
     color: "orange",
   },
   {
-    name: "Sport",
-    label: "Glastonbury festival",
+    name: "event.sport",
+    label: "event.glastonburyFestival",
     place: "Switzerland",
     start: 27,
     end: 28,
     color: "red",
   },
   {
-    name: "Design Review",
-    label: "Design conference",
+    name: "event.designReview",
+    label: "event.designConference",
     place: "China",
     start: 23,
     end: 24,
@@ -93,6 +80,26 @@ function shiftDate(date: Date, days: number) {
 }
 
 export default function CalendarPage() {
+  const { t } = useTranslation("applications");
+  const locale = useLocale();
+  const weekdayLabel = new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  const weekdays = Array.from({ length: 7 }, (_, index) =>
+    weekdayLabel.format(Date.UTC(2022, 0, 2 + index)),
+  );
+  const monthLabel = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    year: "numeric",
+  });
+  const dayLabel = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
+  const shortDate = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
   const [anchor, setAnchor] = useState(new Date(2022, 0, 1));
   const [selected, setSelected] = useState<Date | null>(null);
   const [view, setView] = useState("Month");
@@ -128,11 +135,9 @@ export default function CalendarPage() {
   return (
     <div className="page-stack calendar-layout">
       <aside className="page-panel calendar-events">
-        <h2>Details Day</h2>
+        <h2>{t("detailsDay")}</h2>
         <p>
-          {selected
-            ? shortDate.format(selected)
-            : "Don't miss scheduled events"}
+          {selected ? shortDate.format(selected) : t("dontMissScheduledEvents")}
         </p>
         <div className="calendar-event-list">
           {listed.map((event) => (
@@ -142,8 +147,8 @@ export default function CalendarPage() {
               data-color={event.color}
             >
               <header>
-                <h3>{event.name}</h3>
-                <small>12am to 2pm</small>
+                <h3>{t(event.name)}</h3>
+                <small>{t("12amTo2pm")}</small>
               </header>
               <p>{event.place}</p>
               <footer>
@@ -152,17 +157,17 @@ export default function CalendarPage() {
               </footer>
             </article>
           ))}
-          {!listed.length && <p>No events scheduled.</p>}
+          {!listed.length && <p>{t("noEventsScheduled")}</p>}
         </div>
       </aside>
-      <section className="page-panel calendar-month" aria-label="Calendar">
+      <section className="page-panel calendar-month" aria-label={t("calendar")}>
         <header className="calendar-toolbar">
           <div className="calendar-period">
-            <button aria-label="Previous period" onClick={() => move(-1)}>
+            <button aria-label={t("previousPeriod")} onClick={() => move(-1)}>
               <LeftIcon />
             </button>
             <h2>{monthLabel.format(anchor)}</h2>
-            <button aria-label="Next period" onClick={() => move(1)}>
+            <button aria-label={t("nextPeriod")} onClick={() => move(1)}>
               <RightIcon />
             </button>
           </div>
@@ -175,23 +180,26 @@ export default function CalendarPage() {
               setSelected(today);
             }}
           >
-            Today
+            {t("today")}
           </button>
           <label>
-            Sort By:{" "}
+            {t("sortBy")}{" "}
             <Select
-              aria-label="Calendar view"
+              aria-label={t("calendarView")}
               value={view}
               onValueChange={(value) => {
                 setView(value);
                 setAnchor(selected ?? anchor);
                 setSelected(null);
               }}
-              options={["Month", "Week"]}
+              options={[
+                { value: "Month", label: t("option.month") },
+                { value: "Week", label: t("option.week") },
+              ]}
             />
           </label>
           <details className="calendar-options">
-            <summary aria-label="Calendar options">
+            <summary aria-label={t("calendarOptions")}>
               <EllipsisVertical size={18} />
             </summary>
             <button
@@ -200,7 +208,7 @@ export default function CalendarPage() {
                 window.print();
               }}
             >
-              Print calendar
+              {t("printCalendar")}
             </button>
           </details>
         </header>
@@ -251,7 +259,7 @@ export default function CalendarPage() {
                           gridColumn: columns[0] + " / span " + columns.length,
                         }}
                       >
-                        {event.label}
+                        {t(event.label)}
                       </span>
                     );
                   })}

@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { FormSelect } from "@/component/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -10,21 +12,22 @@ import "./NewProjectPage.css";
 
 const projectSchema = z
   .object({
-    name: z.string().trim().min(1, "Enter the project name."),
-    title: z.string().trim().min(1, "Enter the project title."),
+    name: z.string().trim().min(1, "validation.enterTheProjectName"),
+    title: z.string().trim().min(1, "validation.enterTheProjectTitle"),
     tag: z.string(),
-    startDate: z.string().min(1, "Select a start date."),
-    endDate: z.string().min(1, "Select an end date."),
+    startDate: z.string().min(1, "validation.selectAStartDate"),
+    endDate: z.string().min(1, "validation.selectAnEndDate"),
   })
   .refine(
     ({ startDate, endDate }) => !startDate || !endDate || endDate >= startDate,
     {
       path: ["endDate"],
-      message: "End date must be on or after start date.",
+      message: "validation.endDateMustBeOnOrAfter",
     },
   );
 
 export default function NewProjectPage() {
+  const { t } = useTranslation("pages");
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [file, setFile] = useState<File>();
@@ -68,63 +71,79 @@ export default function NewProjectPage() {
         noValidate
       >
         <header>
-          <h2 className="section-heading">New project</h2>
-          <p className="page-caption">Create new project</p>
+          <h2 className="section-heading">{t("newProjectHeading")}</h2>
+          <p className="page-caption">{t("createNewProject")}</p>
         </header>
         <div className="page-fields">
-          <Field label="Project Name" error={errors.name?.message}>
+          <Field
+            label={t("projectName")}
+            error={translateError(t, errors.name?.message)}
+          >
             <input {...register("name")} />
           </Field>
-          <Field label="Project Title" error={errors.title?.message}>
+          <Field
+            label={t("projectTitle")}
+            error={translateError(t, errors.title?.message)}
+          >
             <input {...register("title")} />
           </Field>
-          <Field label="Project Tags">
+          <Field label={t("projectTags")}>
             <FormSelect
               control={control}
               name="tag"
-              options={["Choice 1", "Design", "Development"]}
+              options={[
+                { value: "Choice 1", label: t("option.choice1") },
+                { value: "Design", label: t("option.design") },
+                { value: "Development", label: t("option.development") },
+              ]}
             />
           </Field>
-          <Field label="Start Date" error={errors.startDate?.message}>
+          <Field
+            label={t("startDate")}
+            error={translateError(t, errors.startDate?.message)}
+          >
             <div className="new-project-date">
               <input type="date" required {...register("startDate")} />
-              <span aria-hidden="true">Please select start date</span>
+              <span aria-hidden="true">{t("pleaseSelectStartDate")}</span>
             </div>
           </Field>
-          <Field label="End Date" error={errors.endDate?.message}>
+          <Field
+            label={t("endDate")}
+            error={translateError(t, errors.endDate?.message)}
+          >
             <div className="new-project-date">
               <input type="date" required {...register("endDate")} />
-              <span aria-hidden="true">Please select end date</span>
+              <span aria-hidden="true">{t("pleaseSelectEndDate")}</span>
             </div>
           </Field>
         </div>
         <div className="new-project-file">
           <UploadField
-            title="Starting File"
+            title={t("startingFile")}
             accept="image/*"
             dashPattern="20 8"
             onSelect={setFile}
             prompt={
               <>
-                <span className="text-brand">Click to upload</span> or drag and
-                drop
+                <span className="text-brand">{t("clickToUpload")}</span>{" "}
+                {t("orDragAndDrop")}
               </>
             }
             hint={
               <>
-                SVG, PNG, JPG or GIF
+                {t("svgPngJpgOrGif")}
                 <br />
-                <span className="text-text-muted">(max, 800x400px)</span>
+                <span className="text-text-muted">{t("max800x400px")}</span>
               </>
             }
           />
         </div>
         <div className="page-actions">
           <Link className="page-button" data-variant="outline" to="/projects">
-            Cancel
+            {t("cancel")}
           </Link>
           <button className="page-button" type="submit">
-            Create project
+            {t("createProject")}
           </button>
         </div>
       </form>

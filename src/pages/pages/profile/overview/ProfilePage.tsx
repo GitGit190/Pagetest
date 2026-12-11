@@ -1,3 +1,5 @@
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -153,7 +155,20 @@ const tags = [
 ];
 
 export default function ProfilePage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
   const { user } = useUser();
+  const number = new Intl.NumberFormat(locale);
+  const compact = new Intl.NumberFormat(locale, { notation: "compact" });
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 3,
+  });
+  const delta = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 3,
+    signDisplay: "always",
+  });
   const [time, setTime] = useState<"Days" | "Hours">("Days");
   const [audience, setAudience] = useState<"All" | "Men" | "Women">("All");
 
@@ -173,7 +188,7 @@ export default function ProfilePage() {
             <section className="surface-card profile-metric" key={name}>
               <div className="profile-spark">
                 <EChart
-                  label={name + " trend"}
+                  label={t("metricTrend", { name: t("profile." + name) })}
                   options={{
                     grid: { left: 0, right: 0, top: 1, bottom: 1 },
                     xAxis: { type: "category", show: false },
@@ -196,9 +211,15 @@ export default function ProfilePage() {
                 />
               </div>
               <div>
-                <strong>{value}</strong>{" "}
-                <small data-decrease={change.startsWith("-")}>{change}</small>
-                <p>{name}</p>
+                <strong>
+                  {value.endsWith("%")
+                    ? percent.format(parseFloat(value) / 100)
+                    : compact.format(Number(value.replaceAll(",", "")))}
+                </strong>{" "}
+                <small data-decrease={change.startsWith("-")}>
+                  {delta.format(parseFloat(change) / 100)}
+                </small>
+                <p>{t("profile." + name)}</p>
               </div>
             </section>
           ))}
@@ -206,17 +227,17 @@ export default function ProfilePage() {
 
         {/* Biểu đồ Followers và các hành động của người xem. */}
         <div className="profile-followers">
-          <PageChart title="Followers" options={followersOptions} />
+          <PageChart title={t("followers")} options={followersOptions} />
           <section className="page-panel profile-actions">
             <header className="profile-actions-header">
-              <h2 className="section-heading">Actions</h2>
+              <h2 className="section-heading">{t("actions")}</h2>
               <HelpIcon className="profile-help-icon" aria-hidden="true" />
             </header>
             <dl>
               {actions.map(([label, count]) => (
                 <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{count}</dd>
+                  <dt>{t("profile." + label)}</dt>
+                  <dd>{number.format(count)}</dd>
                 </div>
               ))}
             </dl>
@@ -226,7 +247,7 @@ export default function ProfilePage() {
         {/* Biểu đồ thời điểm và thống kê người xem. */}
         <div className="profile-pair">
           <PageChart
-            title="Interaction"
+            title={t("interaction")}
             size="compact"
             controls={
               <HelpIcon className="profile-help-icon" aria-hidden="true" />
@@ -235,7 +256,7 @@ export default function ProfilePage() {
             lineWidth={1.5}
           />
           <PageChart
-            title="Best time"
+            title={t("bestTime")}
             size="compact"
             options={bestTimeOptions[time]}
             showHorizontalLines={false}
@@ -249,7 +270,7 @@ export default function ProfilePage() {
                     aria-pressed={time === item}
                     onClick={() => setTime(item)}
                   >
-                    {item}
+                    {t("filter." + item)}
                   </button>
                 ))}
                 <HelpIcon className="profile-help-icon" aria-hidden="true" />
@@ -259,8 +280,11 @@ export default function ProfilePage() {
         </div>
         <div className="profile-audience">
           <PageChart
-            title="Gender"
-            chartLabel="Gender: 35% Men, 45% Women"
+            title={t("gender")}
+            chartLabel={t("genderChart", {
+              men: percent.format(0.35),
+              women: percent.format(0.45),
+            })}
             size="compact"
             options={genderChartWithMarker}
             controls={
@@ -268,7 +292,7 @@ export default function ProfilePage() {
             }
           />
           <PageChart
-            title="Age range"
+            title={t("ageRange")}
             size="compact"
             options={ageRangeChart(groups)}
             showHorizontalLines={false}
@@ -283,7 +307,7 @@ export default function ProfilePage() {
                     aria-pressed={audience === item}
                     onClick={() => setAudience(item)}
                   >
-                    {item}
+                    {t("filter." + item)}
                   </button>
                 ))}
                 <HelpIcon className="profile-help-icon" aria-hidden="true" />
@@ -296,12 +320,12 @@ export default function ProfilePage() {
       {/* Thông tin cá nhân và bộ hashtag. */}
       <aside className="page-panel profile">
         <div className="page-heading-row">
-          <h2>My profile</h2>
+          <h2>{t("myProfile")}</h2>
           <span className="profile-quick-links">
-            <Link to="/team" aria-label="Team">
+            <Link to="/team" aria-label={t("team")}>
               <UserIcon aria-hidden="true" />
             </Link>
-            <Link to="/settings" aria-label="Settings">
+            <Link to="/settings" aria-label={t("settings")}>
               <SettingIcon aria-hidden="true" />
             </Link>
           </span>
@@ -314,22 +338,22 @@ export default function ProfilePage() {
           <strong>{user?.username ?? "Alice_turner"}</strong>
         </div>
         <div>
-          <strong className="text-large">VIP Training Course</strong>
+          <strong className="text-large">{t("vipTrainingCourse")}</strong>
           <label className="profile-progress">
             <span>10%</span>
             <progress
               value={10}
               max={100}
-              aria-label="VIP Training Course progress"
+              aria-label={t("vipTrainingCourseProgress")}
             />
           </label>
         </div>
         <div className="profile-tags-heading">
-          <h3 className="profile-tags-title">Hashtags sets</h3>
+          <h3 className="profile-tags-title">{t("hashtagsSets")}</h3>
           <Link
             to="/settings"
             className="profile-tags-settings"
-            aria-label="Settings"
+            aria-label={t("settings")}
           >
             <SettingIcon aria-hidden="true" />
           </Link>
@@ -337,7 +361,7 @@ export default function ProfilePage() {
         {tags.map(({ name, tags: values }) => (
           <details key={name} className="profile-tags" open>
             <summary>
-              {name}
+              {t("profile." + name)}
               <ChevronDown
                 className="profile-tags-chevron"
                 size={18}

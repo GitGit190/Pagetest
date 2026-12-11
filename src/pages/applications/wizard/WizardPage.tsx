@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState, type FormEvent } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -10,6 +11,7 @@ import { wizardSchema, type WizardValues } from "./wizardForm";
 import "./WizardPage.css";
 
 export default function WizardPage() {
+  const { t } = useTranslation("applications");
   const { step } = useParams();
   const navigate = useNavigate();
   const [complete, setComplete] = useState(false);
@@ -78,14 +80,14 @@ export default function WizardPage() {
     <div className="page-stack wizard-shell">
       <StepIndicator
         connected
-        labels={["About", "Account", "Address"]}
+        labels={[t("copy.about"), t("copy.account"), t("copy.address")]}
         active={["about", "account", "address"].indexOf(step)}
       />
       {complete && step === "address" ? (
         <section className="page-panel wizard-card">
-          <p role="status">Profile completed.</p>
+          <p role="status">{t("profileCompleted")}</p>
           <Link className="page-button" to="/profile">
-            View profile
+            {t("viewProfile")}
           </Link>
         </section>
       ) : (
@@ -105,7 +107,7 @@ export default function WizardPage() {
             {step === "address" && <AddressStep />}
             <div className="page-actions">
               <button type="submit" className="page-button">
-                {step === "address" ? "Send" : "Next"}
+                {step === "address" ? t("send") : t("next")}
               </button>
             </div>
           </form>

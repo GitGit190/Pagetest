@@ -36,8 +36,8 @@ export const productSchema = z.object({
   dribble: z.string().optional(),
   behance: z.string().optional(),
   ui8: z.string().optional(),
-  title: z.string().trim().min(1, "Enter a product name."),
-  category: z.string().trim().min(1, "Enter a category."),
+  title: z.string().trim().min(1, "validation.enterAProductName"),
+  category: z.string().trim().min(1, "validation.enterACategory"),
   description: z.string().trim(),
   thumbnail: z
     .string()
@@ -47,12 +47,12 @@ export const productSchema = z.object({
         !value ||
         /^https?:\/\/[^\s]+$/i.test(value) ||
         /^data:image\/(jpeg|png);base64,[a-z0-9+/=]+$/i.test(value),
-      "Enter a valid HTTP or HTTPS image URL.",
+      "validation.enterAValidHttpOrHttpsImage",
     ),
-  sku: z.string().trim().min(1, "Enter a SKU."),
-  stock: z.number({ error: "Enter a whole quantity." }).int().min(0),
+  sku: z.string().trim().min(1, "validation.enterASku"),
+  stock: z.number({ error: "validation.enterAWholeQuantity" }).int().min(0),
   availabilityStatus: z.enum(["In Stock", "Low Stock", "Out of Stock"]),
-  price: z.number({ error: "Enter a valid price." }).min(0),
+  price: z.number({ error: "validation.enterAValidPrice" }).min(0),
 });
 
 export type ProductValues = z.infer<typeof productSchema>;

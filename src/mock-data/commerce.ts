@@ -172,22 +172,14 @@ export const demoOrder: Order = {
   price: 200,
 };
 
-export const money = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-});
-
-export function formatProductPrice(product: Product, compact = false) {
-  return new Intl.NumberFormat("en-US", {
+export function formatProductPrice(
+  product: Product,
+  locale: string,
+  compact = false,
+) {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: product.currency ?? "USD",
     ...(compact && { minimumFractionDigits: 0 }),
   }).format(product.price);
 }
-
-export const orderDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-  year: "numeric",
-});

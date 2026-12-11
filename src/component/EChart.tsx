@@ -1,3 +1,7 @@
+import { useTranslation } from "react-i18next";
+import { localizeChart } from "@/i18n/localizeChart";
+import { useLocale } from "@/i18n/useLocale";
+import type { TFunction } from "i18next";
 import type { EChartsOption } from "echarts";
 import { BarChart, LineChart, PieChart } from "echarts/charts";
 import {
@@ -56,7 +60,8 @@ export type ChartLayout = {
   height: number;
   bodyTextStyle: ChartTextStyle;
 };
-export type ChartOptions = EChartsCoreOption | ((layout: ChartLayout) => EChartsCoreOption);
+export type ChartOptions =
+  EChartsCoreOption | ((layout: ChartLayout) => EChartsCoreOption);
 type ChartState = { instance: EChartsType; bodyTextStyle: ChartTextStyle };
 type ChartAxis = Exclude<
   NonNullable<EChartsOption["xAxis"] | EChartsOption["yAxis"]>,
@@ -73,11 +78,16 @@ function mapAxes(
   return Array.isArray(axes) ? axes.map(update) : update(axes);
 }
 
-function reclaimYAxisSpace(grid: ChartGrid | ChartGrid[], yAxis: ChartAxis | ChartAxis[]) {
+function reclaimYAxisSpace(
+  grid: ChartGrid | ChartGrid[],
+  yAxis: ChartAxis | ChartAxis[],
+) {
   const axes = Array.isArray(yAxis) ? yAxis : [yAxis];
   const updateGrid = (item: ChartGrid, index: number) => {
     const gridAxes = axes.filter((axis) =>
-      axis.gridId != null ? axis.gridId === item.id : (axis.gridIndex ?? 0) === index,
+      axis.gridId != null
+        ? axis.gridId === item.id
+        : (axis.gridIndex ?? 0) === index,
     );
     return {
       ...item,
@@ -95,21 +105,27 @@ function configureAxes(
   fontSize?: number,
 ): EChartsCoreOption {
   const { grid, xAxis, yAxis } = options as EChartsOption;
-  if (fontSize === undefined && showHorizontalLines === undefined && showYAxis === undefined) {
+  if (
+    fontSize === undefined &&
+    showHorizontalLines === undefined &&
+    showYAxis === undefined
+  ) {
     return options;
   }
 
   return {
     ...options,
-    ...(showYAxis === false && yAxis && {
-      grid: reclaimYAxisSpace(grid ?? {}, yAxis),
-    }),
-    ...(xAxis && fontSize !== undefined && {
-      xAxis: mapAxes(xAxis, (axis) => ({
-        ...axis,
-        axisLabel: { ...axis.axisLabel, fontSize },
-      })),
-    }),
+    ...(showYAxis === false &&
+      yAxis && {
+        grid: reclaimYAxisSpace(grid ?? {}, yAxis),
+      }),
+    ...(xAxis &&
+      fontSize !== undefined && {
+        xAxis: mapAxes(xAxis, (axis) => ({
+          ...axis,
+          axisLabel: { ...axis.axisLabel, fontSize },
+        })),
+      }),
     ...(yAxis && {
       yAxis: mapAxes(yAxis, (axis) => {
         const axisVisible = showYAxis ?? axis.show;
@@ -118,7 +134,10 @@ function configureAxes(
         const hideAxisDecorations = axisVisible === false;
         return {
           ...axis,
-          show: showHorizontalLines === true || showYAxis === true ? true : axis.show,
+          show:
+            showHorizontalLines === true || showYAxis === true
+              ? true
+              : axis.show,
           axisLabel: {
             ...axis.axisLabel,
             ...(fontSize !== undefined && { fontSize }),
@@ -143,15 +162,31 @@ function setChartOptions(
   { instance, bodyTextStyle }: ChartState,
   options: ChartOptions,
   axisProps: ChartAxisProps,
+  t: TFunction,
+  locale: string,
   notMerge = true,
 ) {
-  const resolvedOptions = typeof options === "function"
-    ? options({ width: instance.getWidth(), height: instance.getHeight(), bodyTextStyle })
-    : options;
-  const fontSize = axisProps.textSize === undefined
-    ? undefined
-    : Number.parseFloat(getComputedStyle(instance.getDom()).getPropertyValue(`--${axisProps.textSize}`));
-  const configuredOptions = configureAxes(resolvedOptions, axisProps, fontSize);
+  const resolvedOptions =
+    typeof options === "function"
+      ? options({
+          width: instance.getWidth(),
+          height: instance.getHeight(),
+          bodyTextStyle,
+        })
+      : options;
+  const fontSize =
+    axisProps.textSize === undefined
+      ? undefined
+      : Number.parseFloat(
+          getComputedStyle(instance.getDom()).getPropertyValue(
+            `--${axisProps.textSize}`,
+          ),
+        );
+  const configuredOptions = configureAxes(
+    localizeChart(resolvedOptions, t, locale),
+    axisProps,
+    fontSize,
+  );
   instance.setOption({ animation: false, ...configuredOptions }, { notMerge });
 }
 
@@ -166,6 +201,8 @@ export function EChart({
   label: string;
   options: ChartOptions;
 }) {
+  const { t } = useTranslation("charts");
+  const locale = useLocale();
   const host = useRef<HTMLDivElement>(null);
   const chart = useRef<ChartState | null>(null);
 
@@ -173,7 +210,14 @@ export function EChart({
     state.instance.resize();
 
     if (typeof options === "function") {
-      setChartOptions(state, options, { showHorizontalLines, showYAxis, textSize }, false);
+      setChartOptions(
+        state,
+        options,
+        { showHorizontalLines, showYAxis, textSize },
+        t,
+        locale,
+        false,
+      );
     }
   });
 
@@ -188,7 +232,9 @@ export function EChart({
     };
     const axisLabelStyle = {
       fontFamily,
-      fontSize: Number.parseFloat(css.getPropertyValue(`--${defaultAxisTextSize}`)),
+      fontSize: Number.parseFloat(
+        css.getPropertyValue(`--${defaultAxisTextSize}`),
+      ),
     };
     const bodyTextStyle = {
       fontFamily,
@@ -217,9 +263,15 @@ export function EChart({
 
   useEffect(() => {
     if (chart.current) {
-      setChartOptions(chart.current, options, { showHorizontalLines, showYAxis, textSize });
+      setChartOptions(
+        chart.current,
+        options,
+        { showHorizontalLines, showYAxis, textSize },
+        t,
+        locale,
+      );
     }
-  }, [options, showHorizontalLines, showYAxis, textSize]);
+  }, [options, showHorizontalLines, showYAxis, textSize, t, locale]);
 
   return (
     <div className="chart-host" ref={host} role="img" aria-label={label} />

@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import { FormSelect } from "@/component/Select";
 import { useFormContext } from "react-hook-form";
 import { Field } from "@/component/PageForm";
@@ -10,6 +12,7 @@ export function ProductInfoStep({
   existingSize,
   existingCategory,
 }: { existingSize?: string; existingCategory?: string } = {}) {
+  const { t } = useTranslation("commerce");
   const {
     control,
     register,
@@ -17,12 +20,18 @@ export function ProductInfoStep({
   } = useFormContext<ProductValues>();
   return (
     <>
-      <h2>Product Information</h2>
+      <h2>{t("productInformation")}</h2>
       <div className="page-fields">
-        <Field label="Name" error={errors.title?.message}>
+        <Field
+          label={t("name")}
+          error={translateError(t, errors.title?.message)}
+        >
           <input placeholder="Off -White" {...register("title")} />
         </Field>
-        <Field label="Weight" error={errors.weight?.message}>
+        <Field
+          label={t("weight")}
+          error={translateError(t, errors.weight?.message)}
+        >
           <input
             type="number"
             min="0"
@@ -33,16 +42,25 @@ export function ProductInfoStep({
             })}
           />
         </Field>
-        <Field label="Sizes" error={errors.size?.message}>
+        <Field
+          label={t("sizes")}
+          error={translateError(t, errors.size?.message)}
+        >
           <FormSelect
             control={control}
             name="size"
             options={[
               ...new Set([...sizes, ...(existingSize ? [existingSize] : [])]),
-            ]}
+            ].map((value) => ({
+              value,
+              label: t("option." + value, { defaultValue: value }),
+            }))}
           />
         </Field>
-        <Field label="Category" error={errors.category?.message}>
+        <Field
+          label={t("category")}
+          error={translateError(t, errors.category?.message)}
+        >
           <FormSelect
             control={control}
             name="category"
@@ -51,12 +69,18 @@ export function ProductInfoStep({
                 ...categories,
                 ...(existingCategory ? [existingCategory] : []),
               ]),
-            ]}
+            ].map((value) => ({
+              value,
+              label: t("option." + value, { defaultValue: value }),
+            }))}
           />
         </Field>
-        <Field label="Description" error={errors.description?.message}>
+        <Field
+          label={t("description")}
+          error={translateError(t, errors.description?.message)}
+        >
           <input
-            placeholder="Some initial bold text"
+            placeholder={t("someInitialBoldText")}
             {...register("description")}
           />
         </Field>

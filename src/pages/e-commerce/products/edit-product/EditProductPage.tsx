@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { FormProvider, useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { useAppSelector } from "@/store";
@@ -33,6 +34,7 @@ function EditProductForm({ product }: { product: Product }) {
 }
 
 function ProductEditor({ id }: { id: number }) {
+  const { t } = useTranslation("commerce");
   const product = useAppSelector((state) =>
     state.products.find((item) => item.id === id),
   );
@@ -40,7 +42,7 @@ function ProductEditor({ id }: { id: number }) {
 
   return (
     <section className="page-panel page-form">
-      <p role="status">Product not found.</p>
+      <p role="status">{t("productNotFound")}</p>
     </section>
   );
 }

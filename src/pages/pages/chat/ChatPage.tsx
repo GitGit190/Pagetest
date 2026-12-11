@@ -1,3 +1,5 @@
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { Play, Send } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -21,7 +23,7 @@ const contacts = [
 type Message = {
   id: string;
   body: string;
-  time: string;
+  time: Date;
   sent?: boolean;
   voice?: boolean;
 };
@@ -29,26 +31,26 @@ const initialMessages: Message[] = [
   {
     id: "1",
     body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dolor mollis leo proin turpis eu hac. Tortor dolor eu at bibendum suspendisse. Feugiat mi eu, rhoncus diam consectetur libero morbi pharetra.",
-    time: "10:15 pm",
+    time: new Date(2022, 7, 21, 22, 15),
   },
   {
     id: "2",
     body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dolor mollis leo proin turpis eu hac. Tortor dolor eu at bibendum suspendisse.",
-    time: "10:15 pm",
+    time: new Date(2022, 7, 21, 22, 15),
     sent: true,
   },
-  { id: "3", body: "0:56", time: "06:00 pm", voice: true },
-  { id: "4", body: "0:56", time: "06:00 pm", voice: true },
+  { id: "3", body: "0:56", time: new Date(2022, 7, 21, 18), voice: true },
+  { id: "4", body: "0:56", time: new Date(2022, 7, 21, 18), voice: true },
   {
     id: "5",
     body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dolor mollis leo proin turpis eu hac. Tortor dolor eu at bibendum suspendisse.",
-    time: "10:15 pm",
+    time: new Date(2022, 7, 21, 22, 15),
     sent: true,
   },
   {
     id: "6",
     body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dolor mollis leo proin turpis eu hac. Tortor dolor eu at bibendum suspendisse. Feugiat mi eu, rhoncus diam consectetur libero morbi pharetra.",
-    time: "10:15 pm",
+    time: new Date(2022, 7, 21, 22, 15),
   },
 ];
 const voiceWaveform = [
@@ -57,6 +59,12 @@ const voiceWaveform = [
 ];
 
 export default function ChatPage() {
+  const { t } = useTranslation("pages");
+  const locale = useLocale();
+  const timeFormat = new Intl.DateTimeFormat(locale, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
   const { user } = useUser();
   const [active, setActive] = useState(contacts[1].name);
   const [query, setQuery] = useState("");
@@ -67,7 +75,9 @@ export default function ChatPage() {
   const [voiceNotice, setVoiceNotice] = useState(false);
 
   const visibleContacts = contacts.filter(({ name, job }) =>
-    (name + " " + job).toLowerCase().includes(query.trim().toLowerCase()),
+    (name + " " + t("job." + job))
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
   const messages = threads[active] ?? [];
   const senderName = user ? `${user.firstName} ${user.lastName}` : "Mark David";
@@ -76,10 +86,7 @@ export default function ChatPage() {
     const body = draft.trim();
     if (!body) return;
 
-    const time = new Intl.DateTimeFormat("en", {
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(new Date());
+    const time = new Date();
     setThreads((current) => ({
       ...current,
       [active]: [
@@ -102,10 +109,10 @@ export default function ChatPage() {
         </div>
         <nav
           className="page-actions chat-profile-actions"
-          aria-label="Profile actions"
+          aria-label={t("profileActions")}
         >
           <Link className="page-button" to="/profile">
-            App
+            {t("app")}
           </Link>
           <Link
             className="page-button"
@@ -113,10 +120,10 @@ export default function ChatPage() {
             to="/chat"
             aria-current="page"
           >
-            Message
+            {t("message")}
           </Link>
           <Link className="page-button" data-variant="outline" to="/settings">
-            Setting
+            {t("setting")}
           </Link>
         </nav>
       </header>
@@ -126,8 +133,8 @@ export default function ChatPage() {
           <input
             className="page-input"
             type="search"
-            aria-label="Search conversations"
-            placeholder="Search"
+            aria-label={t("searchConversations")}
+            placeholder={t("search")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -146,7 +153,7 @@ export default function ChatPage() {
                   <Avatar name={name} />
                   <span>
                     <strong>{name}</strong>
-                    <small>{job}</small>
+                    <small>{t("job." + job)}</small>
                   </span>
                   <small>{activity}</small>
                   <small className="chat-contact-preview">
@@ -157,20 +164,20 @@ export default function ChatPage() {
             ))}
           </ul>
           {!visibleContacts.length && (
-            <p className="page-caption">No conversations found.</p>
+            <p className="page-caption">{t("noConversationsFound")}</p>
           )}
         </aside>
 
         {/* Luồng tin nhắn và ô soạn của hội thoại đang chọn. */}
         <section
           className="page-panel chat-thread"
-          aria-label={"Chat with " + active}
+          aria-label={t("chatWith", { name: active })}
         >
-          <header className="chat-date">August 21</header>
+          <header className="chat-date">{t("chatDate")}</header>
           <div
             className="chat-messages"
             role="log"
-            aria-label={"Messages with " + active}
+            aria-label={t("messagesWith", { name: active })}
           >
             {messages.map(({ id, body, time, sent, voice }) => (
               <div key={id} className="chat-message" data-sent={sent ?? false}>
@@ -183,7 +190,7 @@ export default function ChatPage() {
                     <button
                       type="button"
                       className="chat-voice"
-                      aria-label={"Voice message, " + body}
+                      aria-label={t("voiceMessage", { duration: body })}
                       onClick={() => setVoiceNotice(true)}
                     >
                       <Play size={15} aria-hidden="true" />
@@ -197,19 +204,19 @@ export default function ChatPage() {
                   ) : (
                     <p>{body}</p>
                   )}
-                  <small>{time}</small>
+                  <small>{timeFormat.format(time)}</small>
                 </div>
               </div>
             ))}
             {!messages.length && (
               <p className="page-caption">
-                Start a conversation with {active}.
+                {t("startAConversationWith")} {active}.
               </p>
             )}
           </div>
           {voiceNotice && (
             <p className="page-caption" role="status">
-              Audio is unavailable for this demo message.
+              {t("audioIsUnavailableForThisDemoMessage")}
             </p>
           )}
           <form
@@ -221,15 +228,15 @@ export default function ChatPage() {
           >
             <input
               className="page-input"
-              aria-label="Write a message"
-              placeholder="Write a message..."
+              aria-label={t("writeAMessage")}
+              placeholder={t("writeAMessageLabel")}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
             />
             <button
               className="page-button"
               type="submit"
-              aria-label="Send message"
+              aria-label={t("sendMessage")}
               disabled={!draft.trim()}
             >
               <Send size={17} />

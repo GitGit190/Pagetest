@@ -1,3 +1,5 @@
+import { useLocale } from "@/i18n/useLocale";
+import { useTranslation } from "react-i18next";
 import { DataTable } from "@/component/DataTable";
 import { Avatar } from "@/component/Avatar";
 
@@ -63,30 +65,33 @@ const rows = employees.map(
   }),
 );
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
-
-// Bảng nhân sự của Application/Data tables.
 export default function DataTablesPage() {
+  const { t } = useTranslation("applications");
+  const locale = useLocale();
+  const dateFormat = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  const currency = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+
+  // Bảng nhân sự của Application/Data tables.
+
   return (
     <div className="page-stack">
       <DataTable
-        title="Data tables"
+        title={t("dataTables")}
         rows={rows}
         rowId={(row) => row.name}
         columns={[
           {
-            label: "Name",
+            label: t("name"),
             value: (row) => row.name,
             render: (row) => (
               <span className="employee-name">
@@ -95,16 +100,16 @@ export default function DataTablesPage() {
               </span>
             ),
           },
-          { label: "Position", value: (row) => row.position },
-          { label: "Age", value: (row) => row.age },
-          { label: "Office", value: (row) => row.office },
+          { label: t("position"), value: (row) => t("job." + row.position) },
+          { label: t("age"), value: (row) => row.age },
+          { label: t("office"), value: (row) => row.office },
           {
-            label: "Salary",
+            label: t("salary"),
             value: (row) => row.salary,
             render: (row) => currency.format(row.salary),
           },
           {
-            label: "Start date",
+            label: t("startDate"),
             value: (row) => row.startDate,
             render: (row) => dateFormat.format(new Date(row.startDate)),
           },

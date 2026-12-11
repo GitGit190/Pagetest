@@ -72,9 +72,7 @@ export function salesOptions(period: SalesPeriod) {
         markPoint: {
           symbol: "circle",
           symbolSize: 6,
-          data: [
-            { coord: ["17", data[7]], value: data[7]?.toLocaleString("en-US") },
-          ],
+          data: [{ coord: ["17", data[7]], value: data[7] }],
           label: {
             show: true,
             position: "top",

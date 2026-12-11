@@ -1,16 +1,16 @@
 import { z } from "zod";
 
 export const wizardSchema = z.object({
-  firstName: z.string().trim().min(1, "Enter your first name."),
-  lastName: z.string().trim().min(1, "Enter your last name."),
-  email: z.email("Enter a valid email address."),
+  firstName: z.string().trim().min(1, "validation.enterYourFirstName"),
+  lastName: z.string().trim().min(1, "validation.enterYourLastName"),
+  email: z.email("validation.enterAValidEmailAddress"),
   birthday: z.string(),
   profileCity: z.string(),
-  postalCode: z.string().trim().min(1, "Enter your postal code."),
-  interests: z.array(z.string()).min(1, "Select at least one interest."),
-  street: z.string().trim().min(1, "Enter your street name."),
+  postalCode: z.string().trim().min(1, "validation.enterYourPostalCode"),
+  interests: z.array(z.string()).min(1, "validation.selectAtLeastOneInterest"),
+  street: z.string().trim().min(1, "validation.enterYourStreetName"),
   streetNumber: z.string(),
-  city: z.string().trim().min(1, "Enter your city."),
+  city: z.string().trim().min(1, "validation.enterYourCity"),
   country: z.string(),
 });
 export type WizardValues = z.infer<typeof wizardSchema>;

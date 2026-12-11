@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { FormSelect } from "@/component/Select";
 import { UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -10,14 +11,38 @@ import { useUser } from "@/context/UserContext";
 import "./SettingPage.css";
 
 const fields = [
-  { key: "firstName", label: "First Name", placeholder: "Enter first name" },
-  { key: "lastName", label: "Last Name", placeholder: "Enter last name" },
-  { key: "email", label: "Email Address", placeholder: "Enter email address" },
-  { key: "username", label: "Username", placeholder: "Enter user name" },
-  { key: "phone", label: "Phone No", placeholder: "Enter phone no" },
-  { key: "city", label: "City", placeholder: "Enter your city" },
-  { key: "country", label: "Country Name", placeholder: "Enter country name" },
-  { key: "zip", label: "Zip code", placeholder: "Enter zip code" },
+  {
+    key: "firstName",
+    label: "copy.firstNameTitle",
+    placeholder: "copy.enterFirstName",
+  },
+  {
+    key: "lastName",
+    label: "copy.lastNameTitle",
+    placeholder: "copy.enterLastName",
+  },
+  {
+    key: "email",
+    label: "copy.emailAddressTitle",
+    placeholder: "copy.enterEmailAddress",
+  },
+  {
+    key: "username",
+    label: "copy.username",
+    placeholder: "copy.enterUserName",
+  },
+  {
+    key: "phone",
+    label: "copy.phoneNoTitle",
+    placeholder: "copy.enterPhoneNo",
+  },
+  { key: "city", label: "copy.city", placeholder: "copy.enterYourCity" },
+  {
+    key: "country",
+    label: "copy.countryNameTitle",
+    placeholder: "copy.enterCountryName",
+  },
+  { key: "zip", label: "copy.zipCode", placeholder: "copy.enterZipCode" },
 ] as const;
 
 type Settings = Record<(typeof fields)[number]["key"], string> & {
@@ -40,6 +65,7 @@ const defaults: Settings = {
 };
 
 export default function SettingPage() {
+  const { t } = useTranslation("pages");
   const { user } = useUser();
   const [saved, setSaved] = useState(false);
   const [photoUrl, setPhotoUrl] = useState<string | null>();
@@ -79,9 +105,9 @@ export default function SettingPage() {
     <div className="page-stack">
       <header className="page-heading-row">
         <div>
-          <h2>Setting Details</h2>
+          <h2>{t("settingDetails")}</h2>
           <p className="page-caption">
-            Update your photo and personal details here.
+            {t("updateYourPhotoAndPersonalDetailsHere")}
           </p>
         </div>
         <div className="page-actions">
@@ -94,20 +120,20 @@ export default function SettingPage() {
               setSaved(false);
             }}
           >
-            Cancel
+            {t("cancel")}
           </button>
           <button
             type="submit"
             form="personal-settings"
             className="page-button"
           >
-            Save
+            {t("save")}
           </button>
         </div>
       </header>
       {saved && (
         <p role="status" className="page-feedback">
-          Settings saved for this visit.
+          {t("settingsSavedForThisVisit")}
         </p>
       )}
       <div className="setting-columns">
@@ -117,13 +143,13 @@ export default function SettingPage() {
           className="page-panel page-form setting-details"
           onSubmit={handleSubmit(save)}
         >
-          <h5>Personal information</h5>
+          <h5>{t("personalInformation")}</h5>
           <div className="w-full h-[2px] bg-divider scale-x-125"></div>
           <div className="page-fields">
             {fields.map(({ key, label, placeholder }) => (
-              <Field key={key} label={label}>
+              <Field key={key} label={t(label)}>
                 <input
-                  placeholder={placeholder}
+                  placeholder={t(placeholder)}
                   type={
                     key === "email" ? "email" : key === "phone" ? "tel" : "text"
                   }
@@ -133,41 +159,51 @@ export default function SettingPage() {
             ))}
           </div>
           <div className="relative">
-            <Field label="Bio">
+            <Field label={t("bio")}>
               <FormSelect
                 control={control}
                 name="format"
-                options={["Normal Text", "Plain Text"]}
+                options={[
+                  { value: "Normal Text", label: t("option.normalText") },
+                  { value: "Plain Text", label: t("option.plainText") },
+                ]}
               />
             </Field>
             <p className="absolute top-[2px] left-6 text-small text-text-muted">
-              (Write a short introduction)
+              {t("writeAShortIntroduction")}
             </p>
           </div>
-          <Field label="Introduction">
+          <Field label={t("introduction")}>
             <textarea
-              placeholder="Write a short introduction."
+              placeholder={t("writeAShortIntroductionLabel")}
               {...register("bio")}
             />
           </Field>
-          <Field label="Timezone">
+          <Field label={t("timezone")}>
             <FormSelect
               control={control}
               name="timezone"
-              options={["Pacific Standard Time", "UTC", "Indochina Time"]}
+              options={[
+                {
+                  value: "Pacific Standard Time",
+                  label: t("option.pacificStandardTime"),
+                },
+                { value: "UTC", label: t("option.utc") },
+                { value: "Indochina Time", label: t("option.indochinaTime") },
+              ]}
             />
           </Field>
         </form>
         <aside className="setting-side">
           <section className="page-panel setting-photo-card">
-            <h3 className="setting-photo-heading">Your Photo</h3>
+            <h3 className="setting-photo-heading">{t("yourPhoto")}</h3>
             <div className="setting-photo-body">
               <div className="setting-photo">
                 {photoUrl ? (
                   <img
                     className="setting-photo-preview"
                     src={photoUrl}
-                    alt="Profile photo preview"
+                    alt={t("profilePhotoPreview")}
                   />
                 ) : photoUrl === null ? (
                   <span
@@ -185,20 +221,20 @@ export default function SettingPage() {
                   />
                 )}
                 <div>
-                  <p>Edit your photo</p>
+                  <p>{t("editYourPhoto")}</p>
                   <div className="setting-photo-actions">
                     <button
                       type="button"
                       disabled={photoUrl === null}
                       onClick={() => setPhotoUrl(null)}
                     >
-                      Delete
+                      {t("delete")}
                     </button>
                     <button
                       type="button"
                       onClick={() => photoInput.current?.click()}
                     >
-                      Update
+                      {t("update")}
                     </button>
                   </div>
                 </div>
@@ -214,17 +250,17 @@ export default function SettingPage() {
                 <UploadDashedBorder />
                 <CloudIcon aria-hidden="true" />
                 <span>
-                  <span className="text-brand">Click to upload</span> or drag
-                  and drop
+                  <span className="text-brand">{t("clickToUpload")}</span>{" "}
+                  {t("orDragAndDrop")}
                   <br />
-                  SVG, PNG, JPG or GIF
+                  {t("svgPngJpgOrGif")}
                   <br />
-                  <span className="text-text-muted">(max, 800x400px)</span>
+                  <span className="text-text-muted">{t("max800x400px")}</span>
                 </span>
                 <input
                   ref={photoInput}
                   type="file"
-                  aria-label="Upload a profile photo"
+                  aria-label={t("uploadAProfilePhoto")}
                   accept=".svg,.png,.jpg,.jpeg,.gif"
                   onChange={(event) => {
                     selectPhoto(event.currentTarget.files?.[0]);
@@ -236,16 +272,16 @@ export default function SettingPage() {
           </section>
           <section
             className="page-panel setting-google-card"
-            aria-label="Google sign-in"
+            aria-label={t("googleSignIn")}
           >
             <div className="setting-google-heading">
               <GoogleIcon role="img" aria-label="Google" />
-              <span className="setting-connected">Connected</span>
+              <span className="setting-connected">{t("connected")}</span>
             </div>
             <p>
-              Use Google to sign in to your account.{" "}
+              {t("useGoogleToSignInToYour")}{" "}
               <a href="https://support.google.com/accounts/answer/12629094">
-                Click here to learn more.
+                {t("clickHereToLearnMore")}
               </a>
             </p>
           </section>

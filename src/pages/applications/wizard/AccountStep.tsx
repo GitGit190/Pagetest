@@ -1,3 +1,5 @@
+import { translateError } from "@/i18n/translateError";
+import { useTranslation } from "react-i18next";
 import UserIcon from "@/assets/user.svg?react";
 import { useFormContext } from "react-hook-form";
 import type { WizardValues } from "./wizardForm";
@@ -15,6 +17,7 @@ const choices = [
 ];
 
 export function AccountStep() {
+  const { t } = useTranslation("applications");
   const {
     register,
     formState: { errors },
@@ -22,14 +25,11 @@ export function AccountStep() {
   return (
     <>
       <header>
-        <h2>What are you doing? (checkboxes)</h2>
-        <p>
-          Give us more detail about you. What do you enjoy doing in your spare
-          time?
-        </p>
+        <h2>{t("whatAreYouDoingCheckboxes")}</h2>
+        <p>{t("giveUsMoreDetailAboutYouWhat")}</p>
       </header>
       <fieldset className="wizard-choices">
-        <legend className="sr-only">Interests</legend>
+        <legend className="sr-only">{t("interests")}</legend>
         {choices.map((choice, index) => (
           <label className="wizard-choice" key={index}>
             <input
@@ -41,12 +41,16 @@ export function AccountStep() {
             <span>
               <UserIcon aria-hidden="true" />
             </span>
-            {choice}
-            <small className="sr-only"> option {index + 1}</small>
+            {t("interest." + choice)}
+            <small className="sr-only">
+              {t("interestOption", { count: index + 1 })}
+            </small>
           </label>
         ))}
       </fieldset>
-      {errors.interests && <p role="alert">{errors.interests.message}</p>}
+      {errors.interests && (
+        <p role="alert">{translateError(t, errors.interests.message)}</p>
+      )}
     </>
   );
 }
